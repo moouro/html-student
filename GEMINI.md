@@ -21,7 +21,8 @@ Definida a direção visual, registradas as decisões neste arquivo e estruturad
 
 ### Repositório e publicação
 - **GitHub**: https://github.com/moouro/html-student (`main`)
-- **Cloudflare Pages (produção)**: https://html-student.pages.dev (deploy inicial em https://d50e5baf.html-student.pages.dev)
+- **Domínio de produção**: https://html.mouro.dev
+- **Cloudflare Pages**: https://html-student.pages.dev (deploy inicial em https://d50e5baf.html-student.pages.dev)
 
 ### Próximos passos (Fase 3)
 - Escrever as lições do bloco "Módulos futuros" (Tabelas e dados estruturados, Acessibilidade prática e ARIA, Metadados e SEO técnico, Templates e slots nativos).

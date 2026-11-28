@@ -2,7 +2,7 @@
 
 Guia de estudo e referência técnica sobre HTML moderno em português (pt-BR), estruturado para leitura rápida e testes diretos no navegador.
 
-Produção: https://html-student.pages.dev
+Produção: https://html.mouro.dev (Pages: https://html-student.pages.dev)
 
 ## Referências
 
