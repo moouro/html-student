@@ -1,0 +1,148 @@
+---
+order: 8
+title: 'Templates, Slots e Shadow DOM Declarativo'
+shortTitle: 'Templates e Slots'
+description: 'Conteúdo inerte com <template>, clonagem nativa via content.cloneNode(true), composição com <slot> e Declarative Shadow DOM sem JS inicial.'
+module: 'Módulo 08'
+tags: ['template', 'slot', 'shadow-dom', 'shadowrootmode', 'web-components']
+keywords: ['cloneNode', 'declarative-shadow-dom', 'inert', 'encapsulamento', 'documentfragment']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+Quando uma interface precisa repetir blocos de marcação ou encapsular estilos de um componente, esconder HTML com `display: none` cria custos invisíveis: o navegador ainda baixa imagens internas, registra IDs duplicados e inclui nós ociosos na árvore principal. O HTML oferece `<template>`, `<slot>` e Declarative Shadow DOM para resolver esses casos nativamente.
+
+## Conteúdo inerte com `<template>`
+
+Tudo o que está dentro de `<template>` é analisado pelo parser do navegador para validar a sintaxe, mas permanece **inerte** dentro de um `DocumentFragment` separado (`template.content`):
+
+- Imagens (`<img>`) e vídeos não disparam requisições de rede até serem clonados e inseridos no documento.
+- Scripts internos não executam e estilos internos não afetam a página.
+- Seletores como `document.querySelector()` não encontram elementos dentro do `<template>`, evitando colisões de `id`.
+
+Para instanciar o conteúdo quando o usuário acionar uma ação, clone o fragmento com `template.content.cloneNode(true)` e anexe o resultado ao contêiner de destino.
+
+<BrowserSupport
+  feature="<template>"
+  status="widely"
+  label="Suporte amplo"
+  chrome="26"
+  firefox="22"
+  safari="8"
+  edge="13"
+  note="Suporte consolidado em todos os navegadores para fragmentos inertes e clonagem via content.cloneNode(true)."
+  href="https://caniuse.com/template"
+/>
+
+<HtmlDemo
+  title="Clonagem dinâmica a partir de <template> inerte"
+  caption="Cada clique clona o DocumentFragment de #tpl-item-lista e adiciona um novo item sem montar strings HTML manualmente."
+  code={`<div>
+  <button
+    type="button"
+    data-clone-template="tpl-item-lista"
+    data-clone-target="lista-clonada"
+  >
+    Adicionar item do template
+  </button>
+
+  <template id="tpl-item-lista">
+    <li>
+      <span data-item-label>Item</span>
+      <span class="sidebar-soon">clonado</span>
+    </li>
+  </template>
+
+  <ul id="lista-clonada" class="demo-clone-list" aria-label="Itens clonados"></ul>
+  <output class="demo-output" data-clone-output aria-live="polite">
+    Nenhum item instanciado ainda.
+  </output>
+</div>`}
+/>
+
+## Composição com `<slot>` e Declarative Shadow DOM
+
+Em componentes com Shadow DOM, o elemento `<slot>` define pontos de encaixe onde o conteúdo enviado pelo documento externo (*Light DOM*) é projetado. Um `<slot>` sem atributo recebe o conteúdo padrão; um `<slot name="badge">` recebe elementos marcados com `slot="badge"`.
+
+Com **Declarative Shadow DOM**, basta colocar `shadowrootmode="open"` em um `<template>` filho direto do elemento hospedeiro. O navegador cria o Shadow Root durante o parse do HTML estático, aplicando encapsulamento de CSS e projetando os `<slot>` imediatamente, sem depender de JavaScript inicial nem de hidratação.
+
+<BrowserSupport
+  feature='<template shadowrootmode="open">'
+  status="newly"
+  label="Baseline 2024"
+  chrome="111"
+  firefox="123"
+  safari="16.4"
+  edge="111"
+  note="Permite renderizar componentes com Shadow DOM diretamente em HTML estático (SSG/SSR) sem flash de conteúdo sem estilo."
+  href="https://caniuse.com/declarative-shadow-dom"
+/>
+
+<HtmlDemo
+  title="Componente encapsulado com shadowrootmode='open' e <slot>"
+  caption="O CSS interno do <template shadowrootmode='open'> estiliza apenas este componente, sem vazar para o resto da página, enquanto herda tokens CSS como --accent."
+  code={`<div class="card-host">
+  <template shadowrootmode="open">
+    <style>
+      .box {
+        padding: 0.875rem 1rem;
+        border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.15));
+        border-radius: 8px;
+        background: var(--bg-surface, #111317);
+        display: grid;
+        gap: 0.375rem;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .title {
+        font-weight: 600;
+        color: var(--text-primary, #eceef2);
+      }
+      ::slotted([slot="badge"]) {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.75rem;
+        color: var(--status-good, #5fd38d);
+        background: var(--status-good-bg, rgba(95, 211, 141, 0.12));
+        padding: 0.125rem 0.5rem;
+        border-radius: 999px;
+      }
+      .body {
+        font-size: 0.8125rem;
+        color: var(--text-secondary, #9ba1ae);
+      }
+    </style>
+    <div class="box">
+      <div class="top">
+        <span class="title"><slot name="titulo">Título padrão</slot></span>
+        <slot name="badge"></slot>
+      </div>
+      <div class="body"><slot>Conteúdo padrão do slot.</slot></div>
+    </div>
+  </template>
+
+  <span slot="titulo">Cartão com Shadow DOM</span>
+  <span slot="badge">0 KB JS</span>
+  <span>Estilos encapsulados no HTML estático com slots nomeados.</span>
+</div>`}
+/>
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="HTML oculto com display: none vs. <template> nativo"
+  badCode={`<div id="modelo-card" style="display: none;">
+  <img src="/images/pesada-2mb.webp" alt="Capa" />
+  <h3 id="titulo-card">Modelo</h3>
+</div>`}
+  goodCode={`<template id="modelo-card">
+  <img src="/images/pesada-2mb.webp" alt="Capa" width="800" height="450" />
+  <h3>Modelo</h3>
+</template>`}
+  impact="A <div> com display: none ainda faz o navegador baixar pesada-2mb.webp no carregamento inicial e mantém #titulo-card ativo no DOM global. Dentro de <template>, a imagem só é requisitada quando o fragmento é clonado e inserido na página."
+/>

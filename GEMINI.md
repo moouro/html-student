@@ -29,14 +29,18 @@ Definida a direção visual, registradas as decisões neste arquivo e estruturad
 - Adicionados card de retomada na Home (`index.astro`), barra de progresso de leitura de `2px` no `Header.astro`, indicadores de conclusão/andamento e contador `X/6 concluídas` na `Sidebar.astro`, botão tátil de conclusão no rodapé de `[slug].astro` e `<dialog>` nativo de backup/restauração (`ProgressDialog.astro`), com hidratação inline anti-flicker em `DocsLayout.astro`.
 - Validado fluxo completo (retomada, reload, conclusão, exportar/restaurar JSON e mobile `375×812`) com 0 erros de console e 0 falhas de rede.
 
+### Fase 5: fechamento da trilha principal (concluída)
+- Adicionadas as lições `07-metadados-e-seo-tecnico.mdx` (ordem no `<head>`, meta tags essenciais, URL canônica, favicons em SVG, Open Graph e JSON-LD) e `08-templates-e-slots-nativos.mdx` (`<template>` inerte, clonagem via `content.cloneNode(true)`, `<slot>` e Declarative Shadow DOM com `shadowrootmode="open"`).
+- Atualizados `Sidebar.astro` (removido bloco de módulos futuros, exibindo os 8 módulos completos e contador `X/8 concluídas`), `HtmlDemo.astro` (prop opcional `previewHtml` e clonagem interativa de `<template>`) e `src/styles/components.css`.
+- Validado em desktop (`1440×900`) e mobile (`375×812`) com 0 erros de console e 0 falhas de rede.
+
 ### Repositório e publicação
 - **GitHub**: https://github.com/moouro/html-student (`main`)
 - **Domínio de produção**: https://html.mouro.dev
 - **Cloudflare Pages**: https://html-student.pages.dev (deploy inicial em https://d50e5baf.html-student.pages.dev)
 
-### Próximos passos (Fase 5)
-- Escrever as lições restantes do bloco "Módulos futuros" (Metadados e SEO técnico, Templates e slots nativos).
-- Publicar atualizações contínuas em `dist/` via Cloudflare Pages após validação de links e contraste.
+### Manutenção contínua
+- Trilha principal com 8 módulos completos no ar. Novas revisões ou módulos extras entram diretamente em `src/content/lessons/` e são republicados via `dist/` no Cloudflare Pages.
 
 ## Stack técnica e restrições
 
@@ -165,6 +169,6 @@ html-student/
 - `05-acessibilidade-e-aria.mdx`: árvore de acessibilidade, Primeira Regra do ARIA, gerenciamento de foco, `inert`, `skip-link` e regiões vivas (`aria-live` / `<output>`).
 - `06-tabelas-e-dados-estruturados.mdx`: `<caption>`, `<thead>`/`<tbody>`/`<tfoot>`, `scope`, `<colgroup>`, `tabular-nums` e rolagem responsiva contida.
 
-### Módulos futuros (Fase 4+)
-- Metadados e SEO técnico (`<head>`, Open Graph, `rel`, links canônicos).
-- Modelos e slots nativos (`<template>`, `<slot>`, Shadow DOM declarativo).
+### Fase 5 (concluída)
+- `07-metadados-e-seo-tecnico.mdx`: ordem do `<head>`, meta tags essenciais, `<link rel="canonical">`, favicons em SVG, Open Graph e JSON-LD.
+- `08-templates-e-slots-nativos.mdx`: `<template>`, clonagem via `content.cloneNode(true)`, `<slot>` e Declarative Shadow DOM (`shadowrootmode="open"`).

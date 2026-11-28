@@ -8,7 +8,6 @@ interface Props {
 
 const { lessons, currentSlug } = Astro.props;
 const totalLessons = lessons.length;
-const plannedModules = ['Metadados e SEO técnico', 'Templates e slots nativos'];
 ---
 
 <nav class="sidebar-root" aria-label="Navegação das lições">
@@ -62,20 +61,6 @@ const plannedModules = ['Metadados e SEO técnico', 'Templates e slots nativos']
             </li>
           );
         })
-      }
-    </ul>
-  </div>
-
-  <div class="sidebar-section">
-    <p class="sidebar-heading">Próximos módulos</p>
-    <ul class="sidebar-nav">
-      {
-        plannedModules.map((item) => (
-          <li class="sidebar-planned">
-            <span class="sidebar-label">{item}</span>
-            <span class="sidebar-soon">Em breve</span>
-          </li>
-        ))
       }
     </ul>
   </div>

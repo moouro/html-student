@@ -1,0 +1,156 @@
+---
+order: 7
+title: 'Metadados, Head e SEO Técnico'
+shortTitle: 'Metadados e SEO'
+description: 'Ordem recomendada no <head>, meta tags essenciais, URL canônica, favicons em SVG, Open Graph e dados estruturados em JSON-LD.'
+module: 'Módulo 07'
+tags: ['head', 'meta', 'seo', 'canonical', 'open-graph', 'json-ld', 'favicon']
+keywords: ['viewport', 'robots', 'theme-color', 'manifest', 'schema', 'title']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+O elemento `<head>` não aparece na área renderizada da página, mas define como navegadores, leitores de tela, buscadores e redes sociais interpretam e priorizam o documento. Um `<head>` desorganizado atrasa o carregamento inicial, duplica URLs indexadas e gera cartões sociais quebrados.
+
+## Ordem recomendada no `<head>`
+
+Os primeiros 1024 bytes do HTML decidem a codificação de caracteres e o início da fila de rede. Mantenha uma sequência previsível:
+
+1. `<meta charset="utf-8" />`: primeiro elemento do `<head>` para evitar reinterpretação do documento.
+2. `<meta name="viewport" content="width=device-width, initial-scale=1" />`: garante escala responsiva sem travar o zoom.
+3. `<title>`: único por página, com o assunto específico antes do nome do site (`Metadados e SEO — html-student`).
+4. `<link rel="preconnect">` e `<link rel="preload">`: apenas para origens ou recursos críticos acima da dobra (como fonte principal ou imagem LCP).
+5. Folhas de estilo (`<link rel="stylesheet">`) e scripts bloqueantes ou `defer`.
+6. Meta tags de SEO, URL canônica, ícones, Open Graph e JSON-LD.
+
+Nunca bloqueie o zoom do usuário com `user-scalable=no` ou `maximum-scale=1` na meta tag `viewport`. Isso viola critérios básicos de acessibilidade para pessoas com baixa visão.
+
+## Meta tags essenciais e URL canônica
+
+Apenas algumas meta tags têm efeito real hoje em buscadores e navegadores:
+
+- `description`: resumo direto de 120 a 160 caracteres usado como descrição candidata nos resultados de busca.
+- `robots`: controla indexação quando necessário (`noindex, nofollow` em páginas de pré-visualização ou áreas internas); quando a página deve ser indexada normalmente, omitir a tag equivale a `index, follow`.
+- `<link rel="canonical" href="https://html.mouro.dev/licoes/07-metadados-e-seo-tecnico" />`: indica o endereço principal quando o mesmo conteúdo pode ser acessado com parâmetros de rastreamento (`?utm_source=...`) ou barras finais diferentes.
+- `theme-color`: colore a barra superior do navegador em dispositivos móveis e aceita `media` para acompanhar o tema claro ou escuro do sistema.
+
+<BrowserSupport
+  feature='<meta name="theme-color" media="...">'
+  status="partial"
+  label="Suporte parcial"
+  chrome="93"
+  firefox="—"
+  safari="15"
+  edge="93"
+  note="Suportado no Chrome, Edge e Safari (incluindo media queries com prefers-color-scheme). Firefox desktop ignora a meta tag com segurança."
+  href="https://caniuse.com/mdn-html_elements_meta_name_theme-color_media"
+/>
+
+## Ícones modernos e favicon em SVG
+
+Em vez de gerar vinte arquivos PNG de tamanhos legados, três declarações cobrem a maioria dos navegadores e sistemas atuais:
+
+- `<link rel="icon" href="/favicon.svg" type="image/svg+xml" />`: escala sem serrilhado e aceita CSS interno com `@media (prefers-color-scheme: dark)`.
+- `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`: ícone de `180×180` para atalhos no iOS/iPadOS.
+- `<link rel="manifest" href="/manifest.webmanifest" />`: declara nome do aplicativo e ícones `192×192` e `512×512` para Android e instalação como PWA.
+
+<BrowserSupport
+  feature="SVG Favicon"
+  status="newly"
+  label="Suporte amplo"
+  chrome="80"
+  firefox="41"
+  safari="18.4"
+  edge="80"
+  note="Combine um favicon.svg com um fallback .ico ou apple-touch-icon.png para manter compatibilidade com versões antigas do Safari."
+  href="https://caniuse.com/link-icon-svg"
+/>
+
+## Open Graph e dados estruturados em JSON-LD
+
+Redes sociais e aplicativos de mensagem leem propriedades `og:*` (`og:title`, `og:description`, `og:type`, `og:url`, `og:image`) para montar a prévia do link. Sempre informe URLs absolutas em `og:url` e `og:image`.
+
+Para buscadores entenderem explicitamente o tipo de conteúdo (artigo técnico, documentação, FAQ ou organização), incorpore metadados no padrão Schema.org dentro de `<script type="application/ld+json">`. O navegador não executa esse bloco como JavaScript; ele apenas o expõe aos rastreadores.
+
+<HtmlDemo
+  title="<head> completo com URL canônica, Open Graph e JSON-LD"
+  caption="O código à esquerda mostra a marcação real do <head>; à direita, como aba do navegador e cartão social interpretam esses metadados."
+  code={`<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Metadados e SEO Técnico — html-student</title>
+  <meta
+    name="description"
+    content="Ordem do head, URL canônica, favicons em SVG, Open Graph e JSON-LD."
+  />
+  <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://html.mouro.dev/licoes/07-metadados-e-seo-tecnico" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Metadados e SEO Técnico — html-student" />
+  <meta
+    property="og:description"
+    content="Guia direto sobre head moderno, canonical, ícones e JSON-LD."
+  />
+  <meta property="og:url" content="https://html.mouro.dev/licoes/07-metadados-e-seo-tecnico" />
+  <meta property="og:image" content="https://html.mouro.dev/og-cover.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Metadados, Head e SEO Técnico",
+      "inLanguage": "pt-BR",
+      "url": "https://html.mouro.dev/licoes/07-metadados-e-seo-tecnico"
+    }
+  </script>
+</head>`}
+  previewHtml={`<div class="demo-meta-preview">
+  <div class="demo-browser-tab">
+    <span style="color: var(--accent); font-family: var(--font-mono);">&lt;/&gt;</span>
+    <span>Metadados e SEO Técnico — html-student</span>
+  </div>
+
+  <div class="demo-og-card">
+    <span class="demo-og-domain">html.mouro.dev/licoes/07-metadados-e-seo-tecnico</span>
+    <span class="demo-og-title">Metadados e SEO Técnico — html-student</span>
+    <span class="demo-og-desc">Guia direto sobre head moderno, canonical, ícones e JSON-LD.</span>
+    <div class="demo-og-meta">
+      <span>canonical: ok</span>
+      <span>·</span>
+      <span>og:type=article</span>
+      <span>·</span>
+      <span>JSON-LD: TechArticle</span>
+    </div>
+  </div>
+</div>`}
+/>
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="<head> com meta tags obsoletas e zoom bloqueado vs. <head> enxuto"
+  badCode={`<head>
+  <title>Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="keywords" content="html, seo, web, dev, site, curso" />
+  <meta name="revisit-after" content="7 days" />
+  <meta charset="utf-8" />
+</head>`}
+  goodCode={`<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Metadados e SEO Técnico — html-student</title>
+  <meta
+    name="description"
+    content="Ordem do head, URL canônica, favicons em SVG e dados estruturados."
+  />
+  <link rel="canonical" href="https://html.mouro.dev/licoes/07-metadados-e-seo-tecnico" />
+</head>`}
+  impact="Bloquear zoom com user-scalable=no e maximum-scale=1 prejudica usuários com baixa visão; meta keywords e revisit-after são ignoradas pelos buscadores atuais; e declarar charset no fim pode forçar o parser a reiniciar a leitura."
+/>

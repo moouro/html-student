@@ -2,11 +2,13 @@
 interface Props {
   title: string;
   code: string;
+  previewHtml?: string;
   caption?: string;
 }
 
-const { title, code, caption } = Astro.props;
+const { title, code, previewHtml, caption } = Astro.props;
 const cleanCode = code.trim();
+const stageHtml = (previewHtml ?? code).trim();
 ---
 
 <section class="demo-card wide-block" data-html-demo aria-label={`Demonstração: ${title}`}>
@@ -24,7 +26,7 @@ const cleanCode = code.trim();
 
     <div class="demo-stage-wrap">
       <div class="demo-stage-label">Preview ao vivo</div>
-      <div class="demo-stage" set:html={cleanCode} />
+      <div class="demo-stage" set:html={stageHtml} />
     </div>
   </div>
 
@@ -137,6 +139,35 @@ const cleanCode = code.trim();
             liveOut.textContent = locked
               ? 'Painel bloqueado: removido do Tab e da árvore de acessibilidade.'
               : 'Painel ativo: foco por teclado e edição liberados.';
+          }
+        });
+      }
+
+      for (const cloneBtn of demo.querySelectorAll('[data-clone-template]')) {
+        if (!(cloneBtn instanceof HTMLButtonElement)) continue;
+        let count = 0;
+        cloneBtn.addEventListener('click', () => {
+          const tplId = cloneBtn.getAttribute('data-clone-template');
+          const targetId = cloneBtn.getAttribute('data-clone-target');
+          if (!tplId || !targetId) return;
+          const tpl = demo.querySelector(`#${CSS.escape(tplId)}`);
+          const target = demo.querySelector(`#${CSS.escape(targetId)}`);
+          if (!(tpl instanceof HTMLTemplateElement) || !(target instanceof HTMLElement)) return;
+
+          count += 1;
+          const fragment = tpl.content.cloneNode(true) as DocumentFragment;
+          const label = fragment.querySelector('[data-item-label]');
+          if (label) {
+            label.textContent = `Item clonado #${count}`;
+          }
+          target.append(fragment);
+
+          const out = demo.querySelector('[data-clone-output]');
+          if (out) {
+            out.textContent =
+              count === 1
+                ? '1 item instanciado a partir do <template>.'
+                : `${count} itens instanciados a partir do <template>.`;
           }
         });
       }
