@@ -164,8 +164,8 @@
 
   .lesson-pager {
     max-width: var(--wide-max);
-    margin-top: 3.5rem;
-    padding-top: 1.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--border-subtle);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

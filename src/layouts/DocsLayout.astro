@@ -7,6 +7,7 @@ import '../styles/layout.css';
 import '../styles/prose.css';
 import '../styles/components.css';
 import Header from '../components/layout/Header.astro';
+import ProgressDialog from '../components/layout/ProgressDialog.astro';
 import SearchDialog, { type SearchItem } from '../components/layout/SearchDialog.astro';
 import Sidebar from '../components/layout/Sidebar.astro';
 import TableOfContents from '../components/layout/TableOfContents.astro';
@@ -17,10 +18,22 @@ interface Props {
   lessons: CollectionEntry<'lessons'>[];
   searchItems: SearchItem[];
   currentSlug?: string;
+  lessonTitle?: string;
+  showReadingProgress?: boolean;
   headings?: MarkdownHeading[];
 }
 
-const { title, description, lessons, searchItems, currentSlug, headings = [] } = Astro.props;
+const {
+  title,
+  description,
+  lessons,
+  searchItems,
+  currentSlug,
+  lessonTitle,
+  showReadingProgress = false,
+  headings = [],
+} = Astro.props;
+const validSlugs = lessons.map((lesson) => lesson.id);
 ---
 
 <!doctype html>
@@ -37,10 +50,10 @@ const { title, description, lessons, searchItems, currentSlug, headings = [] } =
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body data-current-slug={currentSlug} data-lesson-title={lessonTitle}>
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
 
-    <Header />
+    <Header showReadingProgress={showReadingProgress} />
 
     <div class="docs-shell">
       <aside class="sidebar-desktop" aria-label="Menu lateral de lições">
@@ -64,6 +77,65 @@ const { title, description, lessons, searchItems, currentSlug, headings = [] } =
     </dialog>
 
     <SearchDialog items={searchItems} />
+    <ProgressDialog validSlugs={validSlugs} />
+
+    <script is:inline>
+      (() => {
+        try {
+          const raw = window.localStorage.getItem('html-student:progress');
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (!data || typeof data !== 'object') return;
+          const completed = Array.isArray(data.completedLessons) ? data.completedLessons : [];
+          const completedSet = new Set(completed);
+
+          for (const el of document.querySelectorAll('[data-progress-count]')) {
+            const total = Number(el.getAttribute('data-total') || '0');
+            const done = completedSet.size;
+            el.textContent = done === 1 ? `1/${total} concluída` : `${done}/${total} concluídas`;
+          }
+
+          for (const link of document.querySelectorAll('.sidebar-link[data-lesson-slug]')) {
+            const slug = link.getAttribute('data-lesson-slug');
+            if (!slug) continue;
+            const isDone = completedSet.has(slug);
+            link.setAttribute('data-completed', isDone ? 'true' : 'false');
+            link.setAttribute(
+              'data-in-progress',
+              !isDone && data.lastLesson === slug ? 'true' : 'false',
+            );
+          }
+
+          const completeBtn = document.querySelector('[data-toggle-complete]');
+          if (completeBtn) {
+            const slug = completeBtn.getAttribute('data-lesson-slug');
+            const isDone = Boolean(slug && completedSet.has(slug));
+            completeBtn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+            completeBtn.setAttribute('data-completed', isDone ? 'true' : 'false');
+            const label = completeBtn.querySelector('[data-complete-label]');
+            if (label) {
+              label.textContent = isDone ? 'Lição concluída' : 'Marcar lição como concluída';
+            }
+          }
+
+          const resumeCard = document.querySelector('[data-resume-card]');
+          if (resumeCard && data.lastLesson && data.lastLessonTitle) {
+            const hash = data.lastHeadingId ? `#${data.lastHeadingId}` : '';
+            resumeCard.setAttribute('href', `/licoes/${data.lastLesson}${hash}`);
+            const label = resumeCard.querySelector('[data-resume-label]');
+            const target = resumeCard.querySelector('[data-resume-target]');
+            if (label) label.textContent = 'Continuar de onde parou';
+            if (target) {
+              target.textContent = data.lastHeadingTitle
+                ? `${data.lastLessonTitle} — ${data.lastHeadingTitle}`
+                : data.lastLessonTitle;
+            }
+          }
+        } catch {
+          // Ignora indisponibilidade de localStorage
+        }
+      })();
+    </script>
 
     {
       import.meta.env.DEV && (
@@ -205,6 +277,151 @@ const { title, description, lessons, searchItems, currentSlug, headings = [] } =
       }
 
       initMobileNav();
+    </script>
+
+    <script>
+      import {
+        PROGRESS_EVENT,
+        type StudyProgress,
+        formatCompletedCount,
+        loadProgress,
+        recordHeading,
+        recordLessonVisit,
+        toggleLessonCompleted,
+      } from '../scripts/progress';
+
+      function applyProgressToUi(progress: StudyProgress) {
+        const completedSet = new Set(progress.completedLessons);
+
+        for (const el of document.querySelectorAll('[data-progress-count]')) {
+          const total = Number(el.getAttribute('data-total') ?? '0');
+          el.textContent = formatCompletedCount(completedSet.size, total);
+        }
+
+        for (const link of document.querySelectorAll('.sidebar-link[data-lesson-slug]')) {
+          const slug = link.getAttribute('data-lesson-slug');
+          if (!slug) continue;
+          const isDone = completedSet.has(slug);
+          link.setAttribute('data-completed', isDone ? 'true' : 'false');
+          link.setAttribute(
+            'data-in-progress',
+            !isDone && progress.lastLesson === slug ? 'true' : 'false',
+          );
+        }
+
+        const completeBtn = document.querySelector('[data-toggle-complete]');
+        if (completeBtn instanceof HTMLButtonElement) {
+          const slug = completeBtn.getAttribute('data-lesson-slug');
+          const isDone = Boolean(slug && completedSet.has(slug));
+          completeBtn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+          completeBtn.setAttribute('data-completed', isDone ? 'true' : 'false');
+          const label = completeBtn.querySelector('[data-complete-label]');
+          if (label) {
+            label.textContent = isDone ? 'Lição concluída' : 'Marcar lição como concluída';
+          }
+        }
+
+        const resumeCard = document.querySelector('[data-resume-card]');
+        if (resumeCard instanceof HTMLAnchorElement) {
+          const label = resumeCard.querySelector('[data-resume-label]');
+          const target = resumeCard.querySelector('[data-resume-target]');
+
+          if (progress.lastLesson && progress.lastLessonTitle) {
+            const hash = progress.lastHeadingId ? `#${progress.lastHeadingId}` : '';
+            resumeCard.href = `/licoes/${progress.lastLesson}${hash}`;
+            if (label) label.textContent = 'Continuar de onde parou';
+            if (target) {
+              target.textContent = progress.lastHeadingTitle
+                ? `${progress.lastLessonTitle} — ${progress.lastHeadingTitle}`
+                : progress.lastLessonTitle;
+            }
+          } else {
+            resumeCard.href = '/licoes/01-estrutura-e-semantica';
+            if (label) label.textContent = 'Começar pela Lição 01';
+            if (target) target.textContent = 'Estrutura e Semântica';
+          }
+        }
+      }
+
+      function initStudyProgress() {
+        const body = document.body;
+        const currentSlug = body.dataset.currentSlug;
+        const lessonTitle = body.dataset.lessonTitle;
+
+        if (currentSlug && lessonTitle) {
+          applyProgressToUi(recordLessonVisit(currentSlug, lessonTitle));
+        } else {
+          applyProgressToUi(loadProgress());
+        }
+
+        window.addEventListener(PROGRESS_EVENT, (event) => {
+          const custom = event as CustomEvent<StudyProgress>;
+          if (custom.detail) {
+            applyProgressToUi(custom.detail);
+          }
+        });
+
+        const completeBtn = document.querySelector('[data-toggle-complete]');
+        if (completeBtn instanceof HTMLButtonElement) {
+          completeBtn.addEventListener('click', () => {
+            const slug = completeBtn.getAttribute('data-lesson-slug');
+            if (!slug) return;
+            toggleLessonCompleted(slug);
+          });
+        }
+
+        if (currentSlug && lessonTitle) {
+          const headings = Array.from(
+            document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]'),
+          );
+
+          if (headings.length > 0 && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                for (const entry of entries) {
+                  if (entry.isIntersecting) {
+                    const heading = entry.target as HTMLElement;
+                    const text = heading.textContent?.trim() ?? '';
+                    if (heading.id && text) {
+                      recordHeading(currentSlug, lessonTitle, heading.id, text);
+                    }
+                    break;
+                  }
+                }
+              },
+              { rootMargin: '-72px 0px -65% 0px', threshold: 0 },
+            );
+
+            for (const heading of headings) {
+              observer.observe(heading);
+            }
+          }
+        }
+
+        const progressBar = document.querySelector<HTMLElement>('[data-reading-progress]');
+        if (progressBar) {
+          let rafId = 0;
+          const updateBar = () => {
+            rafId = 0;
+            const doc = document.documentElement;
+            const scrollable = doc.scrollHeight - window.innerHeight;
+            const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+            progressBar.style.transform = `scaleX(${ratio})`;
+          };
+
+          const scheduleUpdate = () => {
+            if (!rafId) {
+              rafId = window.requestAnimationFrame(updateBar);
+            }
+          };
+
+          updateBar();
+          window.addEventListener('scroll', scheduleUpdate, { passive: true });
+          window.addEventListener('resize', scheduleUpdate, { passive: true });
+        }
+      }
+
+      initStudyProgress();
     </script>
   </body>
 </html>

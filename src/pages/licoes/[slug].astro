@@ -28,6 +28,8 @@ const lessonNum = String(lesson.data.order).padStart(2, '0');
   lessons={lessons}
   searchItems={searchItems}
   currentSlug={lesson.id}
+  lessonTitle={lesson.data.title}
+  showReadingProgress={true}
   headings={headings}
 >
   <article>
@@ -43,6 +45,34 @@ const lessonNum = String(lesson.data.order).padStart(2, '0');
 
     <div class="prose">
       <Content />
+    </div>
+
+    <div class="lesson-complete-bar">
+      <button
+        type="button"
+        class="ui-btn complete-btn"
+        data-toggle-complete
+        data-lesson-slug={lesson.id}
+        aria-pressed="false"
+      >
+        <svg
+          class="complete-btn-icon"
+          viewBox="0 0 16 16"
+          width="15"
+          height="15"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.5 8.5L6.5 11.5L12.5 4.5"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span data-complete-label>Marcar lição como concluída</span>
+      </button>
     </div>
 
     <nav class="lesson-pager" aria-label="Navegação entre lições">

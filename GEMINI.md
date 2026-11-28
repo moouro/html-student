@@ -24,12 +24,17 @@ Definida a direção visual, registradas as decisões neste arquivo e estruturad
 - Atualizados `Sidebar.astro`, `HtmlDemo.astro` e `src/styles/components.css` com suporte interativo a `inert`, `<output>` e tabelas responsivas sem scroll horizontal na página.
 - Validado em desktop (`1440×900`) e mobile (`375×812`) com 0 erros de console e 0 falhas de rede.
 
+### Fase 4: progresso de estudo e retomada de leitura (concluída)
+- Criado o gerenciador centralizado `src/scripts/progress.ts` usando `localStorage` (`html-student:progress`) com fallback seguro, rastreamento de seção via `IntersectionObserver`, exportação e validação de backup em JSON.
+- Adicionados card de retomada na Home (`index.astro`), barra de progresso de leitura de `2px` no `Header.astro`, indicadores de conclusão/andamento e contador `X/6 concluídas` na `Sidebar.astro`, botão tátil de conclusão no rodapé de `[slug].astro` e `<dialog>` nativo de backup/restauração (`ProgressDialog.astro`), com hidratação inline anti-flicker em `DocsLayout.astro`.
+- Validado fluxo completo (retomada, reload, conclusão, exportar/restaurar JSON e mobile `375×812`) com 0 erros de console e 0 falhas de rede.
+
 ### Repositório e publicação
 - **GitHub**: https://github.com/moouro/html-student (`main`)
 - **Domínio de produção**: https://html.mouro.dev
 - **Cloudflare Pages**: https://html-student.pages.dev (deploy inicial em https://d50e5baf.html-student.pages.dev)
 
-### Próximos passos (Fase 4)
+### Próximos passos (Fase 5)
 - Escrever as lições restantes do bloco "Módulos futuros" (Metadados e SEO técnico, Templates e slots nativos).
 - Publicar atualizações contínuas em `dist/` via Cloudflare Pages após validação de links e contraste.
 

@@ -7,13 +7,23 @@ interface Props {
 }
 
 const { lessons, currentSlug } = Astro.props;
-
+const totalLessons = lessons.length;
 const plannedModules = ['Metadados e SEO técnico', 'Templates e slots nativos'];
 ---
 
-<nav aria-label="Navegação das lições">
+<nav class="sidebar-root" aria-label="Navegação das lições">
   <div class="sidebar-section">
-    <p class="sidebar-heading">Fundamentos modernos</p>
+    <div class="sidebar-heading-row">
+      <p class="sidebar-heading">Fundamentos modernos</p>
+      <span
+        class="sidebar-progress-count tabular-nums"
+        data-progress-count
+        data-total={totalLessons}
+      >
+        0/{totalLessons} concluídas
+      </span>
+    </div>
+
     <ul class="sidebar-nav">
       {
         lessons.map((lesson) => {
@@ -25,9 +35,29 @@ const plannedModules = ['Metadados e SEO técnico', 'Templates e slots nativos']
                 class="sidebar-link"
                 href={`/licoes/${lesson.id}`}
                 aria-current={isCurrent ? 'page' : undefined}
+                data-lesson-slug={lesson.id}
               >
                 <span class="sidebar-index tabular-nums">{index}</span>
                 <span class="sidebar-label">{lesson.data.shortTitle}</span>
+                <span class="sidebar-status" aria-hidden="true">
+                  <svg
+                    class="sidebar-check"
+                    viewBox="0 0 16 16"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span class="sidebar-dot" />
+                </span>
               </a>
             </li>
           );
@@ -43,10 +73,22 @@ const plannedModules = ['Metadados e SEO técnico', 'Templates e slots nativos']
         plannedModules.map((item) => (
           <li class="sidebar-planned">
             <span class="sidebar-label">{item}</span>
-            <span class="sidebar-soon">Fase 4</span>
+            <span class="sidebar-soon">Em breve</span>
           </li>
         ))
       }
     </ul>
   </div>
+
+  <footer class="sidebar-footer">
+    <p class="sidebar-heading">Progresso local</p>
+    <div class="sidebar-footer-actions">
+      <button type="button" class="ui-btn sidebar-backup-btn" data-open-progress-backup="export">
+        Exportar
+      </button>
+      <button type="button" class="ui-btn sidebar-backup-btn" data-open-progress-backup="restore">
+        Restaurar
+      </button>
+    </div>
+  </footer>
 </nav>

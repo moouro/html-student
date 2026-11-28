@@ -102,6 +102,7 @@
     .demo-stage dialog,
     .demo-stage [popover],
     .mobile-nav-dialog,
+    .progress-dialog,
     .demo-stage details > summary::after,
     .toc-mobile > summary::after {
       transform: none !important;

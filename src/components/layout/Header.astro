@@ -1,9 +1,10 @@
 ---
 interface Props {
   showMenuButton?: boolean;
+  showReadingProgress?: boolean;
 }
 
-const { showMenuButton = true } = Astro.props;
+const { showMenuButton = true, showReadingProgress = false } = Astro.props;
 ---
 
 <header class="site-header">
@@ -40,4 +41,12 @@ const { showMenuButton = true } = Astro.props;
       }
     </div>
   </div>
+
+  {
+    showReadingProgress && (
+      <div class="reading-progress" aria-hidden="true">
+        <div class="reading-progress-bar" data-reading-progress />
+      </div>
+    )
+  }
 </header>

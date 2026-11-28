@@ -15,7 +15,7 @@ Produção: https://html.mouro.dev (Pages: https://html-student.pages.dev)
 
 - **Astro (SSG)** com Content Collections em MDX (`src/content/lessons/*.mdx`).
 - **CSS puro moderno** organizado em `@layer` (`tokens`, `base`, `layout`, `prose`, `components`) com variáveis semânticas, `clamp()`, Grid/Flexbox intrínsecos e nesting nativo.
-- **HTML nativo e Vanilla JS mínimo** para busca local (`<dialog>` + `<search>`), cópia de código, posicionamento de `popover` e fallback de `closedby`.
+- **HTML nativo e Vanilla JS mínimo** para busca local (`<dialog>` + `<search>`), cópia de código, posicionamento de `popover`, fallback de `closedby` e progresso de estudo em `localStorage` com exportação/restauração em JSON.
 - **Biome** para formatação e lint.
 
 ## Conteúdo inicial

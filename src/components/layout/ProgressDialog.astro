@@ -1,0 +1,220 @@
+---
+interface Props {
+  validSlugs: string[];
+}
+
+const { validSlugs } = Astro.props;
+const serializedSlugs = JSON.stringify(validSlugs);
+---
+
+<dialog
+  id="progress-backup-dialog"
+  class="progress-dialog"
+  aria-labelledby="progress-dialog-title"
+>
+  <header class="progress-dialog-head">
+    <h2 id="progress-dialog-title" class="progress-dialog-title">Backup do progresso</h2>
+    <button type="button" class="ui-btn" data-close-progress-dialog>Fechar</button>
+  </header>
+
+  <div class="progress-dialog-tabs" role="tablist" aria-label="Modo de backup">
+    <button
+      type="button"
+      class="progress-tab-btn"
+      role="tab"
+      id="tab-export-progress"
+      aria-controls="panel-export-progress"
+      aria-selected="true"
+      data-progress-tab="export"
+    >
+      Exportar
+    </button>
+    <button
+      type="button"
+      class="progress-tab-btn"
+      role="tab"
+      id="tab-restore-progress"
+      aria-controls="panel-restore-progress"
+      aria-selected="false"
+      data-progress-tab="restore"
+    >
+      Restaurar
+    </button>
+  </div>
+
+  <div
+    id="panel-export-progress"
+    class="progress-dialog-body"
+    role="tabpanel"
+    aria-labelledby="tab-export-progress"
+    data-progress-panel="export"
+  >
+    <label class="progress-field-label" for="progress-export-json">
+      JSON salvo localmente neste navegador
+    </label>
+    <textarea
+      id="progress-export-json"
+      class="progress-textarea"
+      rows="9"
+      readonly
+      spellcheck="false"
+    ></textarea>
+    <div class="progress-dialog-actions">
+      <button type="button" class="ui-btn progress-copy-btn" data-copy-progress-json>
+        Copiar JSON
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="panel-restore-progress"
+    class="progress-dialog-body"
+    role="tabpanel"
+    aria-labelledby="tab-restore-progress"
+    data-progress-panel="restore"
+    hidden
+  >
+    <label class="progress-field-label" for="progress-import-json">
+      Cole o JSON exportado de outro navegador
+    </label>
+    <textarea
+      id="progress-import-json"
+      class="progress-textarea"
+      rows="9"
+      placeholder='{"lastLesson":"01-estrutura-e-semantica","completedLessons":["01-estrutura-e-semantica"]}'
+      spellcheck="false"
+    ></textarea>
+    <div class="progress-dialog-actions">
+      <button type="button" class="ui-btn progress-primary-btn" data-restore-progress-json>
+        Restaurar progresso
+      </button>
+    </div>
+  </div>
+
+  <output id="progress-dialog-status" class="progress-dialog-status" aria-live="polite"></output>
+</dialog>
+
+<script id="progress-valid-slugs" type="application/json" set:html={serializedSlugs} />
+
+<script>
+  import { exportProgressJson, importProgressJson } from '../../scripts/progress';
+
+  function initProgressDialog() {
+    const dialog = document.getElementById('progress-backup-dialog');
+    const exportField = document.getElementById('progress-export-json');
+    const importField = document.getElementById('progress-import-json');
+    const statusEl = document.getElementById('progress-dialog-status');
+    const slugsRaw = document.getElementById('progress-valid-slugs')?.textContent ?? '[]';
+
+    if (
+      !(dialog instanceof HTMLDialogElement) ||
+      !(exportField instanceof HTMLTextAreaElement) ||
+      !(importField instanceof HTMLTextAreaElement) ||
+      !(statusEl instanceof HTMLOutputElement)
+    ) {
+      return;
+    }
+
+    const validSlugs: string[] = JSON.parse(slugsRaw);
+    const tabs = Array.from(dialog.querySelectorAll('[data-progress-tab]'));
+    const panels = Array.from(dialog.querySelectorAll('[data-progress-panel]'));
+    const copyBtn = dialog.querySelector('[data-copy-progress-json]');
+    const restoreBtn = dialog.querySelector('[data-restore-progress-json]');
+    const closeBtn = dialog.querySelector('[data-close-progress-dialog]');
+
+    const setStatus = (text: string, tone: 'neutral' | 'good' | 'bad' = 'neutral') => {
+      statusEl.textContent = text;
+      statusEl.dataset.tone = tone;
+    };
+
+    const setMode = (mode: 'export' | 'restore') => {
+      for (const tab of tabs) {
+        const active = tab.getAttribute('data-progress-tab') === mode;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      }
+      for (const panel of panels) {
+        if (panel instanceof HTMLElement) {
+          panel.hidden = panel.getAttribute('data-progress-panel') !== mode;
+        }
+      }
+      setStatus('');
+      if (mode === 'export') {
+        exportField.value = exportProgressJson();
+      }
+    };
+
+    const openDialog = (mode: 'export' | 'restore') => {
+      const mobileNav = document.getElementById('mobile-nav-dialog');
+      if (mobileNav instanceof HTMLDialogElement && mobileNav.open) {
+        mobileNav.close();
+      }
+      setMode(mode);
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      if (mode === 'restore') {
+        importField.focus();
+      } else {
+        exportField.focus();
+        exportField.select();
+      }
+    };
+
+    for (const btn of document.querySelectorAll('[data-open-progress-backup]')) {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-open-progress-backup') === 'restore' ? 'restore' : 'export';
+        openDialog(mode);
+      });
+    }
+
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => {
+        const mode = tab.getAttribute('data-progress-tab') === 'restore' ? 'restore' : 'export';
+        setMode(mode);
+      });
+    }
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    if (copyBtn instanceof HTMLButtonElement) {
+      let timer = 0;
+      copyBtn.addEventListener('click', async () => {
+        exportField.value = exportProgressJson();
+        try {
+          await navigator.clipboard.writeText(exportField.value);
+          copyBtn.textContent = 'Copiado!';
+          copyBtn.dataset.state = 'copied';
+          setStatus('JSON copiado para a área de transferência.', 'good');
+        } catch {
+          exportField.select();
+          setStatus('Não foi possível copiar automaticamente. Use Ctrl+C no campo acima.', 'bad');
+        }
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          copyBtn.textContent = 'Copiar JSON';
+          delete copyBtn.dataset.state;
+        }, 1800);
+      });
+    }
+
+    if (restoreBtn instanceof HTMLButtonElement) {
+      restoreBtn.addEventListener('click', () => {
+        const result = importProgressJson(importField.value, validSlugs);
+        if (!result.ok) {
+          setStatus(result.error, 'bad');
+          return;
+        }
+        exportField.value = exportProgressJson();
+        setStatus('Progresso restaurado com sucesso.', 'good');
+      });
+    }
+  }
+
+  initProgressDialog();
+</script>
