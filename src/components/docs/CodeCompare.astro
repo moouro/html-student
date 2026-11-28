@@ -1,0 +1,43 @@
+---
+interface Props {
+  title?: string;
+  badLabel?: string;
+  goodLabel?: string;
+  badCode: string;
+  goodCode: string;
+  impact: string;
+}
+
+const {
+  title,
+  badLabel = 'Erro comum',
+  goodLabel = 'Jeito certo',
+  badCode,
+  goodCode,
+  impact,
+} = Astro.props;
+---
+
+<section class="compare-card wide-block" aria-label={title ?? 'Comparação de código HTML'}>
+  {title && <header class="compare-head">{title}</header>}
+
+  <div class="compare-grid">
+    <div class="compare-col">
+      <div class="compare-col-label" data-tone="bad">
+        <span>{badLabel}</span>
+      </div>
+      <pre class="compare-pre"><code>{badCode.trim()}</code></pre>
+    </div>
+
+    <div class="compare-col">
+      <div class="compare-col-label" data-tone="good">
+        <span>{goodLabel}</span>
+      </div>
+      <pre class="compare-pre"><code>{goodCode.trim()}</code></pre>
+    </div>
+  </div>
+
+  <footer class="compare-impact">
+    <strong>Impacto no DOM e acessibilidade:</strong> {impact}
+  </footer>
+</section>

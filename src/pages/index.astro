@@ -1,0 +1,78 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { buildSearchItems, getOrderedLessons } from '../lib/lessons';
+
+const lessons = await getOrderedLessons();
+const searchItems = await buildSearchItems();
+
+const references = [
+  {
+    name: 'web.dev / Learn HTML',
+    desc: 'Progressão didática de estrutura, formulários, mídia e padrões atuais.',
+  },
+  {
+    name: 'MDN Web Docs (pt-BR)',
+    desc: 'Definição técnica de elementos, atributos, categorias de conteúdo e DOM.',
+  },
+  {
+    name: 'HTMHell',
+    desc: 'Comparação direta entre marcação genérica e HTML semântico acessível.',
+  },
+  {
+    name: 'Can I Use & Baseline',
+    desc: 'Status de suporte nos navegadores para recursos recentes sem adivinhação.',
+  },
+];
+---
+
+<DocsLayout
+  title="html-student — Guia prático de HTML moderno"
+  description="Documentação técnica e exemplos interativos de HTML moderno em português (pt-BR)."
+  lessons={lessons}
+  searchItems={searchItems}
+>
+  <section class="home-hero">
+    <p class="home-eyebrow">HTML MODERNO · PT-BR</p>
+    <h1 class="home-title">Marcação semântica, nativa e testável direto no navegador</h1>
+    <p class="home-lead">
+      Referência prática em português sobre estrutura de documentos, formulários com validação
+      nativa, componentes sem JavaScript e carregamento eficiente de mídia.
+    </p>
+  </section>
+
+  <section aria-labelledby="lessons-heading">
+    <h2 id="lessons-heading" class="sr-only">Lições disponíveis</h2>
+    <div class="home-grid">
+      {
+        lessons.map((lesson) => {
+          const num = String(lesson.data.order).padStart(2, '0');
+          return (
+            <a class="lesson-card" href={`/licoes/${lesson.id}`}>
+              <span class="lesson-card-num tabular-nums">
+                {num} · {lesson.data.module}
+              </span>
+              <span class="lesson-card-title">{lesson.data.title}</span>
+              <span class="lesson-card-desc">{lesson.data.description}</span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="refs-heading">
+    <h2 id="refs-heading" class="sidebar-heading" style="padding-inline: 0; margin-bottom: 0.75rem;">
+      Referências técnicas
+    </h2>
+    <div class="refs-grid">
+      {
+        references.map((ref) => (
+          <div class="ref-item">
+            <p class="ref-item-name">{ref.name}</p>
+            <p class="ref-item-desc">{ref.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</DocsLayout>

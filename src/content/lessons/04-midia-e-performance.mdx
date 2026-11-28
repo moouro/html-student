@@ -1,0 +1,115 @@
+---
+order: 4
+title: 'Mídia Responsiva e Performance'
+shortTitle: 'Mídia e Performance'
+description: 'Seleção de formato e resolução com <picture> e srcset, prevenção de CLS com width e height, loading="lazy" e fetchpriority.'
+module: 'Módulo 04'
+tags: ['picture', 'srcset', 'sizes', 'loading-lazy', 'fetchpriority', 'cls', 'lcp']
+keywords: ['webp', 'avif', 'aspect-ratio', 'decoding', 'performance', 'alt']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+Imagens costumam ser o maior peso de rede de uma página e a causa mais comum de deslocamento visual (CLS) durante o carregamento. Quatro atributos nativos resolvem formato, tamanho, reserva de espaço e prioridade sem scripts externos.
+
+## Dimensões explícitas contra CLS
+
+Sempre declare `width` e `height` inteiros no elemento `<img>`, mesmo quando o CSS define `max-width: 100%; height: auto;`. O navegador usa esses dois números para calcular o `aspect-ratio` intrínseco e reservar a área exata na página antes mesmo do download da imagem começar.
+
+Para imagens puramente decorativas, mantenha o atributo vazio (`alt=""`) para que leitores de tela as ignorem. Para imagens informativas, descreva o conteúdo ou a função sem prefixos como "Imagem de".
+
+## Resolução com `srcset` e `sizes`
+
+Quando a mesma foto aparece em larguras diferentes conforme a tela, use `srcset` com descritores `w` (largura real do arquivo em pixels) combinado com `sizes` (quanto espaço do layout a imagem ocupa em cada breakpoint):
+
+```html
+<img
+  src="/images/painel-800.webp"
+  srcset="/images/painel-480.webp 480w, /images/painel-800.webp 800w, /images/painel-1200.webp 1200w"
+  sizes="(max-width: 640px) 100vw, 68ch"
+  width="800"
+  height="450"
+  alt="Visão geral do painel de métricas"
+/>
+```
+
+Com `srcset` e `sizes`, o próprio navegador escolhe o arquivo mais econômico considerando a largura do viewport e a densidade de pixels da tela (1x, 2x).
+
+## Direção de arte e formatos com `<picture>`
+
+Use `<picture>` quando precisar trocar o recorte (proporção diferente no mobile e no desktop) ou oferecer formatos modernos como AVIF e WebP mantendo fallback em JPEG/PNG no `<img>` obrigatório no final.
+
+Quando `<source>` altera as dimensões para outra mídia, informe `width` e `height` também no `<source>` correspondente para preservar a proporção correta antes do carregamento.
+
+<HtmlDemo
+  title="Direção de arte responsiva com <picture> e <source>"
+  caption="Acima de 640px carrega o SVG panorâmico 2:1; abaixo de 640px usa a versão compacta 4:3 definida no <img> fallback."
+  code={`<picture>
+  <source
+    media="(min-width: 640px)"
+    srcset="/images/demo-hero-wide.svg"
+    width="800"
+    height="400"
+  />
+  <img
+    src="/images/demo-hero-compact.svg"
+    alt="Diagrama comparando proporções responsivas 2:1 e 4:3"
+    width="400"
+    height="300"
+    decoding="async"
+  />
+</picture>`}
+/>
+
+## `loading="lazy"` vs. `fetchpriority="high"`
+
+Esses dois atributos têm objetivos opostos e não devem ser usados juntos no mesmo elemento:
+
+- Aplique `loading="lazy"` apenas em imagens fora da área visível inicial (abaixo da dobra) para adiar downloads desnecessários.
+- Nunca aplique `loading="lazy"` na imagem principal (LCP) visível ao abrir a página; nela, use `fetchpriority="high"` para antecipar a busca na rede.
+
+<BrowserSupport
+  feature='loading="lazy"'
+  status="widely"
+  label="Suporte amplo"
+  chrome="77"
+  firefox="75"
+  safari="15.4"
+  edge="79"
+  note="Funciona nativamente em <img> e <iframe> sem IntersectionObserver manual."
+  href="https://caniuse.com/loading-lazy-attr"
+/>
+
+<BrowserSupport
+  feature='fetchpriority="high"'
+  status="newly"
+  label="Baseline 2024"
+  chrome="101"
+  firefox="132"
+  safari="17.2"
+  edge="101"
+  note="Use com critério apenas na imagem LCP ou em recursos críticos. Navegadores antigos ignoram o atributo com segurança."
+  href="https://caniuse.com/mdn-html_elements_img_fetchpriority"
+/>
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="Imagem principal (LCP): sem dimensões e lazy vs. reserva de espaço e prioridade"
+  badCode={`<img
+  src="hero-capa.jpg"
+  loading="lazy"
+  style="width: 100%;"
+/>`}
+  goodCode={`<img
+  src="hero-capa.webp"
+  alt="Interface do editor de código com painel lateral"
+  width="1200"
+  height="675"
+  fetchpriority="high"
+  decoding="async"
+/>`}
+  impact="A imagem sem alt fica inacessível ou faz leitores anunciarem o nome do arquivo; sem width e height causa salto de layout (CLS); e loading='lazy' no hero atrasa o LCP esperando o cálculo de layout."
+/>

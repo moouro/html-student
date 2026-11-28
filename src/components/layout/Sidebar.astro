@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  lessons: CollectionEntry<'lessons'>[];
+  currentSlug?: string;
+}
+
+const { lessons, currentSlug } = Astro.props;
+
+const plannedModules = [
+  'Tabelas e dados estruturados',
+  'Acessibilidade prática e ARIA',
+  'Metadados e SEO técnico',
+  'Templates e slots nativos',
+];
+---
+
+<nav aria-label="Navegação das lições">
+  <div class="sidebar-section">
+    <p class="sidebar-heading">Fundamentos modernos</p>
+    <ul class="sidebar-nav">
+      {
+        lessons.map((lesson) => {
+          const isCurrent = lesson.id === currentSlug;
+          const index = String(lesson.data.order).padStart(2, '0');
+          return (
+            <li>
+              <a
+                class="sidebar-link"
+                href={`/licoes/${lesson.id}`}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                <span class="sidebar-index tabular-nums">{index}</span>
+                <span class="sidebar-label">{lesson.data.shortTitle}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+
+  <div class="sidebar-section">
+    <p class="sidebar-heading">Próximos módulos</p>
+    <ul class="sidebar-nav">
+      {
+        plannedModules.map((item) => (
+          <li class="sidebar-planned">
+            <span class="sidebar-label">{item}</span>
+            <span class="sidebar-soon">Fase 2</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>

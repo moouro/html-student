@@ -1,0 +1,153 @@
+# html-student
+
+Guia de estudo e documentação técnica sobre HTML moderno em português (pt-BR), estruturado para leitura rápida e experimentação direta no navegador.
+
+## Referências do projeto
+
+- **web.dev/learn/html**: progressão didática dos módulos e cobertura de padrões modernos.
+- **MDN Web Docs (pt-BR)**: definição de tags, atributos, categorias de conteúdo e comportamento no DOM.
+- **HTMHell**: comparações entre marcação genérica ou inacessível e HTML semântico nativo.
+- **Can I Use**: indicação objetiva de suporte por navegador e status Baseline para recursos recentes.
+- **Linear Docs e aiforui.dev/skills**: referência visual de interface escura de baixo ruído, hierarquia tipográfica clara e separação discreta entre painéis.
+
+## Estratégia de execução
+
+### Fase 1: base funcional e conteúdo inicial
+Definir a direção visual, registrar as decisões neste arquivo e estruturar o site em Astro com tokens CSS, layout de 3 colunas, busca local, três componentes didáticos reutilizáveis e as quatro primeiras lições completas.
+
+### Fase 2: polimento e teste de resistência (concluída)
+- **Micro-interações (`animate` + `remove-animations`)**: entrada de `<dialog>` em `.demo-stage` via `@starting-style` (`scale(0.96)` + `opacity: 0`, `180ms var(--ease-out)`), entrada lateral do drawer mobile com `--ease-drawer` (`240ms`), rotação de chevron em `<details>` (`160ms var(--ease-out)`), feedback de cópia (`"Copiado!"` com `data-state="copied"` e `min-width: 88px`), abertura instantânea sem animação na busca (`Ctrl+K` / `/`) e preservação de fades de opacidade sob `prefers-reduced-motion: reduce`.
+- **Resiliência e breakpoints (`break-ui`)**: grade responsiva validada em `360px` (mobile estreito), `768px` (tablet com drawer lateral), `1024px` (2 colunas) e `1440px` (3 colunas), `overflow-wrap: anywhere` em títulos e `<code>` inline, `SearchDialog` com contagem pluralizada e rodapé de atalhos, e toggle dev-only `?break=worst` (`import.meta.env.DEV`, excluído de `dist/`).
+
+### Próximos passos (Fase 3)
+- Escrever as lições do bloco "Módulos futuros" (Tabelas e dados estruturados, Acessibilidade prática e ARIA, Metadados e SEO técnico, Templates e slots nativos).
+- Publicar o build estático (`dist/`) com verificação final de links e contraste.
+
+## Stack técnica e restrições
+
+- **Framework**: Astro em modo estático (SSG) com Content Collections em MDX (`src/content/lessons/*.mdx`) para importar componentes Astro dentro das lições sem acoplar runtime pesado.
+- **Estilização**: CSS puro moderno em `src/styles/` com `@layer`, variáveis semânticas, `clamp()`, Grid e Flexbox intrínsecos e nesting nativo. Tailwind CSS não faz parte do projeto.
+- **Interatividade**: recursos nativos do HTML (`<dialog>`, `<details>`, `popover`) combinados com Vanilla JS mínimo para busca, cópia de código e estados auxiliares.
+- **Qualidade de código**: formatação e lint padronizados com Biome (`biome.json`).
+
+## Direção visual e design engineering
+
+As decisões de interface seguem a filosofia da skill `emil-design-eng`: superfícies contidas, feedback imediato em ações do usuário e ausência de animação onde ela atrapalha a velocidade.
+
+### Paleta dark mode técnica
+
+Evita preto puro (`#000`) e branco puro (`#fff`) para reduzir fadiga visual durante leitura prolongada.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--bg-canvas` | `#0b0c0e` | Fundo principal da página |
+| `--bg-surface` | `#111317` | Sidebar, cartões e blocos de código |
+| `--bg-elevated` | `#171a20` | Área de preview, cabeçalhos de painel e popovers |
+| `--bg-subtle` | `rgba(255, 255, 255, 0.04)` | Fundo de hover em itens de lista e navegação |
+| `--border-subtle` | `rgba(255, 255, 255, 0.08)` | Divisórias entre colunas e contornos padrão |
+| `--border-strong` | `rgba(255, 255, 255, 0.15)` | Estado hover de controles, foco e bordas destacadas |
+| `--text-primary` | `#eceef2` | Títulos e texto corrido |
+| `--text-secondary` | `#9ba1ae` | Subtítulos, descrições e links inativos |
+| `--text-muted` | `#6c7382` | Metadados, versões de navegador e rótulos de apoio |
+| `--accent` | `#5e9eff` | Links ativos, indicadores de foco e destaque técnico |
+| `--accent-soft` | `rgba(94, 158, 255, 0.14)` | Realce de seleção e fundo de item ativo |
+| `--status-bad` | `#f07178` | Marcador de erro comum (`rgba(240, 113, 120, 0.12)` no fundo) |
+| `--status-good` | `#5fd38d` | Marcador de jeito certo e Baseline (`rgba(95, 211, 141, 0.12)` no fundo) |
+| `--status-warn` | `#e6b450` | Alerta de suporte parcial (`rgba(230, 180, 80, 0.12)` no fundo) |
+
+### Superfícies, bordas e sombras
+
+- Contornos usam bordas de `1px` semitransparentes para separar planos sem depender de sombras pesadas.
+- Painéis elevados recebem apenas uma linha interna sutil no topo (`inset 0 1px 0 rgba(255, 255, 255, 0.05)`).
+- Sombras externas (`0 8px 24px rgba(0, 0, 0, 0.35)`) ficam restritas a camadas flutuantes como `<dialog>` e `popover`.
+- Gradientes decorativos e brilhos neon são proibidos.
+
+### Tipografia e escala fluida
+
+- Fonte de leitura: `Inter` com fallback `system-ui, -apple-system, sans-serif`.
+- Fonte de código: `JetBrains Mono` com fallback `ui-monospace, SFMono-Regular, monospace`.
+- `h1`: `clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem)` com `letter-spacing: -0.02em` e `line-height: 1.2`.
+- `h2`: `clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)` com `letter-spacing: -0.015em`.
+- Corpo de texto: `1rem` com `line-height: 1.65`.
+- Código: `0.875rem` com `line-height: 1.6`.
+- Números de versão, contadores de linhas e índices usam `font-variant-numeric: tabular-nums`.
+
+### Estrutura de layout em 3 colunas
+
+- **Desktop amplo (`>= 1200px`)**: grade com sidebar esquerda sticky (`256px`), coluna central fluida (`minmax(0, 1fr)`) e sumário direito sticky (`220px`). O texto corrido da lição fica limitado a `68ch`, enquanto `<HtmlDemo>` e `<CodeCompare>` podem expandir até `84ch`.
+- **Tablet (`768px` a `1199px`)**: mantém sidebar esquerda e coluna central; o sumário passa para um bloco recolhível no topo do artigo.
+- **Mobile (`< 768px`)**: barra superior fixa e compacta com gatilho para abrir a navegação lateral dentro de um `<dialog>` nativo.
+
+### Regras de movimento e resiliência
+
+- Ações disparadas por teclado, como abrir ou fechar a busca via `Ctrl+K` ou `/`, ocorrem sem animação.
+- Botões respondem ao clique com `transform: scale(0.97)` no `:active` e `transition: transform 160ms var(--ease-out)`.
+- Curvas padronizadas: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` e `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`. É proibido usar `ease-in`, `transition: all` ou entradas a partir de `scale(0)`.
+- Popovers e menus ancorados entram a partir de `scale(0.95)` com `opacity: 0` via `@starting-style` e `transform-origin` no gatilho; modais `<dialog>` mantêm origem centralizada.
+- Efeitos de hover ficam restritos a `@media (hover: hover) and (pointer: fine)`.
+- Sob `@media (prefers-reduced-motion: reduce)`, movimentos de posição e escala são removidos, mantendo apenas transições suaves de opacidade quando ajudarem na compreensão de estado.
+- Regras defensivas de layout para evitar quebras: `min-width: 0` em colunas flex e grid de texto, `overflow-wrap: anywhere` em URLs e trechos inline longos, e `flex-shrink: 0` com `white-space: nowrap` em selos e ícones.
+
+## Componentes didáticos
+
+1. **`<HtmlDemo>`**: painel em duas áreas (lado a lado em larguras maiores e empilhado no mobile) contendo código HTML com botão de cópia — cuja confirmação de texto não altera a largura do botão — e área de preview ao vivo com escopo CSS isolado para evitar vazamento de estilos da documentação.
+2. **`<CodeCompare>`**: grade comparativa de duas colunas inspirada no HTMHell, opondo "Erro comum" (`--status-bad`) a "Jeito certo" (`--status-good`), seguida de uma nota objetiva sobre o impacto na árvore de acessibilidade, no teclado e no DOM.
+3. **`<BrowserSupport>`**: faixa compacta posicionada no cabeçalho da lição ou junto a recursos específicos, exibindo o selo Baseline (por exemplo `Baseline 2024`, `Suporte amplo` ou `Suporte parcial`) e chips discretos para Chrome, Firefox, Safari e Edge com versão mínima em `tabular-nums` e link de referência opcional para Can I Use ou MDN.
+
+## Diretrizes editoriais
+
+Todo texto do site segue a skill `human-writing`: português técnico direto (pt-BR), voz ativa, frases curtas, zero emojis decorativos, zero clichês de IA ou inflação de importância, e exemplos de código fiéis ao comportamento real dos navegadores.
+
+## Estrutura de pastas planejada
+
+```text
+html-student/
+├── GEMINI.md
+├── astro.config.mjs
+├── biome.json
+├── package.json
+└── src/
+    ├── components/
+    │   ├── docs/
+    │   │   ├── BrowserSupport.astro
+    │   │   ├── CodeCompare.astro
+    │   │   └── HtmlDemo.astro
+    │   └── layout/
+    │       ├── Header.astro
+    │       ├── SearchDialog.astro
+    │       ├── Sidebar.astro
+    │       └── TableOfContents.astro
+    ├── content/
+    │   ├── config.ts
+    │   └── lessons/
+    │       ├── 01-estrutura-e-semantica.mdx
+    │       ├── 02-formularios-e-validacao.mdx
+    │       ├── 03-dialog-popover-e-details.mdx
+    │       └── 04-midia-e-performance.mdx
+    ├── layouts/
+    │   └── DocsLayout.astro
+    ├── pages/
+    │   ├── index.astro
+    │   └── licoes/
+    │       └── [slug].astro
+    └── styles/
+        ├── base.css
+        ├── components.css
+        ├── layout.css
+        ├── prose.css
+        └── tokens.css
+```
+
+## Roadmap de lições
+
+### Fase 1 (iniciais)
+- `01-estrutura-e-semantica.mdx`: landmarks (`<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`, `<search>`), hierarquia de títulos e categorias de conteúdo.
+- `02-formularios-e-validacao.mdx`: tipos de `<input>`, `inputmode`, `autocomplete`, associação explícita de `<label>`, validação nativa e mensagens acessíveis.
+- `03-dialog-popover-e-details.mdx`: modais nativos com `<dialog>`, Popover API (`popover`, `popovertarget`) e acordeões exclusivos com `<details name>`.
+- `04-midia-e-performance.mdx`: seleção de formato e resolução com `<picture>` e `srcset`, dimensões explícitas contra CLS, `loading="lazy"` e `fetchpriority`.
+
+### Módulos futuros (Fase 2+)
+- Tabelas e dados estruturados (`<caption>`, `scope`, `<colgroup>`, `<data>`, `<time>`).
+- Acessibilidade prática e uso mínimo de ARIA (`inert`, foco, regiões vivas).
+- Metadados e SEO técnico (`<head>`, Open Graph, `rel`, links canônicos).
+- Modelos e slots nativos (`<template>`, `<slot>`, Shadow DOM declarativo).

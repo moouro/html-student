@@ -1,0 +1,43 @@
+---
+interface Props {
+  showMenuButton?: boolean;
+}
+
+const { showMenuButton = true } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-link" href="/">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <span>html-student</span>
+      <span class="brand-tag">pt-BR</span>
+    </a>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="ui-btn search-trigger"
+        data-open-search
+        aria-keyshortcuts="Control+k /"
+      >
+        <span>Buscar...</span>
+        <kbd class="kbd-hint">Ctrl K</kbd>
+      </button>
+
+      {
+        showMenuButton && (
+          <button
+            type="button"
+            class="ui-btn mobile-menu-btn"
+            data-open-mobile-nav
+            aria-controls="mobile-nav-dialog"
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        )
+      }
+    </div>
+  </div>
+</header>

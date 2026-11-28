@@ -1,0 +1,229 @@
+---
+export interface SearchItem {
+  slug: string;
+  order: number;
+  title: string;
+  description: string;
+  tags: string[];
+  keywords: string[];
+  headings: string[];
+}
+
+interface Props {
+  items: SearchItem[];
+}
+
+const { items } = Astro.props;
+const serialized = JSON.stringify(items);
+---
+
+<dialog id="search-dialog" class="search-dialog" aria-label="Buscar nas lições">
+  <search>
+    <div class="search-input-row">
+      <label class="sr-only" for="docs-search-input">Buscar lição ou conceito HTML</label>
+      <input
+        id="docs-search-input"
+        class="search-input"
+        type="search"
+        placeholder="Buscar por tag, atributo ou lição (ex.: popover, dialog, label)..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="button" class="ui-btn" data-close-search>Esc</button>
+    </div>
+
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Resultados da busca"></ul>
+    <p id="search-empty" class="search-empty" hidden>Nenhuma lição encontrada para este termo.</p>
+    <footer class="search-footer">
+      <span id="search-count" class="tabular-nums">0 resultados</span>
+      <span>↑↓ navegar · Enter abrir · Esc fechar</span>
+    </footer>
+  </search>
+</dialog>
+
+<script id="search-index-data" type="application/json" set:html={serialized} />
+
+<script>
+  interface SearchRecord {
+    slug: string;
+    order: number;
+    title: string;
+    description: string;
+    tags: string[];
+    keywords: string[];
+    headings: string[];
+  }
+
+  function initSearchDialog() {
+    const dialog = document.getElementById('search-dialog');
+    const input = document.getElementById('docs-search-input');
+    const list = document.getElementById('search-results');
+    const empty = document.getElementById('search-empty');
+    const countEl = document.getElementById('search-count');
+    const dataEl = document.getElementById('search-index-data');
+
+    if (
+      !(dialog instanceof HTMLDialogElement) ||
+      !(input instanceof HTMLInputElement) ||
+      !(list instanceof HTMLUListElement) ||
+      !(empty instanceof HTMLElement)
+    ) {
+      return;
+    }
+
+    let items: SearchRecord[] = JSON.parse(dataEl?.textContent ?? '[]');
+    let activeIndex = 0;
+
+    const reloadItems = () => {
+      items = JSON.parse(dataEl?.textContent ?? '[]');
+    };
+
+    document.addEventListener('html-student:search-index-updated', reloadItems);
+
+    const formatCount = (n: number) => (n === 1 ? '1 resultado' : `${n} resultados`);
+
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const renderResults = (query: string) => {
+      const q = normalize(query.trim());
+      const matches = q
+        ? items.filter((item) => {
+            const haystack = normalize(
+              [
+                item.title,
+                item.description,
+                ...item.tags,
+                ...item.keywords,
+                ...item.headings,
+              ].join(' '),
+            );
+            return haystack.includes(q);
+          })
+        : items;
+
+      list.replaceChildren();
+      activeIndex = 0;
+
+      if (countEl) {
+        countEl.textContent = formatCount(matches.length);
+      }
+
+      if (matches.length === 0) {
+        empty.hidden = false;
+        return;
+      }
+
+      empty.hidden = true;
+
+      matches.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+
+        const link = document.createElement('a');
+        link.className = 'search-result-link';
+        link.href = `/licoes/${item.slug}`;
+        link.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+
+        const title = document.createElement('span');
+        title.className = 'search-result-title';
+        title.textContent = `${String(item.order).padStart(2, '0')} · ${item.title}`;
+
+        const desc = document.createElement('span');
+        desc.className = 'search-result-desc';
+        desc.textContent = item.description;
+
+        link.append(title, desc);
+        li.append(link);
+        list.append(li);
+      });
+    };
+
+    const updateSelection = (nextIndex: number) => {
+      const links = Array.from(list.querySelectorAll('.search-result-link'));
+      if (links.length === 0) return;
+      activeIndex = (nextIndex + links.length) % links.length;
+      links.forEach((el, idx) => {
+        const selected = idx === activeIndex ? 'true' : 'false';
+        el.setAttribute('aria-selected', selected);
+        el.parentElement?.setAttribute('aria-selected', selected);
+        if (idx === activeIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    };
+
+    const openSearch = () => {
+      if (dialog.open) return;
+      reloadItems();
+      input.value = '';
+      renderResults('');
+      dialog.showModal();
+      input.focus();
+    };
+
+    for (const btn of document.querySelectorAll('[data-open-search]')) {
+      btn.addEventListener('click', openSearch);
+    }
+
+    for (const btn of document.querySelectorAll('[data-close-search]')) {
+      btn.addEventListener('click', () => dialog.close());
+    }
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    input.addEventListener('input', () => renderResults(input.value));
+
+    input.addEventListener('keydown', (event) => {
+      const links = list.querySelectorAll('.search-result-link');
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dialog.close();
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        updateSelection(activeIndex + 1);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        updateSelection(activeIndex - 1);
+      } else if (event.key === 'Enter' && links.length > 0) {
+        event.preventDefault();
+        const target = links[activeIndex];
+        if (target instanceof HTMLAnchorElement) {
+          window.location.href = target.href;
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const target = event.target;
+      const inEditable =
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT');
+
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (dialog.open) {
+          dialog.close();
+        } else {
+          openSearch();
+        }
+      } else if (event.key === '/' && !inEditable && !dialog.open) {
+        event.preventDefault();
+        openSearch();
+      }
+    });
+  }
+
+  initSearchDialog();
+</script>

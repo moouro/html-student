@@ -1,0 +1,53 @@
+@layer reset, tokens, base, layout, prose, components;
+
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* Superfícies */
+    --bg-canvas: #0b0c0e;
+    --bg-surface: #111317;
+    --bg-elevated: #171a20;
+    --bg-subtle: rgba(255, 255, 255, 0.04);
+
+    /* Bordas */
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+    /* Texto */
+    --text-primary: #eceef2;
+    --text-secondary: #9ba1ae;
+    --text-muted: #6c7382;
+
+    /* Destaque e estados */
+    --accent: #5e9eff;
+    --accent-soft: rgba(94, 158, 255, 0.14);
+
+    --status-bad: #f07178;
+    --status-bad-bg: rgba(240, 113, 120, 0.12);
+    --status-good: #5fd38d;
+    --status-good-bg: rgba(95, 211, 141, 0.12);
+    --status-warn: #e6b450;
+    --status-warn-bg: rgba(230, 180, 80, 0.12);
+
+    /* Tipografia */
+    --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Raios e layout */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --sidebar-w: 256px;
+    --toc-w: 220px;
+    --header-h: 56px;
+    --prose-max: 68ch;
+    --wide-max: 84ch;
+
+    /* Movimento */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}

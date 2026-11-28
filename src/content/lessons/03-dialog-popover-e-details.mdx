@@ -1,0 +1,173 @@
+---
+order: 3
+title: '<dialog>, Popover API e <details>'
+shortTitle: 'Dialog, Popover e Details'
+description: 'Modais nativos na camada superior, menus sem JavaScript com popover e acordeões exclusivos com <details name>.'
+module: 'Módulo 03'
+tags: ['dialog', 'popover', 'details', 'closedby', 'top-layer', 'modal']
+keywords: ['showModal', 'backdrop', 'popovertarget', 'summary', 'acordeao']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+Modais, menus suspensos e painéis expansíveis costumavam exigir bibliotecas para controlar `z-index`, travar foco, gerenciar `Escape` e restaurar o foco ao elemento de origem. Hoje o HTML resolve esses três padrões diretamente no navegador usando a Top Layer (camada superior), fora do fluxo de empilhamento do CSS comum.
+
+| Recurso | Modalidade | Foco | Fechamento padrão | Uso indicado |
+| --- | --- | --- | --- | --- |
+| `<dialog>` (`showModal()`) | Modal | Preso dentro do modal | `Esc`, `method="dialog"` ou `closedby` | Confirmações críticas, formulários modais |
+| `[popover]` | Não modal | Fluxo normal de Tab | Clique fora e `Esc` (`auto`) | Menus, tooltips, avisos transitórios |
+| `<details>` | Inline no fluxo | Fluxo normal de Tab | Clique no `<summary>` | FAQs, acordeões, blocos técnicos |
+
+## Modais nativos com `<dialog>` e `closedby`
+
+Abrir um `<dialog>` com `.showModal()` coloca o elemento na Top Layer, cria o pseudo-elemento `::backdrop`, torna o restante da página `inert` (inacessível por Tab e leitores de tela) e habilita o fechamento pela tecla `Escape`. Um `<form method="dialog">` dentro do modal fecha o diálogo sem JavaScript ao clicar no botão de envio e grava o `value` do botão em `dialog.returnValue`.
+
+<BrowserSupport
+  feature="<dialog>"
+  status="widely"
+  label="Baseline 2022"
+  chrome="37"
+  firefox="98"
+  safari="15.4"
+  edge="79"
+  note="Suporte consolidado para showModal(), ::backdrop e form method='dialog'."
+  href="https://caniuse.com/dialog"
+/>
+
+Para fechar o modal ao clicar no fundo escuro (light-dismiss) sem JavaScript, o HTML adicionou o atributo `closedby="any"`. Por ser recente, ele ainda não está disponível em todos os navegadores e exige fallback simples em JS verificando clique fora do retângulo do diálogo.
+
+<BrowserSupport
+  feature='<dialog closedby="any">'
+  status="partial"
+  label="Suporte parcial"
+  chrome="134"
+  firefox="141"
+  safari="—"
+  edge="134"
+  note="Recurso recente sem suporte estável no Safari. Mantenha um fallback em JS checando ('closedBy' in HTMLDialogElement.prototype) e verificando event.target === dialog com getBoundingClientRect()."
+  href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#closedby"
+/>
+
+<HtmlDemo
+  title="Modal <dialog> com retorno de formulário e closedby"
+  caption="Abra o modal e teste fechar pelo botão Cancelar, pela tecla Esc ou clicando fora da caixa."
+  code={`<button type="button" data-open-dialog="modal-exclusao">
+  Excluir rascunho
+</button>
+
+<dialog id="modal-exclusao" closedby="any" aria-labelledby="titulo-modal">
+  <form method="dialog">
+    <h3 id="titulo-modal" style="margin-bottom: 0.5rem;">Excluir rascunho?</h3>
+    <p style="margin-bottom: 1rem; color: var(--text-secondary);">
+      Essa ação remove o rascunho salvo localmente.
+    </p>
+    <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+      <button type="submit" value="cancel">Cancelar</button>
+      <button type="submit" value="confirm">Confirmar</button>
+    </div>
+  </form>
+</dialog>`}
+/>
+
+## Popover API sem JavaScript
+
+Diferente do modal `<dialog>`, um elemento com `popover` não bloqueia o restante da página. Basta ligar um `<button popovertarget="id">` ao elemento alvo. No modo padrão (`popover="auto"`), o navegador garante que apenas um popover fique aberto por vez e fecha automaticamente ao pressionar `Escape` ou clicar fora.
+
+<BrowserSupport
+  feature="Popover API ([popover])"
+  status="newly"
+  label="Baseline 2024"
+  chrome="114"
+  firefox="125"
+  safari="17"
+  edge="114"
+  note="Menus e painéis flutuantes na Top Layer sem precisar de z-index ou listeners de clique fora."
+  href="https://caniuse.com/mdn-api_htmlelement_popover"
+/>
+
+<HtmlDemo
+  title="Menu declarativo com popover='auto'"
+  caption="Funciona apenas com HTML: abre, fecha com Esc e fecha ao clicar fora."
+  code={`<button type="button" popovertarget="atalhos-popover">
+  Ver atalhos de teclado
+</button>
+
+<div id="atalhos-popover" popover="auto">
+  <p style="font-weight: 600; margin-bottom: 0.375rem;">Atalhos do guia</p>
+  <p style="margin: 0; color: var(--text-secondary);">
+    Pressione <code>Ctrl+K</code> ou <code>/</code> para abrir a busca.
+  </p>
+</div>`}
+/>
+
+## Acordeão exclusivo com `<details name>`
+
+Os elementos `<details>` e `<summary>` criam painéis expansíveis nativos. Ao adicionar o mesmo atributo `name` em vários `<details>`, o navegador passa a fechar o item anterior automaticamente quando outro é aberto, funcionando como acordeão exclusivo sem código JS.
+
+Evite colocar cabeçalhos (`<h2>`, `<h3>`) dentro do `<summary>`: diversos leitores de tela expõem o `<summary>` apenas com papel de botão e removem a semântica do cabeçalho filho. Envolva o grupo em uma `<section aria-label="...">` para dar contexto ao conjunto.
+
+<BrowserSupport
+  feature="<details name>"
+  status="newly"
+  label="Baseline 2024"
+  chrome="120"
+  firefox="130"
+  safari="17.2"
+  edge="120"
+  note="Em navegadores anteriores, os blocos continuam abrindo e fechando normalmente de forma independente."
+  href="https://caniuse.com/mdn-html_elements_details_name"
+/>
+
+<HtmlDemo
+  title="Acordeão exclusivo com <details name>"
+  caption="Abrir um item fecha o anterior automaticamente."
+  code={`<section aria-label="Dúvidas frequentes">
+  <details name="faq-demo" open>
+    <summary>Quando usar dialog em vez de popover?</summary>
+    <p>Use dialog quando a tarefa exigir confirmação ou bloquear o fundo.</p>
+  </details>
+  <details name="faq-demo">
+    <summary>Preciso de JavaScript para o popover?</summary>
+    <p>Não. Os atributos popover e popovertarget controlam abertura e fechamento.</p>
+  </details>
+  <details name="faq-demo">
+    <summary>Posso estilizar o estado aberto?</summary>
+    <p>Sim, usando o seletor details[open] no CSS.</p>
+  </details>
+</section>`}
+/>
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="Modal improvisado com <div> vs. <dialog> nativo"
+  badCode={`<div class="modal-backdrop" style="z-index: 9999;">
+  <div class="modal">
+    <span class="close" onclick="closeModal()">X</span>
+    <p>Confirmar ação?</p>
+  </div>
+</div>`}
+  goodCode={`<dialog id="confirm-dialog" closedby="any" aria-labelledby="dlg-title">
+  <form method="dialog">
+    <h2 id="dlg-title">Confirmar ação?</h2>
+    <button type="submit" value="cancel">Cancelar</button>
+    <button type="submit" value="ok">Confirmar</button>
+  </form>
+</dialog>`}
+  impact="A <div> com z-index alto permite que o foco do Tab escape para trás do fundo escuro, não responde a Esc e não devolve o foco ao botão que a abriu. O <dialog> via showModal() resolve todos esses pontos nativamente."
+/>
+
+<CodeCompare
+  title="Painel expansível com <div> + JS vs. <details> e <summary>"
+  badCode={`<div class="accordion">
+  <div class="acc-title" onclick="toggle(this)">Ver detalhes</div>
+  <div class="acc-body" style="display: none;">Conteúdo...</div>
+</div>`}
+  goodCode={`<details name="grupo">
+  <summary>Ver detalhes</summary>
+  <p>Conteúdo...</p>
+</details>`}
+  impact="O título feito com <div> não recebe foco por teclado nem informa estado expandido/recolhido ao leitor de tela. <details> e <summary> expõem o estado nativamente e funcionam até sem JavaScript."
+/>

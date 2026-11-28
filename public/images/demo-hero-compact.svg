@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" rx="12" fill="#111317"/>
+  <rect x="1" y="1" width="398" height="298" rx="11" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+  <rect x="28" y="28" width="344" height="244" rx="8" fill="#171a20" stroke="rgba(95,211,141,0.35)"/>
+  <text x="48" y="84" fill="#eceef2" font-family="monospace" font-size="18" font-weight="600">img fallback (400×300)</text>
+  <text x="48" y="114" fill="#9ba1ae" font-family="monospace" font-size="13">viewport &lt; 640px</text>
+  <rect x="48" y="148" width="144" height="34" rx="6" fill="rgba(95,211,141,0.12)" stroke="rgba(95,211,141,0.35)"/>
+  <text x="68" y="170" fill="#5fd38d" font-family="monospace" font-size="14">aspect-ratio 4:3</text>
+</svg>

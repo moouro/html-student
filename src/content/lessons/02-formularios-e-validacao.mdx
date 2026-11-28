@@ -1,0 +1,126 @@
+---
+order: 2
+title: 'Formulários e Validação Nativa'
+shortTitle: 'Formulários e Validação'
+description: 'Associação explícita de labels, teclados virtuais com inputmode, autocomplete correto e validação nativa sem bibliotecas.'
+module: 'Módulo 02'
+tags: ['formularios', 'input', 'label', 'validacao', 'inputmode', 'autocomplete']
+keywords: ['user-invalid', 'user-valid', 'pattern', 'aria-describedby', 'reportValidity']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+Formulários nativos já entregam gerenciamento de foco, submissão por teclado, preenchimento automático e validação antes mesmo de qualquer script rodar. O erro mais comum é substituir esses mecanismos por `<div>` e listeners manuais, quebrando o fluxo padrão do navegador.
+
+## Associação explícita de `<label>`
+
+Sempre conecte `<label for="id">` ao `id` correspondente do controle. Mesmo quando o `<input>` está aninhado dentro do `<label>`, a associação explícita via `for` e `id` garante compatibilidade com ferramentas de ditado por voz e amplia a área clicável até o texto do rótulo.
+
+Nunca use `placeholder` no lugar de `<label>`. O texto do placeholder some assim que o usuário começa a digitar e quase sempre falha nos critérios mínimos de contraste. Quando houver dica de formato (como regras de senha ou máscara de CEP), coloque a instrução em texto visível acima do campo e vincule pelo atributo `aria-describedby`.
+
+## Tipos de `<input>`, `inputmode` e `autocomplete`
+
+Cada atributo cumpre um papel distinto e complementar:
+
+- `type` define o controle visual e as regras nativas de validação (`email`, `url`, `tel`, `date`, `number`, `search`).
+- `inputmode` sugere o teclado virtual em celulares e tablets sem impor restrições numéricas indesejadas de `type="number"` (como setas de incremento ou rejeição de zeros à esquerda em CEP e CPF).
+- `autocomplete` informa aos navegadores e gerenciadores de senha qual dado pessoal preencher (`name`, `email`, `postal-code`, `current-password`, `new-password`).
+
+Evite `autocomplete="off"` em campos de login, endereço ou contato: navegadores modernos ignoram o valor nesses contextos. Use tokens específicos como `autocomplete="current-password"` no login e `autocomplete="new-password"` no cadastro.
+
+## Validação nativa e `:user-invalid`
+
+Atributos como `required`, `minlength`, `maxlength`, `min`, `max` e `pattern` validam o valor antes do envio. Em CSS, evite `:invalid` puro porque ele marca o campo em vermelho antes mesmo do usuário interagir com o formulário. Prefira `:user-valid` e `:user-invalid`, que só ativam após edição ou tentativa de envio.
+
+<BrowserSupport
+  feature=":user-valid / :user-invalid"
+  status="newly"
+  label="Baseline 2023"
+  chrome="119"
+  firefox="88"
+  safari="16.5"
+  edge="119"
+  note="As pseudo-classes só aplicam estilo depois que o usuário interage ou envia o formulário, evitando alertas prematuros no carregamento."
+  href="https://caniuse.com/mdn-css_selectors_user-invalid"
+/>
+
+<HtmlDemo
+  title="Formulário com validação nativa, inputmode e :user-invalid"
+  caption="Tente enviar vazio ou digite um CEP inválido e saia do campo para ver :user-invalid e a validação nativa em ação."
+  code={`<form data-demo-form novalidate>
+  <div class="demo-field">
+    <label for="cad-email">E-mail profissional</label>
+    <input
+      id="cad-email"
+      name="email"
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      required
+      placeholder="ana@empresa.com.br"
+    />
+  </div>
+
+  <div class="demo-field">
+    <label for="cad-cep">CEP</label>
+    <span id="cep-hint" class="demo-hint">Digite 8 dígitos sem traço.</span>
+    <input
+      id="cad-cep"
+      name="cep"
+      type="text"
+      inputmode="numeric"
+      autocomplete="postal-code"
+      pattern="[0-9]{8}"
+      maxlength="8"
+      aria-describedby="cep-hint"
+      required
+    />
+  </div>
+
+  <button type="submit">Validar dados</button>
+  <p class="demo-output" aria-live="polite"></p>
+</form>`}
+/>
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="Placeholder como rótulo vs. <label> + aria-describedby"
+  badCode={`<form>
+  <input type="email" placeholder="Seu e-mail *" />
+  <input type="text" placeholder="CEP (somente 8 números)" />
+</form>`}
+  goodCode={`<form>
+  <label for="f-email">E-mail</label>
+  <input id="f-email" type="email" autocomplete="email" required />
+
+  <label for="f-cep">CEP</label>
+  <span id="f-cep-hint">Somente 8 números.</span>
+  <input
+    id="f-cep"
+    type="text"
+    inputmode="numeric"
+    pattern="[0-9]{8}"
+    aria-describedby="f-cep-hint"
+    required
+  />
+</form>`}
+  impact="Sem <label>, leitores de tela anunciam apenas 'campo de edição' ou dependem de heurísticas frágeis. Associar label e aria-describedby preserva a instrução visível após a digitação e amplia a área de clique."
+/>
+
+<CodeCompare
+  title="Botão falso com <div> vs. <button type='submit'>"
+  badCode={`<form id="login">
+  <label for="u">Usuário</label>
+  <input id="u" type="text" required />
+  <div class="submit-btn" onclick="submitForm()">Entrar</div>
+</form>`}
+  goodCode={`<form id="login">
+  <label for="u">Usuário</label>
+  <input id="u" type="text" autocomplete="username" required />
+  <button type="submit">Entrar</button>
+</form>`}
+  impact="Uma <div> com onclick ignora a tecla Enter dentro do input, não entra na ordem de Tab e bloqueia o disparo automático da validação HTML do formulário."
+/>

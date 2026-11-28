@@ -1,0 +1,125 @@
+---
+interface Props {
+  title: string;
+  code: string;
+  caption?: string;
+}
+
+const { title, code, caption } = Astro.props;
+const cleanCode = code.trim();
+---
+
+<section class="demo-card wide-block" data-html-demo aria-label={`Demonstração: ${title}`}>
+  <header class="demo-bar">
+    <span class="demo-title">{title}</span>
+    <button type="button" class="ui-btn demo-copy-btn" data-copy-code>
+      Copiar
+    </button>
+  </header>
+
+  <div class="demo-split">
+    <div class="demo-code-pane">
+      <pre class="demo-pre"><code data-source-code>{cleanCode}</code></pre>
+    </div>
+
+    <div class="demo-stage-wrap">
+      <div class="demo-stage-label">Preview ao vivo</div>
+      <div class="demo-stage" set:html={cleanCode} />
+    </div>
+  </div>
+
+  {caption && <footer class="demo-caption">{caption}</footer>}
+</section>
+
+<script>
+  function initHtmlDemos() {
+    for (const demo of document.querySelectorAll('[data-html-demo]')) {
+      if (demo.hasAttribute('data-initialized')) continue;
+      demo.setAttribute('data-initialized', 'true');
+
+      const copyBtn = demo.querySelector('[data-copy-code]');
+      const codeEl = demo.querySelector('[data-source-code]');
+
+      if (copyBtn instanceof HTMLButtonElement && codeEl) {
+        let timer = 0;
+        copyBtn.addEventListener('click', async () => {
+          const text = codeEl.textContent ?? '';
+          try {
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = 'Copiado!';
+            copyBtn.dataset.state = 'copied';
+          } catch {
+            copyBtn.textContent = 'Erro';
+            delete copyBtn.dataset.state;
+          }
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            copyBtn.textContent = 'Copiar';
+            delete copyBtn.dataset.state;
+          }, 1800);
+        });
+      }
+
+      for (const trigger of demo.querySelectorAll('[data-open-dialog]')) {
+        if (!(trigger instanceof HTMLButtonElement)) continue;
+        trigger.addEventListener('click', () => {
+          const targetId = trigger.getAttribute('data-open-dialog');
+          if (!targetId) return;
+          const dialog = demo.querySelector(`#${CSS.escape(targetId)}`);
+          if (dialog instanceof HTMLDialogElement && !dialog.open) {
+            dialog.showModal();
+          }
+        });
+      }
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        for (const dialog of demo.querySelectorAll('dialog[closedby="any"]')) {
+          if (!(dialog instanceof HTMLDialogElement)) continue;
+          dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            const inside =
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width;
+            if (!inside) {
+              dialog.close();
+            }
+          });
+        }
+      }
+
+      for (const form of demo.querySelectorAll('form[data-demo-form]')) {
+        if (!(form instanceof HTMLFormElement)) continue;
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const out = form.querySelector('.demo-output');
+          if (form.reportValidity() && out) {
+            out.textContent = 'Formulário válido para envio.';
+          } else if (out) {
+            out.textContent = 'Corrija os campos obrigatórios.';
+          }
+        });
+      }
+
+      for (const popover of demo.querySelectorAll('[popover]')) {
+        if (!(popover instanceof HTMLElement) || !popover.id) continue;
+        popover.addEventListener('beforetoggle', (event) => {
+          const toggleEvent = event as ToggleEvent;
+          if (toggleEvent.newState !== 'open') return;
+          const trigger = demo.querySelector(`[popovertarget="${CSS.escape(popover.id)}"]`);
+          if (!(trigger instanceof HTMLElement)) return;
+          const rect = trigger.getBoundingClientRect();
+          const maxWidth = Math.min(300, window.innerWidth - 24);
+          const left = Math.max(12, Math.min(rect.left, window.innerWidth - maxWidth - 12));
+          const top = Math.max(12, Math.min(rect.bottom + 8, window.innerHeight - 140));
+          popover.style.margin = '0';
+          popover.style.inset = `${Math.round(top)}px auto auto ${Math.round(left)}px`;
+        });
+      }
+    }
+  }
+
+  initHtmlDemos();
+</script>

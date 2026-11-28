@@ -1,0 +1,210 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/prose.css';
+import '../styles/components.css';
+import Header from '../components/layout/Header.astro';
+import SearchDialog, { type SearchItem } from '../components/layout/SearchDialog.astro';
+import Sidebar from '../components/layout/Sidebar.astro';
+import TableOfContents from '../components/layout/TableOfContents.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  lessons: CollectionEntry<'lessons'>[];
+  searchItems: SearchItem[];
+  currentSlug?: string;
+  headings?: MarkdownHeading[];
+}
+
+const { title, description, lessons, searchItems, currentSlug, headings = [] } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
+
+    <Header />
+
+    <div class="docs-shell">
+      <aside class="sidebar-desktop" aria-label="Menu lateral de lições">
+        <Sidebar lessons={lessons} currentSlug={currentSlug} />
+      </aside>
+
+      <main id="conteudo-principal" class="main-column">
+        {headings.length > 0 && <TableOfContents headings={headings} variant="mobile" />}
+        <slot />
+      </main>
+
+      {headings.length > 0 && <TableOfContents headings={headings} variant="desktop" />}
+    </div>
+
+    <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" aria-label="Navegação mobile">
+      <div class="mobile-nav-head">
+        <strong>Lições</strong>
+        <button type="button" class="ui-btn" data-close-mobile-nav>Fechar</button>
+      </div>
+      <Sidebar lessons={lessons} currentSlug={currentSlug} />
+    </dialog>
+
+    <SearchDialog items={searchItems} />
+
+    {
+      import.meta.env.DEV && (
+        <div class="break-toggle-bar" role="group" aria-label="Modo de dados (dev)">
+          <button type="button" class="break-toggle-btn" data-break-mode="demo" aria-pressed="true">
+            Demo
+          </button>
+          <button
+            type="button"
+            class="break-toggle-btn"
+            data-break-mode="worst"
+            aria-pressed="false"
+          >
+            Worst case
+          </button>
+        </div>
+      )
+    }
+
+    {
+      import.meta.env.DEV && (
+        <script>
+          function initBreakUiToggle() {
+            const params = new URLSearchParams(window.location.search);
+            const isWorst = params.get('break') === 'worst';
+            const demoBtn = document.querySelector('[data-break-mode="demo"]');
+            const worstBtn = document.querySelector('[data-break-mode="worst"]');
+
+            demoBtn?.setAttribute('aria-pressed', isWorst ? 'false' : 'true');
+            worstBtn?.setAttribute('aria-pressed', isWorst ? 'true' : 'false');
+
+            const switchMode = (mode: 'demo' | 'worst') => {
+              const nextUrl = new URL(window.location.href);
+              if (mode === 'worst') {
+                nextUrl.searchParams.set('break', 'worst');
+              } else {
+                nextUrl.searchParams.delete('break');
+              }
+              window.location.assign(nextUrl.toString());
+            };
+
+            demoBtn?.addEventListener('click', () => switchMode('demo'));
+            worstBtn?.addEventListener('click', () => switchMode('worst'));
+
+            if (!isWorst) return;
+
+            const longTitle =
+              'Estruturas Semânticas Avançadas de Documentos Hipertextuais e Landmarks Interativos de Acessibilidade';
+
+            const mainHeading = document.querySelector('.lesson-title, .home-title');
+            if (mainHeading) {
+              mainHeading.textContent = longTitle;
+            }
+
+            for (const sidebar of document.querySelectorAll('.sidebar-nav')) {
+              const firstLabel = sidebar.querySelector('.sidebar-link .sidebar-label');
+              if (firstLabel) {
+                firstLabel.textContent = longTitle;
+              }
+            }
+
+            const prose = document.querySelector('.prose');
+            if (prose) {
+              const stressParagraph = document.createElement('p');
+              stressParagraph.append(
+                'Stress test inline: ',
+                Object.assign(document.createElement('code'), {
+                  textContent:
+                    '<input autocomplete="section-billing-international-shipping-address-line1" aria-describedby="campo-cep-validacao-internacional-obrigatoria">',
+                }),
+              );
+
+              const stressSupport = document.createElement('aside');
+              stressSupport.className = 'support-bar';
+              stressSupport.setAttribute('aria-label', 'Teste extremo de suporte');
+              stressSupport.innerHTML =
+                '<code class="support-feature">aria-activedescendant-autocomplete-international-shipping</code>' +
+                '<span class="support-badge" data-status="partial">Suporte parcial</span>' +
+                '<div class="support-engines">' +
+                '<span class="engine-chip tabular-nums"><span class="engine-name">C</span><span>134</span></span>' +
+                '<span class="engine-chip tabular-nums"><span class="engine-name">F</span><span>141</span></span>' +
+                '<span class="engine-chip tabular-nums" data-missing="true"><span class="engine-name">S</span><span>—</span></span>' +
+                '<span class="engine-chip tabular-nums"><span class="engine-name">E</span><span>134</span></span>' +
+                '</div>';
+
+              prose.prepend(stressSupport);
+              prose.prepend(stressParagraph);
+            }
+
+            const dataEl = document.getElementById('search-index-data');
+            if (dataEl?.textContent) {
+              const existing = JSON.parse(dataEl.textContent);
+              const extra = Array.from({ length: 24 }, (_, idx) => ({
+                slug: '03-dialog-popover-e-details',
+                order: idx + 5,
+                title: `Tópico de estresse ${idx + 5}: Validação declarativa com constraint-validation-international-endpoint`,
+                description:
+                  'Registro sintético para testar rolagem, pluralização e quebra de linha em resultados de busca.',
+                tags: ['stress', 'popover', 'dialog'],
+                keywords: ['break-ui'],
+                headings: ['Teste de busca'],
+              }));
+              dataEl.textContent = JSON.stringify([...existing, ...extra]);
+              document.dispatchEvent(new CustomEvent('html-student:search-index-updated'));
+            }
+          }
+
+          initBreakUiToggle();
+        </script>
+      )
+    }
+
+    <script>
+      function initMobileNav() {
+        const dialog = document.getElementById('mobile-nav-dialog');
+        const openBtn = document.querySelector('[data-open-mobile-nav]');
+        const closeBtn = document.querySelector('[data-close-mobile-nav]');
+
+        if (!(dialog instanceof HTMLDialogElement) || !(openBtn instanceof HTMLButtonElement)) {
+          return;
+        }
+
+        openBtn.addEventListener('click', () => {
+          dialog.showModal();
+          openBtn.setAttribute('aria-expanded', 'true');
+        });
+
+        closeBtn?.addEventListener('click', () => dialog.close());
+
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) {
+            dialog.close();
+          }
+        });
+
+        dialog.addEventListener('close', () => {
+          openBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      initMobileNav();
+    </script>
+  </body>
+</html>

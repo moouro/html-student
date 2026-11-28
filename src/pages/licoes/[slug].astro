@@ -1,0 +1,74 @@
+---
+import { render } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { buildSearchItems, getOrderedLessons } from '../../lib/lessons';
+
+export async function getStaticPaths() {
+  const lessons = await getOrderedLessons();
+  return lessons.map((lesson, index) => ({
+    params: { slug: lesson.id },
+    props: {
+      lesson,
+      prevLesson: index > 0 ? lessons[index - 1] : null,
+      nextLesson: index < lessons.length - 1 ? lessons[index + 1] : null,
+    },
+  }));
+}
+
+const { lesson, prevLesson, nextLesson } = Astro.props;
+const lessons = await getOrderedLessons();
+const searchItems = await buildSearchItems();
+const { Content, headings } = await render(lesson);
+const lessonNum = String(lesson.data.order).padStart(2, '0');
+---
+
+<DocsLayout
+  title={`${lesson.data.title} — html-student`}
+  description={lesson.data.description}
+  lessons={lessons}
+  searchItems={searchItems}
+  currentSlug={lesson.id}
+  headings={headings}
+>
+  <article>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="lesson-module tabular-nums">Lição {lessonNum}</span>
+        <span>·</span>
+        <span>{lesson.data.module}</span>
+      </div>
+      <h1 class="lesson-title">{lesson.data.title}</h1>
+      <p class="lesson-description">{lesson.data.description}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <nav class="lesson-pager" aria-label="Navegação entre lições">
+      {
+        prevLesson ? (
+          <a class="pager-card" href={`/licoes/${prevLesson.id}`}>
+            <span class="pager-direction">Lição anterior</span>
+            <span class="pager-title">
+              {String(prevLesson.data.order).padStart(2, '0')} · {prevLesson.data.shortTitle}
+            </span>
+          </a>
+        ) : (
+          <div />
+        )
+      }
+
+      {
+        nextLesson && (
+          <a class="pager-card" data-align="end" href={`/licoes/${nextLesson.id}`}>
+            <span class="pager-direction">Próxima lição</span>
+            <span class="pager-title">
+              {String(nextLesson.data.order).padStart(2, '0')} · {nextLesson.data.shortTitle}
+            </span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</DocsLayout>

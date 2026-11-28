@@ -1,0 +1,74 @@
+---
+interface Props {
+  feature: string;
+  status: 'widely' | 'newly' | 'partial';
+  label: string;
+  chrome: string;
+  firefox: string;
+  safari: string;
+  edge: string;
+  note?: string;
+  href?: string;
+  hrefLabel?: string;
+}
+
+const {
+  feature,
+  status,
+  label,
+  chrome,
+  firefox,
+  safari,
+  edge,
+  note,
+  href,
+  hrefLabel = 'Can I Use',
+} = Astro.props;
+
+const engines = [
+  { short: 'C', full: 'Chrome', version: chrome },
+  { short: 'F', full: 'Firefox', version: firefox },
+  { short: 'S', full: 'Safari', version: safari },
+  { short: 'E', full: 'Edge', version: edge },
+];
+---
+
+<aside class="support-bar" aria-label={`Suporte nos navegadores para ${feature}`}>
+  <code class="support-feature">{feature}</code>
+  <span class="support-badge" data-status={status}>{label}</span>
+
+  <div class="support-engines">
+    {
+      engines.map((engine) => {
+        const missing = engine.version === '—' || engine.version.toLowerCase() === 'sem suporte';
+        const ariaText = missing
+          ? `${engine.full}: sem suporte estável`
+          : `${engine.full}: versão ${engine.version} ou superior`;
+
+        return (
+          <span
+            class="engine-chip tabular-nums"
+            data-missing={missing ? 'true' : 'false'}
+            title={ariaText}
+            aria-label={ariaText}
+          >
+            <span class="engine-name" aria-hidden="true">
+              {engine.short}
+            </span>
+            <span>{engine.version}</span>
+          </span>
+        );
+      })
+    }
+
+    {
+      href && (
+        <a class="support-link" href={href} target="_blank" rel="noreferrer noopener">
+          {hrefLabel}
+        </a>
+      )
+    }
+  </div>
+
+  {note && <p class="support-note">{note}</p>}
+</aside>

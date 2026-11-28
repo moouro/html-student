@@ -1,0 +1,141 @@
+---
+order: 1
+title: 'Estrutura e Semântica'
+shortTitle: 'Estrutura e Semântica'
+description: 'Documento mínimo moderno, categorias de conteúdo da MDN, landmarks nativos e hierarquia de títulos sem div soup.'
+module: 'Módulo 01'
+tags: ['landmarks', 'semantica', 'search', 'header', 'main', 'headings']
+keywords: ['html5', 'doctype', 'landmark', 'aria', 'htmhell', 'outline']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+O navegador renderiza HTML mal estruturado mesmo com erros de marcação. O custo aparece na árvore de acessibilidade, nos leitores de tela e na navegação por teclado: elementos genéricos escondem regiões inteiras da página e obrigam o usuário a percorrer link por link.
+
+## Documento mínimo moderno
+
+Todo arquivo HTML começa com quatro peças obrigatórias para evitar modo quirks, definir o idioma de leitura e adaptar a escala em telas pequenas:
+
+```html
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nome da página — Site</title>
+  </head>
+  <body>
+    <!-- conteúdo -->
+  </body>
+</html>
+```
+
+O atributo `lang` em `<html>` define a pronúncia em leitores de tela, a hifenização automática em CSS e a detecção de tradutores. Quando uma palavra ou citação muda de idioma no meio do texto, aplique `lang` diretamente no elemento que envolve o trecho, como `<span lang="en">layout shift</span>`.
+
+## Categorias de conteúdo na MDN
+
+Na especificação do HTML e na documentação da MDN, cada elemento pertence a uma ou mais categorias que determinam onde ele pode aparecer e quais filhos aceita:
+
+| Categoria | Papel no documento | Exemplos |
+| --- | --- | --- |
+| Flow | Quase todo elemento visível dentro do `<body>` | `<p>`, `<div>`, `<ul>`, `<section>` |
+| Sectioning | Define escopo de cabeçalhos e rodapés | `<article>`, `<aside>`, `<nav>`, `<section>` |
+| Heading | Cria a estrutura de tópicos da página | `<h1>` a `<h6>` |
+| Phrasing | Texto e marcação inline dentro de parágrafos | `<a>`, `<code>`, `<em>`, `<strong>` |
+| Interactive | Controles que recebem foco e interação | `<button>`, `<a href>`, `<input>`, `<details>` |
+
+Misturar essas categorias gera comportamento inesperado. Colocar um `<button>` dentro de um `<a href>` cria dois alvos interativos aninhados e quebra a navegação por teclado e leitores de tela.
+
+## Landmarks e o elemento `<search>`
+
+Regiões semânticas (`<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>` e `<search>`) permitem que usuários de tecnologias assistivas saltem diretamente para o conteúdo principal ou para a busca sem precisar ler cabeçalhos repetidos.
+
+<BrowserSupport
+  feature="<search>"
+  status="newly"
+  label="Baseline 2023"
+  chrome="118"
+  firefox="118"
+  safari="17"
+  edge="118"
+  note="Substitui <div role='search'> com semântica nativa. Navegadores antigos tratam a tag como container genérico sem quebrar o layout."
+  href="https://caniuse.com/mdn-html_elements_search"
+/>
+
+Regras práticas para evitar excesso de marcos na página:
+
+- Use apenas um `<main>` visível por página e vincule a ele um link de salto no topo do `<body>`.
+- Quando houver mais de um `<nav>` na mesma página, diferencie cada um com `aria-label` curto, como `aria-label="Principal"` e `aria-label="Paginação"`.
+- Evite repetir o nome da função dentro do rótulo (`aria-label="Navegação principal"` faz o leitor anunciar "Navegação principal, navegação").
+- Use `<section>` com moderação: sem `aria-label` ou `aria-labelledby`, ela apenas agrupa conteúdo; com rótulo, vira um landmark genérico `region`.
+
+<HtmlDemo
+  title="Página com landmarks e <search> nativo"
+  caption="Cada bloco abaixo expõe um marco distinto na árvore de acessibilidade sem precisar de atributos ARIA extras."
+  code={`<header>
+  <strong>Portal Técnico</strong>
+  <nav aria-label="Principal">
+    <a href="#artigo">Artigos</a> ·
+    <a href="#guias">Guias</a>
+  </nav>
+</header>
+
+<main id="artigo">
+  <h1>Semântica no HTML</h1>
+  <search>
+    <form onsubmit="return false">
+      <label for="busca-doc">Filtrar tópicos</label>
+      <input id="busca-doc" type="search" placeholder="Ex.: landmark" />
+    </form>
+  </search>
+  <article>
+    <h2>Por que evitar div soup</h2>
+    <p>Marcos nativos reduzem o número de atalhos necessários para chegar ao texto.</p>
+  </article>
+</main>
+
+<footer>
+  <small>Documentação em português (pt-BR)</small>
+</footer>`}
+/>
+
+## Hierarquia de títulos sem pular níveis
+
+Use um único `<h1>` para o título principal da página e avance em ordem sequencial (`<h2>` seguido de `<h3>`, sem saltar de `<h2>` para `<h4>`). Pular níveis para conseguir um tamanho de fonte menor confunde quem navega pela lista de cabeçalhos. Se precisar ajustar o tamanho visual, mude a classe CSS, não a tag HTML.
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="Cabeçalho e ação com <div> vs. tags semânticas nativas"
+  badCode={`<div class="header">
+  <div class="menu">
+    <div class="link" onclick="go('/guias')">Guias</div>
+  </div>
+  <div class="btn" onclick="openMenu()">Menu</div>
+</div>`}
+  goodCode={`<header>
+  <nav aria-label="Principal">
+    <a href="/guias">Guias</a>
+  </nav>
+  <button type="button" id="open-menu">Menu</button>
+</header>`}
+  impact="A versão com <div> não recebe foco via Tab, não responde a Enter ou Espaço e não aparece como navegação ou botão no leitor de tela. O uso de <nav>, <a> e <button type='button'> entrega foco, atalhos de teclado e papel semântico nativo."
+/>
+
+<CodeCompare
+  title="Área de busca: role='search' manual vs. <search>"
+  badCode={`<div role="search" class="search-box">
+  <input type="text" placeholder="Buscar..." />
+  <span class="go" onclick="search()">Ir</span>
+</div>`}
+  goodCode={`<search>
+  <form action="/busca">
+    <label for="q">Buscar no guia</label>
+    <input id="q" name="q" type="search" />
+    <button type="submit">Buscar</button>
+  </form>
+</search>`}
+  impact="O elemento <search> cria o landmark de busca sem ARIA manual, enquanto <form> com <label> e <button type='submit'> permite enviar a consulta pressionando Enter em qualquer campo."
+/>
