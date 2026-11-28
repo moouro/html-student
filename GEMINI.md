@@ -12,16 +12,20 @@ Guia de estudo e documentação técnica sobre HTML moderno em português (pt-BR
 
 ## Estratégia de execução
 
-### Fase 1: base funcional e conteúdo inicial
-Definir a direção visual, registrar as decisões neste arquivo e estruturar o site em Astro com tokens CSS, layout de 3 colunas, busca local, três componentes didáticos reutilizáveis e as quatro primeiras lições completas.
+### Fase 1: base funcional e conteúdo inicial (concluída)
+Definida a direção visual, registradas as decisões neste arquivo e estruturado o site em Astro com tokens CSS, layout de 3 colunas, busca local, três componentes didáticos reutilizáveis e as quatro primeiras lições completas.
 
 ### Fase 2: polimento e teste de resistência (concluída)
 - **Micro-interações (`animate` + `remove-animations`)**: entrada de `<dialog>` em `.demo-stage` via `@starting-style` (`scale(0.96)` + `opacity: 0`, `180ms var(--ease-out)`), entrada lateral do drawer mobile com `--ease-drawer` (`240ms`), rotação de chevron em `<details>` (`160ms var(--ease-out)`), feedback de cópia (`"Copiado!"` com `data-state="copied"` e `min-width: 88px`), abertura instantânea sem animação na busca (`Ctrl+K` / `/`) e preservação de fades de opacidade sob `prefers-reduced-motion: reduce`.
 - **Resiliência e breakpoints (`break-ui`)**: grade responsiva validada em `360px` (mobile estreito), `768px` (tablet com drawer lateral), `1024px` (2 colunas) e `1440px` (3 colunas), `overflow-wrap: anywhere` em títulos e `<code>` inline, `SearchDialog` com contagem pluralizada e rodapé de atalhos, e toggle dev-only `?break=worst` (`import.meta.env.DEV`, excluído de `dist/`).
 
+### Repositório e publicação
+- **GitHub**: https://github.com/moouro/html-student (`main`)
+- **Cloudflare Pages (produção)**: https://html-student.pages.dev (deploy inicial em https://d50e5baf.html-student.pages.dev)
+
 ### Próximos passos (Fase 3)
 - Escrever as lições do bloco "Módulos futuros" (Tabelas e dados estruturados, Acessibilidade prática e ARIA, Metadados e SEO técnico, Templates e slots nativos).
-- Publicar o build estático (`dist/`) com verificação final de links e contraste.
+- Publicar atualizações contínuas em `dist/` via Cloudflare Pages após validação de links e contraste.
 
 ## Stack técnica e restrições
 

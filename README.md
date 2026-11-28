@@ -2,6 +2,8 @@
 
 Guia de estudo e referência técnica sobre HTML moderno em português (pt-BR), estruturado para leitura rápida e testes diretos no navegador.
 
+Produção: https://html-student.pages.dev
+
 ## Referências
 
 - **web.dev / Learn HTML**: progressão didática e cobertura de padrões atuais.
