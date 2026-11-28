@@ -19,13 +19,18 @@ Definida a direção visual, registradas as decisões neste arquivo e estruturad
 - **Micro-interações (`animate` + `remove-animations`)**: entrada de `<dialog>` em `.demo-stage` via `@starting-style` (`scale(0.96)` + `opacity: 0`, `180ms var(--ease-out)`), entrada lateral do drawer mobile com `--ease-drawer` (`240ms`), rotação de chevron em `<details>` (`160ms var(--ease-out)`), feedback de cópia (`"Copiado!"` com `data-state="copied"` e `min-width: 88px`), abertura instantânea sem animação na busca (`Ctrl+K` / `/`) e preservação de fades de opacidade sob `prefers-reduced-motion: reduce`.
 - **Resiliência e breakpoints (`break-ui`)**: grade responsiva validada em `360px` (mobile estreito), `768px` (tablet com drawer lateral), `1024px` (2 colunas) e `1440px` (3 colunas), `overflow-wrap: anywhere` em títulos e `<code>` inline, `SearchDialog` com contagem pluralizada e rodapé de atalhos, e toggle dev-only `?break=worst` (`import.meta.env.DEV`, excluído de `dist/`).
 
+### Fase 3: expansão de conteúdo (concluída)
+- Adicionadas as lições `05-acessibilidade-e-aria.mdx` (Accessibility Tree, Primeira Regra do ARIA, foco com `tabindex` e `:focus-visible`, `inert`, `skip-link` e regiões vivas com `<output>`) e `06-tabelas-e-dados-estruturados.mdx` (`<caption>`, `<thead>`/`<tbody>`/`<tfoot>`, `scope`, `<colgroup>`, `tabular-nums` e `.demo-table-wrap` com rolagem contida).
+- Atualizados `Sidebar.astro`, `HtmlDemo.astro` e `src/styles/components.css` com suporte interativo a `inert`, `<output>` e tabelas responsivas sem scroll horizontal na página.
+- Validado em desktop (`1440×900`) e mobile (`375×812`) com 0 erros de console e 0 falhas de rede.
+
 ### Repositório e publicação
 - **GitHub**: https://github.com/moouro/html-student (`main`)
 - **Domínio de produção**: https://html.mouro.dev
 - **Cloudflare Pages**: https://html-student.pages.dev (deploy inicial em https://d50e5baf.html-student.pages.dev)
 
-### Próximos passos (Fase 3)
-- Escrever as lições do bloco "Módulos futuros" (Tabelas e dados estruturados, Acessibilidade prática e ARIA, Metadados e SEO técnico, Templates e slots nativos).
+### Próximos passos (Fase 4)
+- Escrever as lições restantes do bloco "Módulos futuros" (Metadados e SEO técnico, Templates e slots nativos).
 - Publicar atualizações contínuas em `dist/` via Cloudflare Pages após validação de links e contraste.
 
 ## Stack técnica e restrições
@@ -151,8 +156,10 @@ html-student/
 - `03-dialog-popover-e-details.mdx`: modais nativos com `<dialog>`, Popover API (`popover`, `popovertarget`) e acordeões exclusivos com `<details name>`.
 - `04-midia-e-performance.mdx`: seleção de formato e resolução com `<picture>` e `srcset`, dimensões explícitas contra CLS, `loading="lazy"` e `fetchpriority`.
 
-### Módulos futuros (Fase 2+)
-- Tabelas e dados estruturados (`<caption>`, `scope`, `<colgroup>`, `<data>`, `<time>`).
-- Acessibilidade prática e uso mínimo de ARIA (`inert`, foco, regiões vivas).
+### Fase 3 (concluída)
+- `05-acessibilidade-e-aria.mdx`: árvore de acessibilidade, Primeira Regra do ARIA, gerenciamento de foco, `inert`, `skip-link` e regiões vivas (`aria-live` / `<output>`).
+- `06-tabelas-e-dados-estruturados.mdx`: `<caption>`, `<thead>`/`<tbody>`/`<tfoot>`, `scope`, `<colgroup>`, `tabular-nums` e rolagem responsiva contida.
+
+### Módulos futuros (Fase 4+)
 - Metadados e SEO técnico (`<head>`, Open Graph, `rel`, links canônicos).
 - Modelos e slots nativos (`<template>`, `<slot>`, Shadow DOM declarativo).

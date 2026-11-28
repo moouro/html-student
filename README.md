@@ -24,6 +24,8 @@ Produção: https://html.mouro.dev (Pages: https://html-student.pages.dev)
 - `02` — Formulários e Validação Nativa (`<label>`, `inputmode`, `autocomplete` e `:user-invalid`)
 - `03` — `<dialog>`, Popover API e `<details>` (`closedby`, Top Layer e `<details name>`)
 - `04` — Mídia Responsiva e Performance (`<picture>`, `srcset`, `width`/`height`, `loading="lazy"` e `fetchpriority`)
+- `05` — Acessibilidade, Foco e ARIA (Accessibility Tree, Primeira Regra do ARIA, `inert`, `skip-link` e `<output>`)
+- `06` — Tabelas Semânticas e Dados Tabulares (`<caption>`, `scope`, `<colgroup>`, `tabular-nums` e rolagem contida)
 
 Cada lição combina texto direto com três componentes reutilizáveis: `<HtmlDemo>` (código e preview ao vivo), `<CodeCompare>` ("Erro comum" vs. "Jeito certo") e `<BrowserSupport>` (selos de Baseline e versões).
 

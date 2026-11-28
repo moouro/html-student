@@ -1,0 +1,167 @@
+---
+order: 6
+title: 'Tabelas Semânticas e Dados Tabulares'
+shortTitle: 'Tabelas e Dados'
+description: 'Anatomia semântica de tabelas com caption, scope e colgroup, alinhamento com tabular-nums e rolagem responsiva acessível.'
+module: 'Módulo 06'
+tags: ['table', 'caption', 'scope', 'colgroup', 'tabular-nums', 'dados']
+keywords: ['thead', 'tbody', 'tfoot', 'th', 'td', 'overflow-x', 'region']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+O elemento `<table>` existe exclusivamente para representar dados tabulares — informações que se relacionam em duas dimensões (linhas e colunas). Usar tabelas para alinhar colunas visuais de página força leitores de tela a anunciar contagem de células e coordenadas em conteúdo que não é tabular; para layout visual, use CSS Grid ou Flexbox.
+
+## Anatomia semântica da tabela
+
+Uma tabela bem estruturada comunica título, cabeçalhos, corpo e rodapé sem precisar de ARIA adicional:
+
+- `<caption>`: primeiro filho de `<table>`; funciona como título e nome acessível da tabela na lista de elementos do leitor de tela.
+- `<thead>`, `<tbody>` e `<tfoot>`: separam cabeçalho, linhas de dados e totais ou notas de rodapé.
+- `<th scope="col">` e `<th scope="row">`: associam explicitamente cada célula de cabeçalho à sua coluna ou linha. Em tabelas simples, `scope` evita ambiguidade e dispensa o uso de `headers`/`id`.
+- `<colgroup>` e `<col>`: agrupam colunas logo após `<caption>` para aplicar largura ou estilo por coluna sem repetir classes em cada `<td>`.
+
+<BrowserSupport
+  feature="<table>, <caption>, <th scope>, <colgroup>"
+  status="widely"
+  label="Suporte universal"
+  chrome="1"
+  firefox="1"
+  safari="1"
+  edge="12"
+  note="Semântica tabular nativa suportada em todos os navegadores e tecnologias assistivas."
+  href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/table"
+/>
+
+## Alinhamento numérico com `tabular-nums`
+
+Em colunas de preços, quantidades ou versões, algarismos proporcionais têm larguras diferentes (`1` ocupa menos espaço que `8`), desalinhando casas decimais e dificultando a comparação vertical. Aplicar `font-variant-numeric: tabular-nums` e `text-align: right` nas células numéricas mantém todas as colunas alinhadas.
+
+<BrowserSupport
+  feature="font-variant-numeric: tabular-nums"
+  status="widely"
+  label="Suporte amplo"
+  chrome="52"
+  firefox="34"
+  safari="9.1"
+  edge="79"
+  note="Garante largura fixa por dígito quando a fonte possui suporte OpenType (como Inter e JetBrains Mono)."
+  href="https://caniuse.com/mdn-css_properties_font-variant-numeric"
+/>
+
+## Rolagem responsiva sem quebrar a página
+
+Tabelas com várias colunas não cabem em telas de `360px` ou `375px` sem comprimir texto. Em vez de deixar a página inteira vazar horizontalmente, envolva apenas a `<table>` em um contêiner com `overflow-x: auto`.
+
+Como áreas com barra de rolagem precisam ser alcançáveis por teclado, adicione `tabindex="0"`, `role="region"` e `aria-labelledby` apontando para o `id` do `<caption>`. Assim, usuários de teclado conseguem focar o wrapper e rolar com as setas horizontais.
+
+<HtmlDemo
+  title="Tabela semântica responsiva com <caption>, scope, <colgroup> e tabular-nums"
+  caption="Em telas estreitas, a rolagem ocorre apenas dentro da região da tabela sem gerar scroll horizontal na página."
+  code={`<div class="demo-table-wrap" role="region" aria-labelledby="cap-elementos" tabindex="0">
+  <table>
+    <caption id="cap-elementos">Especificação e suporte de elementos nativos</caption>
+    <colgroup>
+      <col style="width: 30%;" />
+      <col style="width: 32%;" />
+      <col style="width: 20%;" />
+      <col style="width: 18%;" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Elemento</th>
+        <th scope="col">Categoria</th>
+        <th scope="col" class="num">Baseline</th>
+        <th scope="col" class="num">Atributos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>&lt;search&gt;</code></th>
+        <td>Flow / Landmark</td>
+        <td class="num">2023</td>
+        <td class="num">0</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>&lt;dialog&gt;</code></th>
+        <td>Flow / Top Layer</td>
+        <td class="num">2022</td>
+        <td class="num">2</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>&lt;details&gt;</code></th>
+        <td>Interactive</td>
+        <td class="num">2024</td>
+        <td class="num">2</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row" colspan="3">Total de elementos listados</th>
+        <td class="num">3</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>`}
+/>
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="Grid de <div> sem semântica vs. <table> com <caption> e scope"
+  badCode={`<div class="grid-table">
+  <div class="row header">
+    <div>Recurso</div><div>Chrome</div>
+  </div>
+  <div class="row">
+    <div>Popover</div><div>114</div>
+  </div>
+</div>`}
+  goodCode={`<table>
+  <caption>Suporte por navegador</caption>
+  <thead>
+    <tr>
+      <th scope="col">Recurso</th>
+      <th scope="col">Chrome</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Popover</th>
+      <td>114</td>
+    </tr>
+  </tbody>
+</table>`}
+  impact="A versão com <div> perde atalhos de navegação célula a célula nos leitores de tela e não relaciona valores aos cabeçalhos. A <table> com <caption> e scope anuncia automaticamente linha e coluna de cada célula."
+/>
+
+<CodeCompare
+  title="<td> em negrito no lugar de <th scope>"
+  badCode={`<table>
+  <tr>
+    <td><strong>Módulo</strong></td>
+    <td><strong>Status</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Formulários</strong></td>
+    <td>Publicado</td>
+  </tr>
+</table>`}
+  goodCode={`<table>
+  <thead>
+    <tr>
+      <th scope="col">Módulo</th>
+      <th scope="col">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Formulários</th>
+      <td>Publicado</td>
+    </tr>
+  </tbody>
+</table>`}
+  impact="<strong> altera apenas a ênfase visual; não cria associação programática com as células abaixo ou ao lado. Apenas <th scope='col'> e <th scope='row'> expõem o papel columnheader e rowheader."
+/>

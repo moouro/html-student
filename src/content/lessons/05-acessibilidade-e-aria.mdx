@@ -1,0 +1,115 @@
+---
+order: 5
+title: 'Acessibilidade, Foco e ARIA'
+shortTitle: 'Acessibilidade e ARIA'
+description: 'Árvore de acessibilidade, Primeira Regra do ARIA, foco por teclado, bloqueio com inert, skip-link e regiões vivas.'
+module: 'Módulo 05'
+tags: ['acessibilidade', 'aria', 'inert', 'tabindex', 'focus-visible', 'aria-live']
+keywords: ['a11y', 'accessibility-tree', 'skip-link', 'output', 'aria-hidden']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+Além da árvore visual do DOM, o navegador constrói a árvore de acessibilidade (*Accessibility Tree*), consumida por leitores de tela, software de ditado por voz e navegação por teclado. Cada elemento nativo já entra nessa árvore com papel, nome acessível e estado; atributos ARIA só preenchem lacunas quando o HTML não oferece um elemento equivalente.
+
+## A Primeira Regra do ARIA
+
+A especificação WAI-ARIA resume o critério principal em uma frase: se existir um elemento ou atributo HTML nativo com o comportamento necessário, use o elemento nativo em vez de adaptar uma `<div>` com ARIA.
+
+Um `<button type="button">` entrega foco via `Tab`, ativação por `Enter` e `Espaço`, estado `disabled` e papel `button` sem nenhum script. Uma `<div role="button">` anuncia apenas o papel para leitores de tela, mas continua ignorando teclado até você reimplementar tudo manualmente.
+
+## Gerenciamento de foco e `:focus-visible`
+
+O atributo `tabindex` controla a participação de um elemento na navegação sequencial por `Tab`:
+
+- `tabindex="0"`: inclui um elemento não interativo na ordem natural do DOM (usado em contêineres roláveis ou widgets customizados com papel ARIA).
+- `tabindex="-1"`: remove o elemento da ordem de `Tab`, mas permite mover o foco para ele via JavaScript com `.focus()` (útil para títulos de destino após navegação ou modais).
+- Valores positivos (`tabindex="1"`, `"2"`): nunca use. Eles quebram a sequência natural do documento e confundem quem navega pelo teclado.
+
+No CSS, prefira `:focus-visible` em vez de `:focus` para exibir o anel de foco apenas quando o navegador detecta navegação por teclado ou foco programático relevante, sem suprimir o contorno padrão sem substituto de alto contraste.
+
+<BrowserSupport
+  feature=":focus-visible"
+  status="widely"
+  label="Suporte amplo"
+  chrome="86"
+  firefox="85"
+  safari="15.4"
+  edge="86"
+  note="Permite manter foco nítido no teclado sem acionar anel visual em cliques de mouse."
+  href="https://caniuse.com/css-focus-visible"
+/>
+
+## Bloqueio com `inert`, `skip-link` e regiões vivas
+
+O atributo booleano `inert` torna uma região inteira e todos os seus descendentes inativos: o navegador impede cliques, seleção de texto, foco por `Tab` e leitura na árvore de acessibilidade. É a forma nativa de desativar o fundo de gavetas laterais não modais ou painéis em carregamento.
+
+<BrowserSupport
+  feature="inert"
+  status="newly"
+  label="Baseline 2023"
+  chrome="102"
+  firefox="112"
+  safari="15.5"
+  edge="102"
+  note="Substitui loops manuais aplicando tabindex='-1' e aria-hidden='true' em dezenas de elementos."
+  href="https://caniuse.com/mdn-html_global_attributes_inert"
+/>
+
+Dois outros recursos nativos completam o fluxo de teclado e feedback sem ruído:
+
+- **Skip-link**: link posicionado no início do `<body>` (`<a href="#conteudo-principal">`) que fica visível ao receber foco e permite pular menus extensos com um único `Enter`.
+- **Regiões vivas (`aria-live` e `<output>`)**: avisam mudanças dinâmicas sem mover o foco. O elemento `<output>` já possui papel implícito `status` (equivalente a `aria-live="polite"`), anunciando o texto na próxima pausa da leitura sem interromper o usuário como `aria-live="assertive"` faria.
+
+<HtmlDemo
+  title="Skip-link interno, bloqueio com inert e anúncio em <output>"
+  caption="Pressione Tab para revelar o skip-link ou clique em Bloquear painel com inert e tente focar ou editar os campos abaixo."
+  code={`<div style="display: grid; gap: 0.625rem;">
+  <a class="demo-skip" href="#painel-inert-demo">Pular para o painel de edição</a>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+    <button type="button" data-toggle-inert="painel-inert-demo" aria-pressed="false">
+      Bloquear painel com inert
+    </button>
+    <output class="demo-live-output" data-live-status aria-live="polite">
+      Painel ativo: foco por teclado e edição liberados.
+    </output>
+  </div>
+
+  <section id="painel-inert-demo" tabindex="-1" aria-label="Painel editável">
+    <div class="demo-field">
+      <label for="inert-nome">Nome do módulo</label>
+      <input id="inert-nome" type="text" value="Acessibilidade nativa" />
+    </div>
+    <button type="button" style="margin-top: 0.5rem;">Salvar rascunho</button>
+  </section>
+</div>`}
+/>
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="Div com role='button' sem teclado vs. <button type='button'> nativo"
+  badCode={`<div role="button" tabindex="0" onclick="abrirFiltro()">
+  Filtrar lições
+</div>`}
+  goodCode={`<button type="button" id="abrir-filtro">
+  Filtrar lições
+</button>`}
+  impact="A <div> com onclick não dispara com Espaço nem Enter quando o foco está nela, exigindo listeners manuais de keydown e keyup. O <button type='button'> entrega teclado, foco e estado nativamente."
+/>
+
+<CodeCompare
+  title="Ícone SVG sem rótulo acessível vs. aria-label + aria-hidden"
+  badCode={`<button type="button">
+  <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>`}
+  goodCode={`<button type="button" aria-label="Fechar aviso">
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </svg>
+</button>`}
+  impact="Sem texto nem aria-label, o leitor de tela anuncia apenas 'botão' sem explicar a ação. O aria-hidden='true' no SVG evita que o traço vetorial seja lido separadamente."
+/>

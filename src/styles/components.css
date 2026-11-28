@@ -692,6 +692,100 @@
       color: var(--text-muted);
       min-height: 1.2em;
     }
+
+    & [inert],
+    & [inert] * {
+      opacity: 0.45;
+      user-select: none;
+    }
+
+    & .demo-skip {
+      position: relative;
+      display: inline-block;
+      align-self: start;
+      width: fit-content;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--accent);
+      font-size: 0.75rem;
+      text-decoration: none;
+
+      &:not(:focus):not(:focus-visible) {
+        opacity: 0.65;
+      }
+    }
+
+    & .demo-live-output {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    & .demo-table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+    }
+
+    & table {
+      width: 100%;
+      min-width: 480px;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      text-align: left;
+    }
+
+    & caption {
+      padding: 0.625rem 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+    }
+
+    & th,
+    & td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    & thead th {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-elevated);
+    }
+
+    & tbody th {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    & tbody td {
+      color: var(--text-secondary);
+    }
+
+    & tfoot th,
+    & tfoot td {
+      border-bottom: 0;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+    }
+
+    & .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
   }
 
   .demo-caption {

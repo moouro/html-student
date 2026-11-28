@@ -118,6 +118,28 @@ const cleanCode = code.trim();
           popover.style.inset = `${Math.round(top)}px auto auto ${Math.round(left)}px`;
         });
       }
+
+      for (const toggleBtn of demo.querySelectorAll('[data-toggle-inert]')) {
+        if (!(toggleBtn instanceof HTMLButtonElement)) continue;
+        toggleBtn.addEventListener('click', () => {
+          const targetId = toggleBtn.getAttribute('data-toggle-inert');
+          if (!targetId) return;
+          const target = demo.querySelector(`#${CSS.escape(targetId)}`);
+          if (!(target instanceof HTMLElement)) return;
+
+          target.inert = !target.inert;
+          const locked = target.inert;
+          toggleBtn.setAttribute('aria-pressed', locked ? 'true' : 'false');
+          toggleBtn.textContent = locked ? 'Desbloquear painel' : 'Bloquear painel com inert';
+
+          const liveOut = demo.querySelector('[data-live-status]');
+          if (liveOut) {
+            liveOut.textContent = locked
+              ? 'Painel bloqueado: removido do Tab e da árvore de acessibilidade.'
+              : 'Painel ativo: foco por teclado e edição liberados.';
+          }
+        });
+      }
     }
   }
 

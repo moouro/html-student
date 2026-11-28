@@ -8,12 +8,7 @@ interface Props {
 
 const { lessons, currentSlug } = Astro.props;
 
-const plannedModules = [
-  'Tabelas e dados estruturados',
-  'Acessibilidade prática e ARIA',
-  'Metadados e SEO técnico',
-  'Templates e slots nativos',
-];
+const plannedModules = ['Metadados e SEO técnico', 'Templates e slots nativos'];
 ---
 
 <nav aria-label="Navegação das lições">
@@ -48,7 +43,7 @@ const plannedModules = [
         plannedModules.map((item) => (
           <li class="sidebar-planned">
             <span class="sidebar-label">{item}</span>
-            <span class="sidebar-soon">Fase 2</span>
+            <span class="sidebar-soon">Fase 4</span>
           </li>
         ))
       }
