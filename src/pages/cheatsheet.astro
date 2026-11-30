@@ -185,7 +185,7 @@ const headings = [
       </div>
 
       <h2 id="midia-e-scripts">Mídia e carregamento de scripts</h2>
-      <p>Atributos declarativos que evitam deslocamento visual (CLS) e bloqueio na leitura do HTML.</p>
+      <p>Atributos declarativos que evitam deslocamento visual (CLS) e bloqueio do parser.</p>
 
       <div
         class="demo-table-wrap wide-block"
@@ -215,12 +215,12 @@ const headings = [
             </tr>
             <tr>
               <th scope="row"><code>loading="lazy"</code></th>
-              <td>Adia o download até perto da área visível</td>
+              <td>Adia o download até perto do viewport</td>
               <td>Imagens e <code>&lt;iframe&gt;</code> fora da área visível inicial</td>
             </tr>
             <tr>
               <th scope="row"><code>&lt;script type="module"&gt;</code></th>
-              <td>Baixa em paralelo e executa após a leitura do HTML</td>
+              <td>Baixa em paralelo e executa após o parser ler o HTML</td>
               <td>Padrão recomendado para JS moderno</td>
             </tr>
             <tr>
