@@ -17,8 +17,8 @@ Modais, menus suspensos e painéis expansíveis costumavam exigir bibliotecas pa
 | Recurso | Modalidade | Foco | Fechamento padrão | Uso indicado |
 | --- | --- | --- | --- | --- |
 | `<dialog>` (`showModal()`) | Modal | Preso dentro do modal | `Esc`, `method="dialog"` ou `closedby` | Confirmações críticas, formulários modais |
-| `[popover]` | Não modal | Fluxo normal de Tab | Clique fora e `Esc` (`auto`) | Menus, tooltips, avisos transitórios |
-| `<details>` | Inline no fluxo | Fluxo normal de Tab | Clique no `<summary>` | FAQs, acordeões, blocos técnicos |
+| `[popover]` | Não modal | Navegação normal com Tab | Clique fora e `Esc` (`auto`) | Menus, tooltips, avisos transitórios |
+| `<details>` | Inline no fluxo | Navegação normal com Tab | Clique no `<summary>` | FAQs, acordeões, blocos técnicos |
 
 ## Modais nativos com `<dialog>` e `closedby`
 
@@ -83,7 +83,7 @@ Diferente do modal `<dialog>`, um elemento com `popover` não bloqueia o restant
   firefox="125"
   safari="17"
   edge="114"
-  note="Menus e painéis flutuantes na Top Layer sem precisar de z-index ou listeners de clique fora."
+  note="Menus e painéis flutuantes na Top Layer sem precisar de z-index ou eventos manuais para detectar clique fora."
   href="https://caniuse.com/mdn-api_htmlelement_popover"
 />
 

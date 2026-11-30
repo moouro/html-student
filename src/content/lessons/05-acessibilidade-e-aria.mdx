@@ -24,11 +24,11 @@ Um `<button type="button">` entrega foco via `Tab`, ativação por `Enter` e `Es
 
 O atributo `tabindex` controla a participação de um elemento na navegação sequencial por `Tab`:
 
-- `tabindex="0"`: inclui um elemento não interativo na ordem natural do DOM (usado em contêineres roláveis ou widgets customizados com papel ARIA).
+- `tabindex="0"`: inclui um elemento não interativo na ordem natural do DOM (usado em contêineres roláveis ou componentes customizados com papel ARIA).
 - `tabindex="-1"`: remove o elemento da ordem de `Tab`, mas permite mover o foco para ele via JavaScript com `.focus()` (útil para títulos de destino após navegação ou modais).
 - Valores positivos (`tabindex="1"`, `"2"`): nunca use. Eles quebram a sequência natural do documento e confundem quem navega pelo teclado.
 
-No CSS, prefira `:focus-visible` em vez de `:focus` para exibir o anel de foco apenas quando o navegador detecta navegação por teclado ou foco programático relevante, sem suprimir o contorno padrão sem substituto de alto contraste.
+No CSS, prefira `:focus-visible` em vez de `:focus` para exibir o contorno de foco apenas quando o navegador detecta navegação por teclado ou foco programático relevante, sem suprimir o contorno padrão sem substituto de alto contraste.
 
 <BrowserSupport
   feature=":focus-visible"
@@ -38,7 +38,7 @@ No CSS, prefira `:focus-visible` em vez de `:focus` para exibir o anel de foco a
   firefox="85"
   safari="15.4"
   edge="86"
-  note="Permite manter foco nítido no teclado sem acionar anel visual em cliques de mouse."
+  note="Permite manter foco nítido no teclado sem exibir o contorno em cliques de mouse."
   href="https://caniuse.com/css-focus-visible"
 />
 
@@ -54,14 +54,14 @@ O atributo booleano `inert` torna uma região inteira e todos os seus descendent
   firefox="112"
   safari="15.5"
   edge="102"
-  note="Substitui loops manuais aplicando tabindex='-1' e aria-hidden='true' em dezenas de elementos."
+  note="Substitui laços manuais em JavaScript aplicando tabindex='-1' e aria-hidden='true' em dezenas de elementos."
   href="https://caniuse.com/mdn-html_global_attributes_inert"
 />
 
 Dois outros recursos nativos completam o fluxo de teclado e feedback sem ruído:
 
 - **Skip-link**: link posicionado no início do `<body>` (`<a href="#conteudo-principal">`) que fica visível ao receber foco e permite pular menus extensos com um único `Enter`.
-- **Regiões vivas (`aria-live` e `<output>`)**: avisam mudanças dinâmicas sem mover o foco. O elemento `<output>` já possui papel implícito `status` (equivalente a `aria-live="polite"`), anunciando o texto na próxima pausa da leitura sem interromper o usuário como `aria-live="assertive"` faria.
+- **Regiões vivas (`aria-live` e `<output>`)**: anunciam mudanças dinâmicas sem mover o foco. O elemento `<output>` já possui papel implícito `status` (equivalente a `aria-live="polite"`), anunciando o texto na próxima pausa da leitura sem interromper o usuário como `aria-live="assertive"` faria.
 
 <HtmlDemo
   title="Skip-link interno, bloqueio com inert e anúncio em <output>"
@@ -98,7 +98,7 @@ Dois outros recursos nativos completam o fluxo de teclado e feedback sem ruído:
   goodCode={`<button type="button" id="abrir-filtro">
   Filtrar lições
 </button>`}
-  impact="A <div> com onclick não dispara com Espaço nem Enter quando o foco está nela, exigindo listeners manuais de keydown e keyup. O <button type='button'> entrega teclado, foco e estado nativamente."
+  impact="A <div> com onclick não dispara com Espaço nem Enter quando o foco está nela, exigindo tratamento manual de keydown e keyup em JavaScript. O <button type='button'> entrega teclado, foco e estado nativamente."
 />
 
 <CodeCompare

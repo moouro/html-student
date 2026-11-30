@@ -12,13 +12,13 @@ import BrowserSupport from '../../components/docs/BrowserSupport.astro';
 import CodeCompare from '../../components/docs/CodeCompare.astro';
 import HtmlDemo from '../../components/docs/HtmlDemo.astro';
 
-HTML bem estruturado reduz o trabalho do JavaScript. Quando o documento define claramente onde os scripts entram na fila do parser e expõe estados e contratos declarativos no próprio HTML, o código JS deixa de depender de seletores frágeis e listeners improvisados.
+HTML bem estruturado reduz o trabalho do JavaScript. Quando o documento define claramente onde os scripts entram na fila de leitura do navegador e expõe estados e contratos declarativos no próprio HTML, o código JS deixa de depender de seletores frágeis e eventos improvisados.
 
 ## `<script>`: `defer`, `async`, `type="module"` e `importmap`
 
-Sem atributos, uma tag `<script src="...">` no `<head>` interrompe o parser HTML enquanto baixa e executa o arquivo, atrasando a renderização inicial.
+Sem atributos, uma tag `<script src="...">` no `<head>` interrompe a leitura do HTML enquanto baixa e executa o arquivo, atrasando a exibição inicial.
 
-| Modo | Bloqueia o parser? | Ordem de execução | Quando usar |
+| Modo | Bloqueia o HTML? | Ordem de execução | Quando usar |
 | --- | --- | --- | --- |
 | `<script src="...">` | Sim | Imediata | Evitar no `<head>` salvo necessidade crítica síncrona |
 | `<script async>` | Apenas ao executar | Quem baixar primeiro | Scripts independentes (analytics, métricas) |
@@ -46,7 +46,7 @@ Para usar módulos ES diretamente no navegador sem bundler, declare `<script typ
   firefox="108"
   safari="16.4"
   edge="89"
-  note="Permite resolver especificadores de módulos nativamente no navegador sem etapa de build."
+  note="Permite mapear nomes de módulos nativamente no navegador sem etapa de build."
   href="https://caniuse.com/import-maps"
 />
 
@@ -112,7 +112,7 @@ Três recursos nativos tornam a integração entre HTML e JavaScript previsível
   goodCode={`<head>
   <script type="module" src="/js/app.js"></script>
 </head>`}
-  impact="Scripts sem defer ou type='module' no <head> travam a análise do HTML, atrasam a primeira pintura e falham ao buscar elementos do <body> que ainda não foram parseados."
+  impact="Scripts sem defer ou type='module' no <head> travam a leitura do HTML, atrasam a exibição inicial da página e falham ao buscar elementos do <body> que ainda não existem no DOM."
 />
 
 <CodeCompare

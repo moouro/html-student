@@ -12,7 +12,7 @@ import BrowserSupport from '../../components/docs/BrowserSupport.astro';
 import CodeCompare from '../../components/docs/CodeCompare.astro';
 import HtmlDemo from '../../components/docs/HtmlDemo.astro';
 
-Formulários nativos já entregam gerenciamento de foco, submissão por teclado, preenchimento automático e validação antes mesmo de qualquer script rodar. O erro mais comum é substituir esses mecanismos por `<div>` e listeners manuais, quebrando o fluxo padrão do navegador.
+Formulários nativos já entregam gerenciamento de foco, submissão por teclado, preenchimento automático e validação antes mesmo de qualquer script rodar. O erro mais comum é substituir esses mecanismos por `<div>` e eventos manuais em JavaScript, quebrando o fluxo padrão do navegador.
 
 ## Associação explícita de `<label>`
 
@@ -28,7 +28,7 @@ Cada atributo cumpre um papel distinto e complementar:
 - `inputmode` sugere o teclado virtual em celulares e tablets sem impor restrições numéricas indesejadas de `type="number"` (como setas de incremento ou rejeição de zeros à esquerda em CEP e CPF).
 - `autocomplete` informa aos navegadores e gerenciadores de senha qual dado pessoal preencher (`name`, `email`, `postal-code`, `current-password`, `new-password`).
 
-Evite `autocomplete="off"` em campos de login, endereço ou contato: navegadores modernos ignoram o valor nesses contextos. Use tokens específicos como `autocomplete="current-password"` no login e `autocomplete="new-password"` no cadastro.
+Evite `autocomplete="off"` em campos de login, endereço ou contato: navegadores modernos ignoram o valor nesses contextos. Use valores específicos como `autocomplete="current-password"` no login e `autocomplete="new-password"` no cadastro.
 
 ## Validação nativa e `:user-invalid`
 

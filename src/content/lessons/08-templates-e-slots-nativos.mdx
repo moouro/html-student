@@ -16,13 +16,13 @@ Quando uma interface precisa repetir blocos de marcação ou encapsular estilos 
 
 ## Conteúdo inerte com `<template>`
 
-Tudo o que está dentro de `<template>` é analisado pelo parser do navegador para validar a sintaxe, mas permanece **inerte** dentro de um `DocumentFragment` separado (`template.content`):
+Tudo o que está dentro de `<template>` é lido pelo navegador para validar a sintaxe, mas permanece **inerte** dentro de um `DocumentFragment` separado (`template.content`):
 
 - Imagens (`<img>`) e vídeos não disparam requisições de rede até serem clonados e inseridos no documento.
 - Scripts internos não executam e estilos internos não afetam a página.
 - Seletores como `document.querySelector()` não encontram elementos dentro do `<template>`, evitando colisões de `id`.
 
-Para instanciar o conteúdo quando o usuário acionar uma ação, clone o fragmento com `template.content.cloneNode(true)` e anexe o resultado ao contêiner de destino.
+Para instanciar o conteúdo quando o usuário acionar um comando, clone o fragmento com `template.content.cloneNode(true)` e anexe o resultado ao contêiner de destino.
 
 <BrowserSupport
   feature="<template>"
@@ -66,7 +66,7 @@ Para instanciar o conteúdo quando o usuário acionar uma ação, clone o fragme
 
 Em componentes com Shadow DOM, o elemento `<slot>` define pontos de encaixe onde o conteúdo enviado pelo documento externo (*Light DOM*) é projetado. Um `<slot>` sem atributo recebe o conteúdo padrão; um `<slot name="badge">` recebe elementos marcados com `slot="badge"`.
 
-Com **Declarative Shadow DOM**, basta colocar `shadowrootmode="open"` em um `<template>` filho direto do elemento hospedeiro. O navegador cria o Shadow Root durante o parse do HTML estático, aplicando encapsulamento de CSS e projetando os `<slot>` imediatamente, sem depender de JavaScript inicial nem de hidratação.
+Com **Declarative Shadow DOM**, basta colocar `shadowrootmode="open"` em um `<template>` filho direto do elemento hospedeiro. O navegador cria o Shadow Root durante a leitura do HTML estático, aplicando encapsulamento de CSS e projetando os `<slot>` imediatamente, sem depender de JavaScript inicial nem de hidratação.
 
 <BrowserSupport
   feature='<template shadowrootmode="open">'
@@ -76,7 +76,7 @@ Com **Declarative Shadow DOM**, basta colocar `shadowrootmode="open"` em um `<te
   firefox="123"
   safari="16.4"
   edge="111"
-  note="Permite renderizar componentes com Shadow DOM diretamente em HTML estático (SSG/SSR) sem flash de conteúdo sem estilo."
+  note="Permite renderizar componentes com Shadow DOM diretamente em HTML estático (SSG/SSR) sem piscar conteúdo sem estilo (FOUC)."
   href="https://caniuse.com/declarative-shadow-dom"
 />
 

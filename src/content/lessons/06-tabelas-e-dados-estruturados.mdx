@@ -55,7 +55,7 @@ Em colunas de preços, quantidades ou versões, algarismos proporcionais têm la
 
 Tabelas com várias colunas não cabem em telas de `360px` ou `375px` sem comprimir texto. Em vez de deixar a página inteira vazar horizontalmente, envolva apenas a `<table>` em um contêiner com `overflow-x: auto`.
 
-Como áreas com barra de rolagem precisam ser alcançáveis por teclado, adicione `tabindex="0"`, `role="region"` e `aria-labelledby` apontando para o `id` do `<caption>`. Assim, usuários de teclado conseguem focar o wrapper e rolar com as setas horizontais.
+Como áreas com barra de rolagem precisam ser alcançáveis por teclado, adicione `tabindex="0"`, `role="region"` e `aria-labelledby` apontando para o `id` do `<caption>`. Assim, usuários de teclado conseguem focar o contêiner e rolar com as setas horizontais.
 
 <HtmlDemo
   title="Tabela semântica responsiva com <caption>, scope, <colgroup> e tabular-nums"
@@ -163,5 +163,5 @@ Como áreas com barra de rolagem precisam ser alcançáveis por teclado, adicion
     </tr>
   </tbody>
 </table>`}
-  impact="<strong> altera apenas a ênfase visual; não cria associação programática com as células abaixo ou ao lado. Apenas <th scope='col'> e <th scope='row'> expõem o papel columnheader e rowheader."
+  impact="<strong> altera apenas a ênfase visual; não associa o cabeçalho às células abaixo ou ao lado. Apenas <th scope='col'> e <th scope='row'> expõem o papel columnheader e rowheader."
 />

@@ -2,7 +2,7 @@
 order: 1
 title: 'Estrutura e Semântica'
 shortTitle: 'Estrutura e Semântica'
-description: 'Documento mínimo moderno, categorias de conteúdo da MDN, landmarks nativos e hierarquia de títulos sem div soup.'
+description: 'Documento mínimo moderno, categorias de conteúdo da MDN, landmarks nativos e hierarquia de títulos sem excesso de divs genéricas (div soup).'
 module: 'Módulo 01'
 tags: ['landmarks', 'semantica', 'search', 'header', 'main', 'headings']
 keywords: ['html5', 'doctype', 'landmark', 'aria', 'htmhell', 'outline']
@@ -16,7 +16,7 @@ O navegador renderiza HTML mal estruturado mesmo com erros de marcação. O cust
 
 ## Documento mínimo moderno
 
-Todo arquivo HTML começa com quatro peças obrigatórias para evitar modo quirks, definir o idioma de leitura e adaptar a escala em telas pequenas:
+Todo arquivo HTML começa com quatro peças obrigatórias para evitar o modo de compatibilidade legado (quirks mode), definir o idioma de leitura e adaptar a escala em telas pequenas:
 
 ```html
 <!doctype html>
@@ -60,7 +60,7 @@ Regiões semânticas (`<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>` e `<s
   firefox="118"
   safari="17"
   edge="118"
-  note="Substitui <div role='search'> com semântica nativa. Navegadores antigos tratam a tag como container genérico sem quebrar o layout."
+  note="Substitui <div role='search'> com semântica nativa. Navegadores antigos tratam a tag como contêiner genérico sem quebrar o layout."
   href="https://caniuse.com/mdn-html_elements_search"
 />
 

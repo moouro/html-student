@@ -12,7 +12,7 @@ import BrowserSupport from '../../components/docs/BrowserSupport.astro';
 import CodeCompare from '../../components/docs/CodeCompare.astro';
 import HtmlDemo from '../../components/docs/HtmlDemo.astro';
 
-O elemento `<head>` não aparece na área renderizada da página, mas define como navegadores, leitores de tela, buscadores e redes sociais interpretam e priorizam o documento. Um `<head>` desorganizado atrasa o carregamento inicial, duplica URLs indexadas e gera cartões sociais quebrados.
+O elemento `<head>` não aparece na área renderizada da página, mas define como navegadores, leitores de tela, buscadores e redes sociais interpretam e priorizam o documento. Um `<head>` desorganizado atrasa o carregamento inicial, duplica URLs indexadas e gera prévias quebradas ao compartilhar links.
 
 ## Ordem recomendada no `<head>`
 
@@ -76,7 +76,7 @@ Para buscadores entenderem explicitamente o tipo de conteúdo (artigo técnico, 
 
 <HtmlDemo
   title="<head> completo com URL canônica, Open Graph e JSON-LD"
-  caption="O código à esquerda mostra a marcação real do <head>; à direita, como aba do navegador e cartão social interpretam esses metadados."
+  caption="O código à esquerda mostra a marcação real do <head>; à direita, como a aba do navegador e a prévia de compartilhamento interpretam esses metadados."
   code={`<head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -152,5 +152,5 @@ Para buscadores entenderem explicitamente o tipo de conteúdo (artigo técnico, 
   />
   <link rel="canonical" href="https://html.mouro.dev/licoes/07-metadados-e-seo-tecnico" />
 </head>`}
-  impact="Bloquear zoom com user-scalable=no e maximum-scale=1 prejudica usuários com baixa visão; meta keywords e revisit-after são ignoradas pelos buscadores atuais; e declarar charset no fim pode forçar o parser a reiniciar a leitura."
+  impact="Bloquear zoom com user-scalable=no e maximum-scale=1 prejudica usuários com baixa visão; meta keywords e revisit-after são ignoradas pelos buscadores atuais; e declarar charset no fim pode forçar o navegador a reiniciar a leitura do HTML."
 />
