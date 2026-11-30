@@ -1,0 +1,141 @@
+---
+order: 9
+title: 'Links, Mídia Embutida e Micro-semântica'
+shortTitle: 'Links, Vídeo e Iframe'
+description: 'Boas práticas de links, <video> e <audio> com legendas <track>, <iframe> seguro com sandbox e tags de micro-semântica úteis.'
+module: 'Módulo 09'
+tags: ['links', 'video', 'audio', 'track', 'iframe', 'sandbox', 'dl', 'figure', 'time']
+keywords: ['noopener', 'download', 'blockquote', 'cite', 'data', 'captions']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+Além de texto e formulários, páginas reais combinam links externos, mídia incorporada e blocos descritivos com datas, citações e pares chave-valor. Usar os elementos certos evita vazamentos de segurança em `<iframe>`, torna vídeos acessíveis e entrega significado claro ao DOM sem depender de classes CSS arbitrárias.
+
+## Links nativos além do básico
+
+O elemento `<a href>` existe exclusivamente para navegação entre URLs ou âncoras na mesma página. Quando o clique dispara uma ação no estado da interface (abrir modal, alternar painel, salvar), use `<button type="button">`.
+
+- `download`: sugere ao navegador baixar o arquivo da mesma origem em vez de navegar para ele (`<a href="/guia.pdf" download="guia-html.pdf">`).
+- `rel="noopener"`: impede que uma página externa aberta com `target="_blank"` acesse `window.opener` da guia de origem. Navegadores modernos já aplicam `noopener` por padrão em `target="_blank"`, mas declarar explicitamente documenta a intenção e cobre ambientes antigos.
+- Texto do link: evite rótulos genéricos como `"Clique aqui"` ou `"Saiba mais"`. Descreva o destino no próprio texto (`"Especificação do elemento dialog"`).
+
+## `<video>`, `<audio>` e legendas com `<track>`
+
+Prefira os controles nativos (`controls`) em `<video>` e `<audio>` antes de construir players customizados em JavaScript. Sempre informe `width` e `height` no `<video>` para evitar deslocamento de layout (CLS) e use `poster` para exibir uma imagem leve antes do usuário iniciar a reprodução.
+
+Ofereça múltiplos formatos com `<source>` (`video/webm` seguido de `video/mp4`) e inclua legendas sincronizadas em formato WebVTT com `<track kind="captions">`:
+
+```html
+<video controls width="800" height="450" poster="/images/capa-aula.webp">
+  <source src="/media/intro.webm" type="video/webm" />
+  <source src="/media/intro.mp4" type="video/mp4" />
+  <track src="/media/legendas-pt.vtt" kind="captions" srclang="pt-BR" label="Português" default />
+</video>
+```
+
+<BrowserSupport
+  feature="<track> (WebVTT)"
+  status="widely"
+  label="Suporte amplo"
+  chrome="23"
+  firefox="31"
+  safari="6"
+  edge="12"
+  note="Suportado em todos os navegadores para legendas (captions), subtítulos (subtitles) e descrições."
+  href="https://caniuse.com/webvtt"
+/>
+
+## `<iframe>` seguro com `title`, `sandbox` e `loading="lazy"`
+
+Incorporar mapas, vídeos externos ou painéis de terceiros exige três cuidados obrigatórios:
+
+1. `title`: descreve o conteúdo do quadro para leitores de tela (`title="Mapa da unidade"`). Sem `title`, tecnologias assistivas anunciam apenas a URL ou `"quadro sem título"`.
+2. `sandbox`: restringe permissões do documento incorporado. Comece com `sandbox=""` (bloqueio máximo) e libere apenas o mínimo necessário, como `sandbox="allow-scripts allow-same-origin"`. Nunca combine `allow-scripts` e `allow-same-origin` para conteúdo não confiável da mesma origem, pois o script embutido conseguiria remover o próprio `sandbox`.
+3. `loading="lazy"`: adia o carregamento de `<iframe>` fora da janela visível inicial.
+
+<BrowserSupport
+  feature='<iframe loading="lazy">'
+  status="newly"
+  label="Baseline 2023"
+  chrome="77"
+  firefox="121"
+  safari="16.4"
+  edge="79"
+  note="Economiza rede e memória em embeds abaixo da dobra sem código JavaScript."
+  href="https://caniuse.com/loading-lazy-attr"
+/>
+
+## Micro-semântica útil no dia a dia
+
+Cinco pares de tags resolvem citações, fichas técnicas, datas e valores legíveis por máquina com marcação enxuta:
+
+- `<dl>`, `<dt>` e `<dd>`: listas de definição ou pares chave-valor (especificações, glossários, metadados).
+- `<figure>` e `<figcaption>`: unidade independente (diagrama, tabela de referência, citação) com legenda associada.
+- `<blockquote>` e `<cite>`: citação em bloco (com URL opcional no atributo `cite`) e `<cite>` reservado ao **título da obra**, não ao nome do autor.
+- `<time datetime="2026-11-30">30 de novembro de 2026</time>`: formato legível para humanos com data normalizada em ISO 8601 no atributo `datetime`.
+- `<data value="2024">Baseline 2024</data>`: associa um valor legível por código ao texto exibido.
+
+<HtmlDemo
+  title="Composição com <figure>, <blockquote>, <dl>, <time> e <data>"
+  caption="Cada bloco expressa sua relação semântica diretamente no DOM sem depender de classes auxiliares."
+  code={`<figure style="margin-bottom: 0.75rem;">
+  <blockquote cite="https://html.spec.whatwg.org/">
+    <p style="margin: 0; color: var(--text-secondary);">
+      O elemento figure representa um fluxo independente com legenda opcional.
+    </p>
+  </blockquote>
+  <figcaption style="margin-top: 0.375rem; font-size: 0.75rem; color: var(--text-muted);">
+    Definição em <cite>HTML Living Standard</cite>, publicada em
+    <time datetime="2026-11-30">30/11/2026</time>.
+  </figcaption>
+</figure>
+
+<dl class="demo-dl">
+  <dt>Elemento</dt>
+  <dd><code>&lt;iframe&gt;</code></dd>
+  <dt>Suporte lazy</dt>
+  <dd><data value="2023">Baseline 2023</data></dd>
+  <dt>Atributo obrigatório</dt>
+  <dd><code>title</code> descritivo</dd>
+</dl>`}
+/>
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="<iframe> exposto e sem rótulo vs. <iframe> isolado e acessível"
+  badCode={`<iframe src="https://exemplo.com/widget" frameborder="0"></iframe>`}
+  goodCode={`<iframe
+  src="https://exemplo.com/widget"
+  title="Simulador de contraste WCAG"
+  width="600"
+  height="360"
+  sandbox="allow-scripts"
+  loading="lazy"
+  referrerpolicy="no-referrer"
+></iframe>`}
+  impact="O iframe sem title impede usuários de leitores de tela de saber o que há no quadro; sem width/height provoca salto de layout; sem sandbox e referrerpolicy envia o Referer e concede permissões amplas ao embed."
+/>
+
+<CodeCompare
+  title="<div> e <p> genéricos vs. <dl> e <figure>/<blockquote>"
+  badCode={`<div class="specs">
+  <div><strong>Formato:</strong> AVIF</div>
+  <div><strong>Publicado:</strong> 30/11/2026</div>
+</div>
+<div class="quote">"Prefira HTML nativo." — MDN</div>`}
+  goodCode={`<dl>
+  <dt>Formato</dt>
+  <dd>AVIF</dd>
+  <dt>Publicado</dt>
+  <dd><time datetime="2026-11-30">30/11/2026</time></dd>
+</dl>
+<figure>
+  <blockquote><p>Prefira HTML nativo.</p></blockquote>
+  <figcaption><cite>MDN Web Docs</cite></figcaption>
+</figure>`}
+  impact="Listas de definição (<dl>) anunciam pares termo-descrição em tecnologias assistivas, enquanto <time> e <figure>/<figcaption> expõem datas estruturadas e legenda vinculada à citação."
+/>

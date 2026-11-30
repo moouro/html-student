@@ -945,6 +945,104 @@
         font-size: 0.8125rem;
       }
     }
+
+    & .demo-dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.375rem 1rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      font-size: 0.8125rem;
+
+      & dt {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      & dd {
+        margin: 0;
+        color: var(--text-primary);
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    & .demo-fieldset {
+      margin: 0;
+      padding: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+
+      & legend {
+        padding-inline: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+    }
+  }
+
+  /* Tabelas do Cheatsheet */
+  .prose .demo-table-wrap {
+    margin-block: 1.25rem 2rem;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+  }
+
+  .prose .cheat-table {
+    display: table;
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    & caption {
+      padding: 0.625rem 1rem;
+      text-align: left;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    & th,
+    & td {
+      padding: 0.625rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    & thead th {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-elevated);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    & tbody th {
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    & tbody td {
+      color: var(--text-secondary);
+    }
+
+    & tbody tr:last-child th,
+    & tbody tr:last-child td {
+      border-bottom: 0;
+    }
   }
 
   .demo-caption {

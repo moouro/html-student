@@ -34,13 +34,18 @@ Definida a direção visual, registradas as decisões neste arquivo e estruturad
 - Atualizados `Sidebar.astro` (removido bloco de módulos futuros, exibindo os 8 módulos completos e contador `X/8 concluídas`), `HtmlDemo.astro` (prop opcional `previewHtml` e clonagem interativa de `<template>`) e `src/styles/components.css`.
 - Validado em desktop (`1440×900`) e mobile (`375×812`) com 0 erros de console e 0 falhas de rede.
 
+### Fase 6: fechamento com ponte para JS, cheatsheet e hardening (concluída)
+- Adicionadas as lições `09-links-midia-e-microsemantica.mdx` (`<a>`, `<video>`/`<track>`, `<iframe>` com `sandbox` e `loading="lazy"`, `<dl>`, `<figure>`/`<blockquote>`/`<cite>`, `<time>`, `<data>`) e `10-scripts-e-ponte-html-js.mdx` (`defer`, `async`, `type="module"`, `importmap`, `data-*`, `hidden="until-found"`, `<fieldset>`/`<legend>` e `form="id"`).
+- Criados `src/pages/cheatsheet.astro` (`/cheatsheet` com 4 tabelas de consulta rápida sem sobrescrever `lastLesson`) e `public/_headers` (hardening HTTP e cache imutável em `/_astro/*` no Cloudflare Pages), com link na seção `"Referência"` da `Sidebar.astro`.
+- Validado em desktop (`1440×900`) e mobile (`375×812`) com 0 erros de console e 0 falhas de rede.
+
 ### Repositório e publicação
 - **GitHub**: https://github.com/moouro/html-student (`main`)
 - **Domínio de produção**: https://html.mouro.dev
 - **Cloudflare Pages**: https://html-student.pages.dev (deploy inicial em https://d50e5baf.html-student.pages.dev)
 
 ### Manutenção contínua
-- Trilha principal com 8 módulos completos no ar. Novas revisões ou módulos extras entram diretamente em `src/content/lessons/` e são republicados via `dist/` no Cloudflare Pages.
+- Trilha completa com 10 módulos e `/cheatsheet` no ar. Novas revisões entram em `src/content/lessons/` e são republicadas via `dist/` no Cloudflare Pages.
 
 ## Stack técnica e restrições
 
@@ -172,3 +177,8 @@ html-student/
 ### Fase 5 (concluída)
 - `07-metadados-e-seo-tecnico.mdx`: ordem do `<head>`, meta tags essenciais, `<link rel="canonical">`, favicons em SVG, Open Graph e JSON-LD.
 - `08-templates-e-slots-nativos.mdx`: `<template>`, clonagem via `content.cloneNode(true)`, `<slot>` e Declarative Shadow DOM (`shadowrootmode="open"`).
+
+### Fase 6 (concluída)
+- `09-links-midia-e-microsemantica.mdx`: links (`download`, `rel="noopener"`), `<video>`/`<track>`, `<iframe>` com `sandbox` e micro-semântica (`<dl>`, `<figure>`, `<blockquote>`, `<time>`, `<data>`).
+- `10-scripts-e-ponte-html-js.mdx`: `defer`, `async`, `type="module"`, `importmap`, `data-*`, `hidden="until-found"`, `<fieldset>`/`<legend>` e `form="id"`.
+- `/cheatsheet`: consulta rápida condensada em 4 tabelas responsivas.

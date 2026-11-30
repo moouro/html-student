@@ -1,0 +1,129 @@
+---
+order: 10
+title: 'Scripts e Ponte HTML → JavaScript'
+shortTitle: 'Scripts e Ponte JS'
+description: 'Carregamento com defer, async, type="module" e importmap, atributos data-*, hidden="until-found" e formulário desacoplado com form="id".'
+module: 'Módulo 10'
+tags: ['script', 'defer', 'async', 'module', 'importmap', 'data', 'hidden', 'fieldset']
+keywords: ['until-found', 'dataset', 'legend', 'form-attr', 'parser']
+---
+
+import BrowserSupport from '../../components/docs/BrowserSupport.astro';
+import CodeCompare from '../../components/docs/CodeCompare.astro';
+import HtmlDemo from '../../components/docs/HtmlDemo.astro';
+
+HTML bem estruturado reduz o trabalho do JavaScript. Quando o documento define claramente onde os scripts entram na fila do parser e expõe estados e contratos declarativos no próprio HTML, o código JS deixa de depender de seletores frágeis e listeners improvisados.
+
+## `<script>`: `defer`, `async`, `type="module"` e `importmap`
+
+Sem atributos, uma tag `<script src="...">` no `<head>` interrompe o parser HTML enquanto baixa e executa o arquivo, atrasando a renderização inicial.
+
+| Modo | Bloqueia o parser? | Ordem de execução | Quando usar |
+| --- | --- | --- | --- |
+| `<script src="...">` | Sim | Imediata | Evitar no `<head>` salvo necessidade crítica síncrona |
+| `<script async>` | Apenas ao executar | Quem baixar primeiro | Scripts independentes (analytics, métricas) |
+| `<script defer>` | Não | Em ordem, antes de `DOMContentLoaded` | Scripts clássicos que manipulam o DOM |
+| `<script type="module">` | Não (`defer` implícito) | Em ordem, com escopo isolado | Código JS moderno com `import` / `export` |
+
+Para usar módulos ES diretamente no navegador sem bundler, declare `<script type="importmap">` antes de qualquer `<script type="module">`:
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "lit": "https://cdn.example/lit/3.2.0/index.js"
+    }
+  }
+</script>
+<script type="module" src="/app.js"></script>
+```
+
+<BrowserSupport
+  feature='<script type="importmap">'
+  status="newly"
+  label="Baseline 2023"
+  chrome="89"
+  firefox="108"
+  safari="16.4"
+  edge="89"
+  note="Permite resolver especificadores de módulos nativamente no navegador sem etapa de build."
+  href="https://caniuse.com/import-maps"
+/>
+
+## Contrato declarativo com `data-*`, `hidden="until-found"` e `form="id"`
+
+Três recursos nativos tornam a integração entre HTML e JavaScript previsível:
+
+- **Atributos `data-*`**: armazenam configuração ou identificação sem misturar lógica em classes CSS (`data-action="close"` lido em JS via `element.dataset.action`). Classes ficam livres para estilização e atributos `data-*` servem como contrato explícito de comportamento.
+- **`hidden` vs. `hidden="until-found"`**: o atributo booleano `hidden` oculta um bloco da tela e da busca na página (`Ctrl+F`). Já `hidden="until-found"` mantém o conteúdo oculto visualmente usando `content-visibility: hidden`, mas permite que o `Ctrl+F` do navegador encontre o texto dentro dele, dispare o evento `beforematch` e revele o bloco automaticamente.
+- **`<fieldset>`, `<legend>` e `form="id"`**: `<fieldset>` agrupa controles relacionados sob o rótulo acessível `<legend>`. Quando um campo ou botão de envio precisa ficar visualmente fora da árvore física do `<form>` (como um botão no rodapé de um modal ou barra lateral), basta vincular `form="id-do-form"`.
+
+<BrowserSupport
+  feature='hidden="until-found"'
+  status="partial"
+  label="Suporte parcial"
+  chrome="102"
+  firefox="139"
+  safari="—"
+  edge="102"
+  note="Sem suporte estável no Safari. Navegadores sem suporte tratam o valor como o atributo booleano hidden comum."
+  href="https://caniuse.com/mdn-html_global_attributes_hidden_until-found_value"
+/>
+
+<HtmlDemo
+  title="Grupo <fieldset>/<legend> e botão externo vinculado com form='id'"
+  caption="O botão Enviar fora da tag <form> aciona a validação nativa do formulário pelo atributo form='form-externo-demo'."
+  code={`<div>
+  <form id="form-externo-demo" data-demo-form novalidate>
+    <fieldset class="demo-fieldset">
+      <legend>Preferências de envio</legend>
+      <div class="demo-field">
+        <label for="bridge-email">E-mail de confirmação</label>
+        <input
+          id="bridge-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          placeholder="dev@mouro.dev"
+        />
+      </div>
+    </fieldset>
+    <p class="demo-output" aria-live="polite"></p>
+  </form>
+
+  <div style="margin-top: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+    <button type="submit" form="form-externo-demo">
+      Enviar via atributo form
+    </button>
+    <span class="demo-hint">Fora da tag &lt;form&gt;</span>
+  </div>
+</div>`}
+/>
+
+## Comparando na prática (HTMHell)
+
+<CodeCompare
+  title="<script> bloqueante no <head> vs. type='module' / defer"
+  badCode={`<head>
+  <script src="/js/vendor.js"></script>
+  <script src="/js/app.js"></script>
+</head>`}
+  goodCode={`<head>
+  <script type="module" src="/js/app.js"></script>
+</head>`}
+  impact="Scripts sem defer ou type='module' no <head> travam a análise do HTML, atrasam a primeira pintura e falham ao buscar elementos do <body> que ainda não foram parseados."
+/>
+
+<CodeCompare
+  title="display: none manual vs. hidden='until-found'"
+  badCode={`<section id="faq-extra" style="display: none;">
+  <h3>Política de cache</h3>
+  <p>Assets em /_astro/* usam cache imutável de 1 ano.</p>
+</section>`}
+  goodCode={`<section id="faq-extra" hidden="until-found">
+  <h3>Política de cache</h3>
+  <p>Assets em /_astro/* usam cache imutável de 1 ano.</p>
+</section>`}
+  impact="Com display: none, o visitante não encontra o termo 'cache imutável' ao usar Ctrl+F na página. Com hidden='until-found', navegadores compatíveis revelam a seção automaticamente na busca e disparam o evento beforematch."
+/>

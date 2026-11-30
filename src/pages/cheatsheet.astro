@@ -1,0 +1,236 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { buildSearchItems, getOrderedLessons } from '../lib/lessons';
+
+const lessons = await getOrderedLessons();
+const searchItems = await buildSearchItems();
+
+const headings = [
+  { depth: 2, slug: 'landmarks-nativos', text: 'Landmarks nativos' },
+  { depth: 2, slug: 'camada-superior-e-paineis', text: 'Camada superior e painéis' },
+  { depth: 2, slug: 'formularios-e-atributos', text: 'Formulários e atributos' },
+  { depth: 2, slug: 'midia-e-scripts', text: 'Mídia e carregamento de scripts' },
+];
+---
+
+<DocsLayout
+  title="Cheatsheet — html-student"
+  description="Consulta rápida de landmarks, overlays nativos, combinações de input, imagens e scripts em HTML moderno."
+  lessons={lessons}
+  searchItems={searchItems}
+  currentSlug="cheatsheet"
+  headings={headings}
+>
+  <article>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="lesson-module">Referência rápida</span>
+        <span>·</span>
+        <span>10 módulos condensados</span>
+      </div>
+      <h1 class="lesson-title">Cheatsheet de HTML Moderno</h1>
+      <p class="lesson-description">
+        Resumo direto dos padrões, atributos e decisões tratados nas 10 lições do guia.
+      </p>
+    </header>
+
+    <div class="prose">
+      <h2 id="landmarks-nativos">Landmarks nativos</h2>
+      <p>Use regiões semânticas para expor a estrutura da página sem atributos ARIA redundantes.</p>
+
+      <div
+        class="demo-table-wrap wide-block"
+        role="region"
+        aria-labelledby="cap-landmarks"
+        tabindex="0"
+      >
+        <table class="cheat-table">
+          <caption id="cap-landmarks">Mapeamento de regiões estruturais</caption>
+          <thead>
+            <tr>
+              <th scope="col">Elemento</th>
+              <th scope="col">Papel implícito</th>
+              <th scope="col">Regra prática</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>&lt;header&gt;</code></th>
+              <td><code>banner</code> (no topo)</td>
+              <td>Cabeçalho da página ou abertura de seção/artigo</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;nav&gt;</code></th>
+              <td><code>navigation</code></td>
+              <td>Diferenciar múltiplos <code>&lt;nav&gt;</code> com <code>aria-label</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;main&gt;</code></th>
+              <td><code>main</code></td>
+              <td>Apenas um visível por documento; destino do skip-link</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;search&gt;</code></th>
+              <td><code>search</code></td>
+              <td>Envolve filtros e busca substituindo <code>role="search"</code></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;aside&gt;</code></th>
+              <td><code>complementary</code></td>
+              <td>Sumários laterais, notas de apoio ou conteúdo relacionado</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;footer&gt;</code></th>
+              <td><code>contentinfo</code></td>
+              <td>Rodapé global, autoria, navegação secundária ou licenças</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="camada-superior-e-paineis">Camada superior e painéis</h2>
+      <p>Escolha o elemento nativo pelo nível de interrupção e necessidade de captura de foco.</p>
+
+      <div
+        class="demo-table-wrap wide-block"
+        role="region"
+        aria-labelledby="cap-overlays"
+        tabindex="0"
+      >
+        <table class="cheat-table">
+          <caption id="cap-overlays">Matriz de decisão: dialog, popover e details</caption>
+          <thead>
+            <tr>
+              <th scope="col">Recurso</th>
+              <th scope="col">Foco</th>
+              <th scope="col">Fechamento</th>
+              <th scope="col">Uso indicado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>&lt;dialog&gt;</code> (<code>showModal()</code>)</th>
+              <td>Preso no modal; fundo <code>inert</code></td>
+              <td><code>Esc</code>, <code>method="dialog"</code>, <code>closedby</code></td>
+              <td>Confirmações críticas, formulários modais</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>[popover="auto"]</code></th>
+              <td>Fluxo normal de <code>Tab</code></td>
+              <td>Clique fora e <code>Esc</code> sem JS</td>
+              <td>Menus, dicas rápidas, listas de ações</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;details name&gt;</code></th>
+              <td>Fluxo inline normal</td>
+              <td>Clique no <code>&lt;summary&gt;</code></td>
+              <td>FAQs, acordeões exclusivos e blocos técnicos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="formularios-e-atributos">Formulários e atributos</h2>
+      <p>Combine <code>type</code>, <code>inputmode</code> e <code>autocomplete</code> em vez de usar texto livre em tudo.</p>
+
+      <div
+        class="demo-table-wrap wide-block"
+        role="region"
+        aria-labelledby="cap-inputs"
+        tabindex="0"
+      >
+        <table class="cheat-table">
+          <caption id="cap-inputs">Combinações recomendadas de &lt;input&gt;</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dado coletado</th>
+              <th scope="col"><code>type</code></th>
+              <th scope="col"><code>inputmode</code></th>
+              <th scope="col"><code>autocomplete</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">E-mail</th>
+              <td><code>email</code></td>
+              <td><code>email</code></td>
+              <td><code>email</code></td>
+            </tr>
+            <tr>
+              <th scope="row">CEP / Código postal</th>
+              <td><code>text</code></td>
+              <td><code>numeric</code></td>
+              <td><code>postal-code</code></td>
+            </tr>
+            <tr>
+              <th scope="row">Telefone</th>
+              <td><code>tel</code></td>
+              <td><code>tel</code></td>
+              <td><code>tel</code></td>
+            </tr>
+            <tr>
+              <th scope="row">Nova senha</th>
+              <td><code>password</code></td>
+              <td>—</td>
+              <td><code>new-password</code></td>
+            </tr>
+            <tr>
+              <th scope="row">Busca no site</th>
+              <td><code>search</code></td>
+              <td><code>search</code></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="midia-e-scripts">Mídia e carregamento de scripts</h2>
+      <p>Atributos declarativos que evitam deslocamento visual (CLS) e bloqueio do parser.</p>
+
+      <div
+        class="demo-table-wrap wide-block"
+        role="region"
+        aria-labelledby="cap-perf"
+        tabindex="0"
+      >
+        <table class="cheat-table">
+          <caption id="cap-perf">Prioridade de imagens e execução de scripts</caption>
+          <thead>
+            <tr>
+              <th scope="col">Elemento / Atributo</th>
+              <th scope="col">Efeito</th>
+              <th scope="col">Quando aplicar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>width</code> + <code>height</code> em <code>&lt;img&gt;</code></th>
+              <td>Reserva <code>aspect-ratio</code> antes do download</td>
+              <td>Sempre, em todas as imagens e vídeos</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>fetchpriority="high"</code></th>
+              <td>Antecipa download na fila de rede</td>
+              <td>Apenas na imagem principal acima da dobra (LCP)</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>loading="lazy"</code></th>
+              <td>Adia rede até perto do viewport</td>
+              <td>Imagens e <code>&lt;iframe&gt;</code> abaixo da dobra</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;script type="module"&gt;</code></th>
+              <td>Baixa em paralelo e executa após o parse</td>
+              <td>Padrão recomendado para JS moderno</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>&lt;script defer&gt;</code></th>
+              <td>Baixa em paralelo e executa em ordem</td>
+              <td>Scripts clássicos que acessam o DOM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</DocsLayout>

@@ -18,7 +18,7 @@ Produção: https://html.mouro.dev (Pages: https://html-student.pages.dev)
 - **HTML nativo e Vanilla JS mínimo** para busca local (`<dialog>` + `<search>`), cópia de código, posicionamento de `popover`, fallback de `closedby` e progresso de estudo em `localStorage` com exportação/restauração em JSON.
 - **Biome** para formatação e lint.
 
-## Conteúdo (8 módulos)
+## Conteúdo (10 módulos + Cheatsheet)
 
 - `01` — Estrutura e Semântica (landmarks, categorias de conteúdo e `<search>`)
 - `02` — Formulários e Validação Nativa (`<label>`, `inputmode`, `autocomplete` e `:user-invalid`)
@@ -28,6 +28,9 @@ Produção: https://html.mouro.dev (Pages: https://html-student.pages.dev)
 - `06` — Tabelas Semânticas e Dados Tabulares (`<caption>`, `scope`, `<colgroup>`, `tabular-nums` e rolagem contida)
 - `07` — Metadados, Head e SEO Técnico (ordem do `<head>`, URL canônica, favicons em SVG, Open Graph e JSON-LD)
 - `08` — Templates, Slots e Shadow DOM Declarativo (`<template>`, `content.cloneNode(true)`, `<slot>` e `shadowrootmode="open"`)
+- `09` — Links, Mídia Embutida e Micro-semântica (`<a>`, `<video>`/`<track>`, `<iframe>` com `sandbox`, `<dl>`, `<figure>` e `<time>`)
+- `10` — Scripts e Ponte HTML → JavaScript (`defer`, `async`, `type="module"`, `importmap`, `data-*`, `hidden="until-found"` e `form="id"`)
+- `/cheatsheet` — Referência rápida condensada com landmarks, overlays, inputs e carregamento de mídia/scripts
 
 Cada lição combina texto direto com três componentes reutilizáveis: `<HtmlDemo>` (código e preview ao vivo), `<CodeCompare>` ("Erro comum" vs. "Jeito certo") e `<BrowserSupport>` (selos de Baseline e versões).
 
