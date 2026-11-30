@@ -6,10 +6,10 @@
   <path d="M40 160H760" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
   <path d="M40 80H760" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
   <rect x="56" y="56" width="220" height="288" rx="8" fill="#171a20" stroke="rgba(255,255,255,0.1)"/>
-  <rect x="304" y="56" width="440" height="176" rx="8" fill="#171a20" stroke="rgba(94,158,255,0.35)"/>
+  <rect x="304" y="56" width="440" height="176" rx="8" fill="#171a20" stroke="rgba(240,120,69,0.35)"/>
   <rect x="304" y="252" width="440" height="92" rx="8" fill="#171a20" stroke="rgba(255,255,255,0.1)"/>
   <text x="328" y="102" fill="#eceef2" font-family="monospace" font-size="22" font-weight="600">picture: desktop (800×400)</text>
   <text x="328" y="136" fill="#9ba1ae" font-family="monospace" font-size="15">source media="(min-width: 640px)"</text>
-  <rect x="328" y="164" width="144" height="34" rx="6" fill="rgba(94,158,255,0.14)" stroke="rgba(94,158,255,0.4)"/>
-  <text x="348" y="186" fill="#5e9eff" font-family="monospace" font-size="14">aspect-ratio 2:1</text>
+  <rect x="328" y="164" width="144" height="34" rx="6" fill="rgba(240,120,69,0.14)" stroke="rgba(240,120,69,0.4)"/>
+  <text x="348" y="186" fill="#f07845" font-family="monospace" font-size="14">aspect-ratio 2:1</text>
 </svg>

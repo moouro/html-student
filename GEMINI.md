@@ -39,6 +39,10 @@ Definida a direção visual, registradas as decisões neste arquivo e estruturad
 - Criados `src/pages/cheatsheet.astro` (`/cheatsheet` com 4 tabelas de consulta rápida sem sobrescrever `lastLesson`) e `public/_headers` (hardening HTTP e cache imutável em `/_astro/*` no Cloudflare Pages), com link na seção `"Referência"` da `Sidebar.astro`.
 - Validado em desktop (`1440×900`) e mobile (`375×812`) com 0 erros de console e 0 falhas de rede.
 
+### Refino visual e micro-interações HTML5 (concluído)
+- Atualizada a cor de destaque para laranja cobre (`#f07845`) com `--status-bad` ajustado para `#f25c6e`, mantendo fundo grafite neutro (`#0b0c0e` / `#111317`) e SVG `demo-hero-wide.svg` alinhado.
+- Adicionadas saídas simétricas mais rápidas que a entrada em `<dialog>`, `[popover]` e `.mobile-nav-dialog`, abertura suave de `<details>` via `::details-content` + `interpolate-size: allow-keywords`, micro-feedback `check-pop` ao concluir lições e deslocamento de `3px` na seta `→` do card de retomada em hover desktop (mantendo a busca `Ctrl+K` em `0ms`).
+
 ### Repositório e publicação
 - **GitHub**: https://github.com/moouro/html-student (`main`)
 - **Domínio de produção**: https://html.mouro.dev
@@ -73,9 +77,10 @@ Evita preto puro (`#000`) e branco puro (`#fff`) para reduzir fadiga visual dura
 | `--text-primary` | `#eceef2` | Títulos e texto corrido |
 | `--text-secondary` | `#9ba1ae` | Subtítulos, descrições e links inativos |
 | `--text-muted` | `#6c7382` | Metadados, versões de navegador e rótulos de apoio |
-| `--accent` | `#5e9eff` | Links ativos, indicadores de foco e destaque técnico |
-| `--accent-soft` | `rgba(94, 158, 255, 0.14)` | Realce de seleção e fundo de item ativo |
-| `--status-bad` | `#f07178` | Marcador de erro comum (`rgba(240, 113, 120, 0.12)` no fundo) |
+| `--accent` | `#f07845` | Links ativos, indicadores de foco e destaque técnico (laranja HTML5) |
+| `--accent-soft` | `rgba(240, 120, 69, 0.14)` | Realce de seleção e fundo de item ativo |
+| `--accent-border` | `rgba(240, 120, 69, 0.4)` | Borda de foco/destaque e botões primários |
+| `--status-bad` | `#f25c6e` | Marcador de erro comum (`rgba(242, 92, 110, 0.12)` no fundo) |
 | `--status-good` | `#5fd38d` | Marcador de jeito certo e Baseline (`rgba(95, 211, 141, 0.12)` no fundo) |
 | `--status-warn` | `#e6b450` | Alerta de suporte parcial (`rgba(230, 180, 80, 0.12)` no fundo) |
 
