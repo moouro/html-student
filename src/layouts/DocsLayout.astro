@@ -53,7 +53,7 @@ const validSlugs = lessons.map((lesson) => lesson.id);
   <body data-current-slug={currentSlug} data-lesson-title={lessonTitle}>
     <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a>
 
-    <Header showReadingProgress={showReadingProgress} />
+    <Header showReadingProgress={showReadingProgress} currentSlug={currentSlug} />
 
     <div class="docs-shell">
       <aside class="sidebar-desktop" aria-label="Menu lateral de lições">
@@ -70,10 +70,10 @@ const validSlugs = lessons.map((lesson) => lesson.id);
 
     <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" aria-label="Navegação mobile">
       <div class="mobile-nav-head">
-        <strong>Lições</strong>
+        <strong>Navegação</strong>
         <button type="button" class="ui-btn" data-close-mobile-nav>Fechar</button>
       </div>
-      <Sidebar lessons={lessons} currentSlug={currentSlug} />
+      <Sidebar lessons={lessons} currentSlug={currentSlug} showTrackSwitcher={true} />
     </dialog>
 
     <SearchDialog items={searchItems} />

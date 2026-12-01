@@ -107,8 +107,10 @@
     .progress-dialog,
     .demo-stage details > summary::after,
     .toc-mobile > summary::after,
+    .faq-summary::after,
     .demo-stage details::details-content,
     .toc-mobile::details-content,
+    .faq-item::details-content,
     .resume-arrow,
     .complete-btn-icon,
     .sidebar-check {
@@ -121,6 +123,8 @@
     .ui-btn:active,
     .lesson-card:active,
     .pager-card:active,
+    .continuous-cta:active,
+    .track-bridge-cta:active,
     .demo-stage button:active,
     .demo-stage .demo-btn:active {
       transform: none;

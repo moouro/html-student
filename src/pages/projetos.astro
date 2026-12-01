@@ -1,0 +1,431 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { buildSearchItems, getOrderedLessons } from '../lib/lessons';
+
+const lessons = await getOrderedLessons();
+const searchItems = await buildSearchItems();
+
+const headings = [
+  { depth: 2, slug: 'desafio-01', text: '01 · Artigo técnico e JSON-LD' },
+  { depth: 2, slug: 'desafio-02', text: '02 · FAQ e modal nativos' },
+  { depth: 2, slug: 'desafio-03', text: '03 · Formulário acessível' },
+  { depth: 2, slug: 'desafio-04', text: '04 · Tabela semântica' },
+  { depth: 2, slug: 'projeto-continuo', text: 'Projeto Contínuo — Etapa 1 de 3' },
+];
+
+const challenges = [
+  {
+    id: 'desafio-01',
+    code: 'Desafio 01',
+    title: 'Artigo técnico com JSON-LD e <figure>',
+    refs: [
+      { label: 'Lição 01', href: '/licoes/01-estrutura-e-semantica' },
+      { label: 'Lição 07', href: '/licoes/07-metadados-e-seo-tecnico' },
+      { label: 'Lição 09', href: '/licoes/09-links-midia-e-microsemantica' },
+    ],
+    objective:
+      'Construa a página de um artigo técnico completo em HTML puro, combinando landmarks estruturais, citações semânticas, figuras legendadas e dados estruturados legíveis por buscadores.',
+    requirements: [
+      'Estruture a publicação com <article>, <header>, <time datetime="AAAA-MM-DD"> e hierarquia contínua de títulos.',
+      'Inclua uma imagem ou diagrama dentro de <figure> com <figcaption> descritivo e texto alternativo objetivo.',
+      'Adicione uma citação técnica usando <blockquote> e <cite> para a fonte original.',
+      'Declare os metadados do artigo no <head> com <script type="application/ld+json"> no formato TechArticle.',
+    ],
+    checks: [
+      {
+        id: 'd1-1',
+        text: 'Existe apenas um <main> e um <h1> representando o título principal do artigo.',
+      },
+      {
+        id: 'd1-2',
+        text: 'Datas visíveis usam <time datetime="..."> no padrão ISO.',
+      },
+      {
+        id: 'd1-3',
+        text: 'Mídias de apoio estão agrupadas em <figure> com <figcaption> associado.',
+      },
+      {
+        id: 'd1-4',
+        text: 'O bloco <script type="application/ld+json"> é JSON válido com headline, author e datePublished.',
+      },
+    ],
+  },
+  {
+    id: 'desafio-02',
+    code: 'Desafio 02',
+    title: 'FAQ e modal com <details name> e <dialog closedby>',
+    refs: [
+      { label: 'Lição 03', href: '/licoes/03-dialog-popover-e-details' },
+      { label: 'Lição 05', href: '/licoes/05-acessibilidade-e-aria' },
+    ],
+    objective:
+      'Implemente um acordeão exclusivo para perguntas frequentes e um diálogo de confirmação na Top Layer usando atributos nativos de comportamento sem escrever código de controle de estado.',
+    requirements: [
+      'Crie ao menos três itens <details> compartilhando o mesmo atributo name para abrir um por vez.',
+      'Mantenha o rótulo de cada <summary> direto, sem links ou botões aninhados dentro dele.',
+      'Monte um <dialog closedby="any" aria-labelledby="..."> contendo título e um <form method="dialog"> com botões de ação.',
+      'Garanta fallback de fechamento via tecla Esc e botão submit dentro do formulário method="dialog" para navegadores sem suporte a closedby.',
+    ],
+    checks: [
+      {
+        id: 'd2-1',
+        text: 'Abrir um <details> fecha automaticamente o item anterior do mesmo grupo name.',
+      },
+      {
+        id: 'd2-2',
+        text: 'Todos os <summary> são alcançáveis via Tab e alternam com Enter e Espaço.',
+      },
+      {
+        id: 'd2-3',
+        text: 'O <dialog> fecha com clique externo (closedby="any" em navegadores compatíveis) ou via Esc.',
+      },
+      {
+        id: 'd2-4',
+        text: 'Botões dentro de <form method="dialog"> encerram o modal sem recarregar o documento.',
+      },
+    ],
+  },
+  {
+    id: 'desafio-03',
+    code: 'Desafio 03',
+    title: 'Formulário acessível com validação nativa',
+    refs: [
+      { label: 'Lição 02', href: '/licoes/02-formularios-e-validacao' },
+      { label: 'Lição 05', href: '/licoes/05-acessibilidade-e-aria' },
+      { label: 'Lição 10', href: '/licoes/10-scripts-e-ponte-html-js' },
+    ],
+    objective:
+      'Desenvolva um formulário de inscrição ou orçamento que facilite a digitação no teclado virtual, aplique regras de validação no envio e comunique instruções sem depender de JavaScript.',
+    requirements: [
+      'Agrupe blocos de campos relacionados com <fieldset> e <legend>.',
+      'Conecte cada campo a um <label for="..."> explícito — nunca substitua o rótulo por placeholder.',
+      'Combine type, inputmode, autocomplete, required, minlength e pattern conforme o dado esperado.',
+      'Associe textos de ajuda de formato via aria-describedby e reserve um <output> para feedback de envio.',
+    ],
+    checks: [
+      {
+        id: 'd3-1',
+        text: 'Cada <input>, <select> e <textarea> possui <label for> com id correspondente.',
+      },
+      {
+        id: 'd3-2',
+        text: 'Campos de e-mail, telefone ou código usam type, inputmode e autocomplete coerentes.',
+      },
+      {
+        id: 'd3-3',
+        text: 'Dicas de preenchimento estão referenciadas com aria-describedby no campo alvo.',
+      },
+      {
+        id: 'd3-4',
+        text: 'Enviar o formulário com campo obrigatório vazio aciona a validação nativa do navegador.',
+      },
+    ],
+  },
+  {
+    id: 'desafio-04',
+    code: 'Desafio 04',
+    title: 'Tabela semântica com <colgroup> e scope',
+    refs: [{ label: 'Lição 06', href: '/licoes/06-tabelas-e-dados-estruturados' }],
+    objective:
+      'Estruture uma matriz comparativa (planos, horários ou métricas de desempenho) de forma que leitores de tela anunciem corretamente coluna e linha de qualquer célula consultada.',
+    requirements: [
+      'Abra a tabela com <caption> nomeando o conjunto de dados.',
+      'Declare <colgroup> e elementos <col> logo após <caption> para agrupar colunas logicamente.',
+      'Separe cabeçalho, registros e resumo numérico em <thead>, <tbody> e <tfoot>.',
+      'Use <th scope="col"> nas colunas e <th scope="row"> no identificador principal de cada linha.',
+    ],
+    checks: [
+      {
+        id: 'd4-1',
+        text: 'A tabela possui <caption> descrevendo claramente os dados apresentados.',
+      },
+      {
+        id: 'd4-2',
+        text: 'O elemento <colgroup> organiza as colunas antes de <thead>.',
+      },
+      {
+        id: 'd4-3',
+        text: 'Cabeçalhos usam scope="col" e scope="row" em vez de <td> estilizado.',
+      },
+      {
+        id: 'd4-4',
+        text: 'Linhas de total ou resumo estão isoladas em <tfoot> após <tbody>.',
+      },
+    ],
+  },
+];
+
+const continuousChecks = [
+  {
+    id: 'pc-1',
+    text: 'Todas as regiões (header, nav, search, main, aside, footer) aparecem na árvore de acessibilidade.',
+  },
+  {
+    id: 'pc-2',
+    text: 'O filtro de títulos e autores usa a landmark <search> com rótulo explícito.',
+  },
+  {
+    id: 'pc-3',
+    text: 'O formulário de cadastro e a lista/tabela de leituras funcionam com teclado e validação nativa.',
+  },
+  {
+    id: 'pc-4',
+    text: 'O <dialog> de confirmação de exclusão possui título acessível e botões via <form method="dialog">.',
+  },
+];
+---
+
+<DocsLayout
+  title="Projetos Práticos em HTML Puro — html-student"
+  description="Quatro desafios em HTML puro sem CSS ou JavaScript e a Etapa 1 do Projeto Contínuo (Gerenciador de Leituras) na trilha html, css e js."
+  lessons={lessons}
+  searchItems={searchItems}
+  currentSlug="projetos"
+  headings={headings}
+>
+  <article>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="lesson-module">Prática guiada</span>
+        <span>·</span>
+        <span>HTML puro, zero CSS e JS</span>
+      </div>
+      <h1 class="lesson-title">Projetos Práticos em HTML Puro</h1>
+      <p class="lesson-description">
+        Escreva cada desafio em um arquivo <code>.html</code> sem folhas de estilo nem scripts. Se a
+        leitura linear fizer sentido, a validação nativa responder e tudo funcionar com{' '}
+        <code>Tab</code>, <code>Enter</code> e <code>Esc</code>, a estrutura está pronta.
+      </p>
+    </header>
+
+    <div class="prose">
+      <div class="projects-toolbar wide-block">
+        <p class="projects-summary tabular-nums" data-projects-total>
+          Progresso geral nos checklists: 0/20 itens marcados
+        </p>
+        <button type="button" class="ui-btn projects-reset-btn" data-reset-checklists>
+          Limpar marcações
+        </button>
+      </div>
+
+      {
+        challenges.map((challenge) => (
+          <section
+            class="project-card wide-block"
+            aria-labelledby={challenge.id}
+            data-checklist-group={challenge.id}
+          >
+            <div class="project-card-head">
+              <div class="project-meta">
+                <span class="project-code">{challenge.code}</span>
+                <span aria-hidden="true">·</span>
+                <div class="project-refs">
+                  {challenge.refs.map((ref) => (
+                    <a class="project-ref-link" href={ref.href}>
+                      {ref.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <span class="project-check-count tabular-nums" data-group-count>
+                0/{challenge.checks.length}
+              </span>
+            </div>
+
+            <h2 id={challenge.id} class="project-title">
+              {challenge.title}
+            </h2>
+            <p class="project-objective">{challenge.objective}</p>
+
+            <div class="project-reqs">
+              <h3 class="project-subhead">Requisitos técnicos</h3>
+              <ul>
+                {challenge.requirements.map((req) => (
+                  <li>{req}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="project-checklist-box">
+              <h3 class="project-subhead">Checklist de validação</h3>
+              <ul class="project-checklist">
+                {challenge.checks.map((item) => (
+                  <li>
+                    <label class="checklist-label">
+                      <input
+                        type="checkbox"
+                        class="checklist-input"
+                        data-check-id={item.id}
+                      />
+                      <span>{item.text}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))
+      }
+
+      <section
+        class="continuous-project-card wide-block"
+        aria-labelledby="projeto-continuo"
+        data-checklist-group="projeto-continuo"
+      >
+        <div class="project-card-head">
+          <span class="continuous-badge">Projeto Contínuo · Etapa 1 de 3 — Estrutura HTML</span>
+          <span class="project-check-count tabular-nums" data-group-count>
+            0/{continuousChecks.length}
+          </span>
+        </div>
+
+        <h2 id="projeto-continuo" class="continuous-title">
+          Gerenciador de Leituras (Esqueleto Semântico)
+        </h2>
+        <p class="project-objective">
+          Este projeto acompanha os três guias da trilha: primeiro você constrói toda a arquitetura
+          em HTML puro aqui; na Etapa 2 aplica layout e design system em{' '}
+          <code>css.mouro.dev</code>; e na Etapa 3 conecta estado, filtros e persistência em{' '}
+          <code>js.mouro.dev</code>.
+        </p>
+
+        <div class="project-reqs">
+          <h3 class="project-subhead">O que estruturar na Etapa 1</h3>
+          <ul>
+            <li>
+              <strong>Casca da aplicação:</strong> cabeçalho <code>&lt;header&gt;</code>, navegação{' '}
+              <code>&lt;nav&gt;</code>, barra de filtro em <code>&lt;search&gt;</code>, área{' '}
+              <code>&lt;main&gt;</code>, resumo de metas em <code>&lt;aside&gt;</code> e{' '}
+              <code>&lt;footer&gt;</code>.
+            </li>
+            <li>
+              <strong>Cadastro de leitura:</strong> formulário com título, autor/URL, categoria em{' '}
+              <code>&lt;select&gt;</code>, status (<code>Na fila</code>, <code>Lendo</code>,{' '}
+              <code>Concluído</code>) e validação nativa.
+            </li>
+            <li>
+              <strong>Acervo semântico:</strong> tabela ou lista estruturada exibindo cada obra com{' '}
+              <code>&lt;time&gt;</code>, progresso em <code>&lt;progress&gt;</code> ou{' '}
+              <code>&lt;data&gt;</code> e botão de ação rotulado.
+            </li>
+            <li>
+              <strong>Confirmação nativa:</strong> <code>&lt;dialog&gt;</code> preparado para
+              confirmar a remoção de um item com <code>&lt;form method="dialog"&gt;</code>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="project-checklist-box">
+          <h3 class="project-subhead">Checklist antes de ir para o CSS</h3>
+          <ul class="project-checklist">
+            {
+              continuousChecks.map((item) => (
+                <li>
+                  <label class="checklist-label">
+                    <input type="checkbox" class="checklist-input" data-check-id={item.id} />
+                    <span>{item.text}</span>
+                  </label>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="continuous-actions">
+          <a class="continuous-cta" href="https://css.mouro.dev/projetos">
+            <span>Avançar para a Etapa 2 (Estilização CSS)</span>
+            <span class="resume-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <script>
+    const STORAGE_KEY = 'html-student:projects-checklist';
+
+    function loadChecklistState(): Record<string, boolean> {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+        return parsed as Record<string, boolean>;
+      } catch {
+        return {};
+      }
+    }
+
+    function saveChecklistState(state: Record<string, boolean>): void {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignora bloqueio de armazenamento
+      }
+    }
+
+    function updateCounters() {
+      const inputs = Array.from(
+        document.querySelectorAll<HTMLInputElement>('.checklist-input[data-check-id]'),
+      );
+      const totalChecked = inputs.filter((input) => input.checked).length;
+
+      const totalEl = document.querySelector('[data-projects-total]');
+      if (totalEl) {
+        totalEl.textContent = `Progresso geral nos checklists: ${totalChecked}/${inputs.length} itens marcados`;
+      }
+
+      for (const group of document.querySelectorAll<HTMLElement>('[data-checklist-group]')) {
+        const groupInputs = Array.from(
+          group.querySelectorAll<HTMLInputElement>('.checklist-input[data-check-id]'),
+        );
+        const groupChecked = groupInputs.filter((input) => input.checked).length;
+        const counter = group.querySelector('[data-group-count]');
+        if (counter) {
+          counter.textContent = `${groupChecked}/${groupInputs.length}`;
+        }
+      }
+    }
+
+    function initProjectChecklists() {
+      const state = loadChecklistState();
+      const inputs = Array.from(
+        document.querySelectorAll<HTMLInputElement>('.checklist-input[data-check-id]'),
+      );
+
+      for (const input of inputs) {
+        const id = input.dataset.checkId;
+        if (id && state[id] === true) {
+          input.checked = true;
+        }
+
+        input.addEventListener('change', () => {
+          if (!id) return;
+          if (input.checked) {
+            state[id] = true;
+          } else {
+            delete state[id];
+          }
+          saveChecklistState(state);
+          updateCounters();
+        });
+      }
+
+      const resetBtn = document.querySelector('[data-reset-checklists]');
+      resetBtn?.addEventListener('click', () => {
+        for (const key of Object.keys(state)) {
+          delete state[key];
+        }
+        for (const input of inputs) {
+          input.checked = false;
+        }
+        saveChecklistState(state);
+        updateCounters();
+      });
+
+      updateCounters();
+    }
+
+    initProjectChecklists();
+  </script>
+</DocsLayout>

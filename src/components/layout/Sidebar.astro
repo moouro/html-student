@@ -4,13 +4,33 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   lessons: CollectionEntry<'lessons'>[];
   currentSlug?: string;
+  showTrackSwitcher?: boolean;
 }
 
-const { lessons, currentSlug } = Astro.props;
+const { lessons, currentSlug, showTrackSwitcher = false } = Astro.props;
 const totalLessons = lessons.length;
 ---
 
 <nav class="sidebar-root" aria-label="Navegação das lições">
+  {
+    showTrackSwitcher && (
+      <div class="sidebar-section">
+        <p class="sidebar-heading">Trilha Front-end</p>
+        <div class="track-switcher track-switcher-mobile" role="group" aria-label="Guias da trilha">
+          <a class="track-link" href="https://html.mouro.dev" aria-current="page">
+            HTML
+          </a>
+          <a class="track-link" href="https://css.mouro.dev">
+            CSS
+          </a>
+          <a class="track-link" href="https://js.mouro.dev">
+            JS
+          </a>
+        </div>
+      </div>
+    )
+  }
+
   <div class="sidebar-section">
     <div class="sidebar-heading-row">
       <p class="sidebar-heading">Fundamentos modernos</p>
@@ -76,6 +96,26 @@ const totalLessons = lessons.length;
         >
           <span class="sidebar-index tabular-nums">CS</span>
           <span class="sidebar-label">Cheatsheet rápido</span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="sidebar-link"
+          href="/projetos"
+          aria-current={currentSlug === 'projetos' ? 'page' : undefined}
+        >
+          <span class="sidebar-index tabular-nums">PR</span>
+          <span class="sidebar-label">Projetos práticos</span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="sidebar-link"
+          href="/faq"
+          aria-current={currentSlug === 'faq' ? 'page' : undefined}
+        >
+          <span class="sidebar-index tabular-nums">FQ</span>
+          <span class="sidebar-label">FAQ: HTML e IA</span>
         </a>
       </li>
     </ul>

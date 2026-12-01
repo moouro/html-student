@@ -43,13 +43,20 @@ Definida a direção visual, registradas as decisões neste arquivo e estruturad
 - Atualizada a cor de destaque para laranja cobre (`#f07845`) com `--status-bad` ajustado para `#f25c6e`, mantendo fundo grafite neutro (`#0b0c0e` / `#111317`) e SVG `demo-hero-wide.svg` alinhado.
 - Adicionadas saídas simétricas mais rápidas que a entrada em `<dialog>`, `[popover]` e `.mobile-nav-dialog`, abertura suave de `<details>` via `::details-content` + `interpolate-size: allow-keywords`, micro-feedback `check-pop` ao concluir lições e deslocamento de `3px` na seta `→` do card de retomada em hover desktop (mantendo a busca `Ctrl+K` em `0ms`).
 
+### Integração da trilha Front-end, `/projetos`, `/faq` e ponte no Módulo 10 (concluída)
+- Adicionado seletor segmentado `HTML | CSS | JS` (`https://html.mouro.dev`, `https://css.mouro.dev`, `https://js.mouro.dev`) e links `/projetos` e `/faq` em `Header.astro` (`>= 900px`) e no drawer mobile/seção `"Referência"` da `Sidebar.astro`, abrindo na mesma aba sem sobrescrever `lastLesson`.
+- Criada `src/pages/faq.astro` (`/faq`) com itens `<details>` independentes (primeira pergunta aberta por padrão) abordando HTML na era da IA, cascatas de `<div>`, acessibilidade, SEO e uso da IA como tutora.
+- Criada `src/pages/projetos.astro` (`/projetos`) com 4 desafios em HTML puro e o card **Projeto Contínuo (Etapa 1 de 3 — Estrutura HTML)** (*Gerenciador de Leituras*, CTA para `https://css.mouro.dev/projetos`), além de checklists nativos persistidos em `localStorage` (`html-student:projects-checklist`).
+- Adicionado card de próximo passo no final de `10-scripts-e-ponte-html-js.mdx` apontando para `https://js.mouro.dev`.
+- Validado em `1440×900`, `1024×768` e `375×812` com 0 erros de console e 0 falhas de rede.
+
 ### Repositório e publicação
 - **GitHub**: https://github.com/moouro/html-student (`main`)
 - **Domínio de produção**: https://html.mouro.dev
 - **Cloudflare Pages**: https://html-student.pages.dev (deploy inicial em https://d50e5baf.html-student.pages.dev)
 
 ### Manutenção contínua
-- Trilha completa com 10 módulos e `/cheatsheet` no ar. Novas revisões entram em `src/content/lessons/` e são republicadas via `dist/` no Cloudflare Pages.
+- Trilha completa com 10 módulos, `/cheatsheet`, `/projetos` e `/faq` no ar e integrada com `css.mouro.dev` e `js.mouro.dev`. Novas revisões entram em `src/content/lessons/` e são republicadas via `dist/` no Cloudflare Pages.
 
 ## Stack técnica e restrições
 
