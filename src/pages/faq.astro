@@ -14,7 +14,7 @@ const headings = [
 
 <DocsLayout
   title="FAQ: Por que aprender HTML na era da IA? — html-student"
-  description="Respostas diretas sobre a importância de dominar HTML semântico, evitar cascatas de div e usar IA como tutora técnica sem terceirizar o raciocínio."
+  description="Por que aprender HTML semântico mesmo usando IA, o custo de montar telas só com div e como usar IA para revisar seu código."
   lessons={lessons}
   searchItems={searchItems}
   currentSlug="faq"
@@ -29,16 +29,16 @@ const headings = [
       </div>
       <h1 class="lesson-title">Por que aprender HTML na era da IA?</h1>
       <p class="lesson-description">
-        Gerar marcação leva segundos, mas revisar acessibilidade, teclado, formulários e
-        carregamento ainda exige domínio dos fundamentos da web.
+        A IA gera marcação em segundos, mas revisar acessibilidade, teclado, formulários e
+        carregamento ainda depende de quem entende o HTML.
       </p>
     </header>
 
     <div class="prose">
       <h2 id="por-que-aprender">Por que não terceirizar o HTML</h2>
       <p>
-        Ferramentas de IA aceleram a escrita inicial, mas não assumem responsabilidade quando a
-        interface falha em leitores de tela, celulares ou mecanismos de busca.
+        A IA acelera o rascunho inicial. Quem responde quando a página quebra no leitor de tela ou
+        no celular é você.
       </p>
 
       <div class="faq-list wide-block">
@@ -48,17 +48,15 @@ const headings = [
           </summary>
           <div class="faq-body">
             <p>
-              Modelos de linguagem preveem padrões estatísticos comuns em código público — e boa
-              parte da web pública mistura práticas antigas com erros de acessibilidade. Sem base
-              própria, você não percebe quando a resposta traz um <code>&lt;div&gt;</code>
-              clicável no lugar de <code>&lt;button&gt;</code>, bloqueia zoom com{' '}
-              <code>maximum-scale=1</code> ou coloca scripts síncronos travando o{' '}
-              <code>parser</code> no <code>&lt;head&gt;</code>.
+              Modelos de linguagem reproduzem o que mais aparece em código público. Boa parte desse
+              código mistura práticas antigas com falhas de acessibilidade. Se você não domina a
+              base, aceita sem perceber um <code>&lt;div&gt;</code> clicável no lugar de{' '}
+              <code>&lt;button&gt;</code>, um <code>maximum-scale=1</code> que trava o zoom ou
+              scripts no <code>&lt;head&gt;</code> bloqueando o <code>parser</code>.
             </p>
             <p>
-              Além disso, depurar um bug de envio de formulário, foco preso ou layout instável em
-              código que você não entende custa mais tempo do que escrever a estrutura correta desde
-              o início.
+              Quando um formulário não envia, o foco some no teclado ou a página salta durante o
+              carregamento, você só encontra a causa se souber como o navegador lê o documento.
             </p>
           </div>
         </details>
@@ -69,16 +67,16 @@ const headings = [
           </summary>
           <div class="faq-body">
             <p>
-              <code>&lt;div&gt;</code> e <code>&lt;span&gt;</code> não carregam significado nem
-              comportamento nativo. Quando uma página inteira é montada com caixas genéricas, você
-              abre mão de recursos que o navegador entrega sem custo: navegação por <code>Tab</code>,
-              ativação por <code>Enter</code> e <code>Espaço</code>, envio de formulários e
-              associação entre rótulo e campo.
+              <code>&lt;div&gt;</code> e <code>&lt;span&gt;</code> não têm significado nem
+              comportamento nativo. Quando a interface inteira usa caixas genéricas, você perde o
+              que o navegador já entrega pronto: foco via <code>Tab</code>, ativação por{' '}
+              <code>Enter</code> e <code>Espaço</code>, envio de formulários e vínculo entre
+              rótulo e campo.
             </p>
             <p>
-              O efeito cascata aparece rápido: para imitar um botão, um menu ou um diálogo sobre
-              <code>&lt;div&gt;</code>, a IA adiciona dezenas de linhas de JavaScript, classes CSS
-              frágeis e atributos ARIA manuais que quebram facilmente na primeira refatoração.
+              Para imitar um botão, um menu ou um diálogo sobre <code>&lt;div&gt;</code>, você acaba
+              adicionando JavaScript extra, classes CSS frágeis e ARIA manual que quebram na
+              primeira mudança.
             </p>
           </div>
         </details>
@@ -86,8 +84,8 @@ const headings = [
 
       <h2 id="semantica-e-acessibilidade">Semântica, acessibilidade e SEO</h2>
       <p>
-        A escolha da tag define como o navegador constrói a árvore de acessibilidade e expõe o
-        conteúdo antes de o CSS ou JavaScript executarem.
+        A tag escolhida define a árvore de acessibilidade e a estrutura de leitura antes de o CSS ou
+        JavaScript executarem.
       </p>
 
       <div class="faq-list wide-block">
@@ -97,17 +95,16 @@ const headings = [
           </summary>
           <div class="faq-body">
             <p>
-              Leitores de tela e tecnologias assistivas não leem classes CSS; eles navegam pela
-              árvore de acessibilidade gerada a partir do HTML. Regiões como{' '}
-              <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>,{' '}
-              <code>&lt;search&gt;</code> e <code>&lt;footer&gt;</code> criam{' '}
-              <code>landmarks</code> que permitem pular blocos repetitivos em um atalho.
+              Leitores de tela ignoram nomes de classe CSS e navegam pela árvore de acessibilidade
+              montada a partir das tags. Usar <code>&lt;header&gt;</code>,{' '}
+              <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;search&gt;</code> e{' '}
+              <code>&lt;footer&gt;</code> cria <code>landmarks</code> para pular menus e blocos
+              repetitivos em um atalho.
             </p>
             <p>
-              Da mesma forma, controles nativos como <code>&lt;a href&gt;</code>,{' '}
-              <code>&lt;button&gt;</code>, <code>&lt;label for&gt;</code> e{' '}
-              <code>&lt;fieldset&gt;</code> já entram na ordem natural de foco, respondem ao teclado
-              e anunciam nome, papel e estado sem depender de scripts de correção.
+              Controles nativos como <code>&lt;a href&gt;</code>, <code>&lt;button&gt;</code>,{' '}
+              <code>&lt;label for&gt;</code> e <code>&lt;fieldset&gt;</code> entram sozinhos na
+              ordem de foco, respondem ao teclado e anunciam nome, papel e estado sem código extra.
             </p>
           </div>
         </details>
@@ -118,16 +115,16 @@ const headings = [
           </summary>
           <div class="faq-body">
             <p>
-              Rastreadores e pré-visualizações sociais dependem de sinais estruturais objetivos:
-              hierarquia coerente de <code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>,{' '}
-              <code>&lt;link rel="canonical"&gt;</code>, metadados Open Graph e blocos{' '}
+              Buscadores e pré-visualizações de links leem sinais diretos do HTML: sequência de{' '}
+              <code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>,{' '}
+              <code>&lt;link rel="canonical"&gt;</code>, tags Open Graph e dados estruturados em{' '}
               <code>&lt;script type="application/ld+json"&gt;</code>.
             </p>
             <p>
-              Na camada de entrega, atributos HTML como <code>width</code> e <code>height</code> em
-              imagens evitam saltos visuais (<code>CLS</code>), <code>fetchpriority="high"</code>{' '}
-              antecipa o recurso principal (<code>LCP</code>) e <code>defer</code> ou{' '}
-              <code>type="module"</code> impedem que scripts bloqueiem o carregamento inicial.
+              No carregamento, <code>width</code> e <code>height</code> em imagens reservam o espaço
+              certo e evitam saltos (<code>CLS</code>), <code>fetchpriority="high"</code> acelera a
+              imagem principal (<code>LCP</code>) e <code>defer</code> ou{' '}
+              <code>type="module"</code> evitam que scripts travem o HTML.
             </p>
           </div>
         </details>
@@ -138,13 +135,16 @@ const headings = [
           </summary>
           <div class="faq-body">
             <p>
-              Componentes nativos modernos resolvem na plataforma problemas que antes exigiam
-              dependências externas. Um <code>&lt;dialog&gt;</code> aberto via{' '}
-              <code>showModal()</code> entra na <code>Top Layer</code> (sem guerra de{' '}
-              <code>z-index</code>), aplica <code>inert</code> no fundo e captura o foco. Um
-              elemento com <code>popover="auto"</code> fecha ao clicar fora ou apertar{' '}
-              <code>Esc</code> sem JavaScript extra, e <code>&lt;details name&gt;</code> cria
-              acordeões exclusivos com HTML puro.
+              Recursos nativos do navegador substituem bibliotecas inteiras de modal, menu e
+              acordeão. Um <code>&lt;dialog&gt;</code> aberto com <code>showModal()</code> sobe para
+              a <code>Top Layer</code> sem briga de <code>z-index</code>, bloqueia o fundo com{' '}
+              <code>inert</code> e prende o foco lá dentro.
+            </p>
+            <p>
+              Um elemento com <code>popover="auto"</code> fecha ao clicar fora ou apertar{' '}
+              <code>Esc</code> sem JavaScript, e <code>&lt;details name&gt;</code> fecha o item
+              anterior automaticamente em grupos exclusivos. Menos código externo significa pacote
+              menor e menos manutenção.
             </p>
           </div>
         </details>
@@ -152,8 +152,8 @@ const headings = [
 
       <h2 id="ia-como-tutora">Como usar a IA como tutora</h2>
       <p>
-        A IA funciona melhor como revisora e parceira de diagnóstico do que como substituta do seu
-        raciocínio estrutural.
+        Use a IA para revisar o que você escreveu e apontar falhas, em vez de deixar que ela decida
+        a estrutura da página.
       </p>
 
       <div class="faq-list wide-block">
@@ -164,19 +164,16 @@ const headings = [
           <div class="faq-body">
             <ul>
               <li>
-                <strong>Escreva o esqueleto primeiro:</strong> defina landmarks, títulos, formulários
-                e tabelas à mão antes de pedir sugestões.
+                Escreva o esqueleto da página à mão antes de abrir o chat: landmarks, títulos,
+                formulários e tabelas.
               </li>
               <li>
-                <strong>Peça crítica técnica, não código pronto:</strong> solicite que a IA revise o
-                seu HTML buscando problemas de teclado, rótulos faltantes, semântica ou redundância
-                de ARIA.
+                Peça à IA para apontar falhas de teclado, rótulos ausentes, tags genéricas e ARIA
+                redundante no HTML que você escreveu.
               </li>
               <li>
-                <strong>Valide no navegador real:</strong> inspecione a árvore de acessibilidade no
-                DevTools, teste o fluxo inteiro usando apenas <code>Tab</code>, <code>Enter</code> e{' '}
-                <code>Esc</code>, e confira a especificação na MDN quando surgir dúvida sobre
-                suporte.
+                Teste o resultado no navegador real usando só <code>Tab</code>, <code>Enter</code> e{' '}
+                <code>Esc</code>, e confira a árvore de acessibilidade no DevTools.
               </li>
             </ul>
           </div>
@@ -184,14 +181,14 @@ const headings = [
       </div>
 
       <aside class="track-bridge-card wide-block" aria-label="Próximo passo prático">
-        <span class="track-bridge-eyebrow">Prática sem atalhos</span>
-        <h3 class="track-bridge-title">Coloque os fundamentos à prova em HTML puro</h3>
+        <span class="track-bridge-eyebrow">Prática em HTML puro</span>
+        <h3 class="track-bridge-title">Teste esses fundamentos sem CSS nem JavaScript</h3>
         <p class="track-bridge-desc">
-          Exercite estrutura semântica, validação nativa, tabelas e overlays sem depender de CSS ou
-          JavaScript nos desafios práticos do guia.
+          Quatro desafios curtos e a primeira etapa do projeto contínuo para validar semântica,
+          formulários, tabelas e overlays direto no navegador.
         </p>
         <a class="track-bridge-cta" href="/projetos">
-          <span>Explorar desafios em /projetos</span>
+          <span>Ver desafios em /projetos</span>
           <span class="resume-arrow" aria-hidden="true">→</span>
         </a>
       </aside>

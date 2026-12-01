@@ -54,9 +54,9 @@ Para usar módulos ES diretamente no navegador sem bundler, declare `<script typ
 
 Três recursos nativos tornam a integração entre HTML e JavaScript previsível:
 
-- **Atributos `data-*`**: armazenam configuração ou identificação sem misturar lógica em classes CSS (`data-action="close"` lido em JS via `element.dataset.action`). Classes ficam livres para estilização e atributos `data-*` servem como contrato explícito de comportamento.
-- **`hidden` vs. `hidden="until-found"`**: o atributo booleano `hidden` oculta um bloco da tela e da busca na página (`Ctrl+F`). Já `hidden="until-found"` mantém o conteúdo oculto visualmente usando `content-visibility: hidden`, mas permite que o `Ctrl+F` do navegador encontre o texto dentro dele, dispare o evento `beforematch` e revele o bloco automaticamente.
-- **`<fieldset>`, `<legend>` e `form="id"`**: `<fieldset>` agrupa controles relacionados sob o rótulo acessível `<legend>`. Quando um campo ou botão de envio precisa ficar visualmente fora da árvore física do `<form>` (como um botão no rodapé de um modal ou barra lateral), basta vincular `form="id-do-form"`.
+- Atributos `data-*`: armazenam configuração ou identificação sem misturar lógica em classes CSS (`data-action="close"` lido em JS via `element.dataset.action`). Classes ficam livres para estilização e atributos `data-*` servem como contrato explícito de comportamento.
+- `hidden` vs. `hidden="until-found"`: o atributo booleano `hidden` oculta um bloco da tela e da busca na página (`Ctrl+F`). Já `hidden="until-found"` mantém o conteúdo oculto visualmente usando `content-visibility: hidden`, mas permite que o `Ctrl+F` do navegador encontre o texto dentro dele, dispare o evento `beforematch` e revele o bloco automaticamente.
+- `<fieldset>`, `<legend>` e `form="id"`: `<fieldset>` agrupa controles relacionados sob o rótulo acessível `<legend>`. Quando um campo ou botão de envio precisa ficar visualmente fora da árvore física do `<form>` (como um botão no rodapé de um modal ou barra lateral), basta vincular `form="id-do-form"`.
 
 <BrowserSupport
   feature='hidden="until-found"'
@@ -134,9 +134,9 @@ Três recursos nativos tornam a integração entre HTML e JavaScript previsível
   <span class="track-bridge-eyebrow">Trilha Front-end · Próxima etapa</span>
   <h3 class="track-bridge-title">JavaScript Moderno (js.mouro.dev)</h3>
   <p class="track-bridge-desc">
-    Com a estrutura semântica, atributos <code>data-*</code>, <code>&lt;template&gt;</code> e
-    módulos ES alinhados, o próximo passo é adicionar comportamento, eventos, estado e lógica de
-    aplicação no guia de JavaScript.
+    Com a marcação semântica, <code>data-*</code>, <code>&lt;template&gt;</code> e módulos ES
+    prontos, siga para o guia de JavaScript para trabalhar com eventos, manipulação do DOM e
+    estado.
   </p>
   <div class="track-bridge-actions">
     <a class="track-bridge-cta" href="https://js.mouro.dev">

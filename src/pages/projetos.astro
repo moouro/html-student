@@ -24,7 +24,7 @@ const challenges = [
       { label: 'Lição 09', href: '/licoes/09-links-midia-e-microsemantica' },
     ],
     objective:
-      'Construa a página de um artigo técnico completo em HTML puro, combinando landmarks estruturais, citações semânticas, figuras legendadas e dados estruturados legíveis por buscadores.',
+      'Monte uma página de artigo técnico em HTML puro com landmarks, citações, figuras legendadas e dados estruturados.',
     requirements: [
       'Estruture a publicação com <article>, <header>, <time datetime="AAAA-MM-DD"> e hierarquia contínua de títulos.',
       'Inclua uma imagem ou diagrama dentro de <figure> com <figcaption> descritivo e texto alternativo objetivo.',
@@ -59,7 +59,7 @@ const challenges = [
       { label: 'Lição 05', href: '/licoes/05-acessibilidade-e-aria' },
     ],
     objective:
-      'Implemente um acordeão exclusivo para perguntas frequentes e um diálogo de confirmação na Top Layer usando atributos nativos de comportamento sem escrever código de controle de estado.',
+      'Monte um acordeão exclusivo e um diálogo de confirmação na Top Layer sem escrever JavaScript para controlar abertura e fechamento.',
     requirements: [
       'Crie ao menos três itens <details> compartilhando o mesmo atributo name para abrir um por vez.',
       'Mantenha o rótulo de cada <summary> direto, sem links ou botões aninhados dentro dele.',
@@ -95,10 +95,10 @@ const challenges = [
       { label: 'Lição 10', href: '/licoes/10-scripts-e-ponte-html-js' },
     ],
     objective:
-      'Desenvolva um formulário de inscrição ou orçamento que facilite a digitação no teclado virtual, aplique regras de validação no envio e comunique instruções sem depender de JavaScript.',
+      'Crie um formulário de inscrição ou orçamento com validação nativa e teclado adequado no celular, sem JavaScript.',
     requirements: [
       'Agrupe blocos de campos relacionados com <fieldset> e <legend>.',
-      'Conecte cada campo a um <label for="..."> explícito — nunca substitua o rótulo por placeholder.',
+      'Conecte cada campo a um <label for="..."> explícito. Nunca substitua o rótulo por placeholder.',
       'Combine type, inputmode, autocomplete, required, minlength e pattern conforme o dado esperado.',
       'Associe textos de ajuda de formato via aria-describedby e reserve um <output> para feedback de envio.',
     ],
@@ -127,7 +127,7 @@ const challenges = [
     title: 'Tabela semântica com <colgroup> e scope',
     refs: [{ label: 'Lição 06', href: '/licoes/06-tabelas-e-dados-estruturados' }],
     objective:
-      'Estruture uma matriz comparativa (planos, horários ou métricas de desempenho) de forma que leitores de tela anunciem corretamente coluna e linha de qualquer célula consultada.',
+      'Monte uma tabela comparativa (planos, horários ou métricas) onde leitores de tela consigam ler a linha e a coluna de qualquer célula.',
     requirements: [
       'Abra a tabela com <caption> nomeando o conjunto de dados.',
       'Declare <colgroup> e elementos <col> logo após <caption> para agrupar colunas logicamente.',
@@ -283,34 +283,32 @@ const continuousChecks = [
           Gerenciador de Leituras (Esqueleto Semântico)
         </h2>
         <p class="project-objective">
-          Este projeto acompanha os três guias da trilha: primeiro você constrói toda a arquitetura
-          em HTML puro aqui; na Etapa 2 aplica layout e design system em{' '}
-          <code>css.mouro.dev</code>; e na Etapa 3 conecta estado, filtros e persistência em{' '}
-          <code>js.mouro.dev</code>.
+          O mesmo projeto passa pelos três guias: aqui você monta a estrutura em HTML puro, em{' '}
+          <code>css.mouro.dev</code> aplica layout e estilo, e em <code>js.mouro.dev</code>{' '}
+          adiciona estado e filtros.
         </p>
 
         <div class="project-reqs">
           <h3 class="project-subhead">O que estruturar na Etapa 1</h3>
           <ul>
             <li>
-              <strong>Casca da aplicação:</strong> cabeçalho <code>&lt;header&gt;</code>, navegação{' '}
-              <code>&lt;nav&gt;</code>, barra de filtro em <code>&lt;search&gt;</code>, área{' '}
-              <code>&lt;main&gt;</code>, resumo de metas em <code>&lt;aside&gt;</code> e{' '}
-              <code>&lt;footer&gt;</code>.
+              Regiões da aplicação com <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,{' '}
+              <code>&lt;search&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>{' '}
+              e <code>&lt;footer&gt;</code>.
             </li>
             <li>
-              <strong>Cadastro de leitura:</strong> formulário com título, autor/URL, categoria em{' '}
+              Formulário de cadastro com título, autor ou URL, categoria em{' '}
               <code>&lt;select&gt;</code>, status (<code>Na fila</code>, <code>Lendo</code>,{' '}
               <code>Concluído</code>) e validação nativa.
             </li>
             <li>
-              <strong>Acervo semântico:</strong> tabela ou lista estruturada exibindo cada obra com{' '}
-              <code>&lt;time&gt;</code>, progresso em <code>&lt;progress&gt;</code> ou{' '}
-              <code>&lt;data&gt;</code> e botão de ação rotulado.
+              Lista ou tabela semântica exibindo cada leitura com <code>&lt;time&gt;</code>,
+              progresso em <code>&lt;progress&gt;</code> ou <code>&lt;data&gt;</code> e botão de
+              ação rotulado.
             </li>
             <li>
-              <strong>Confirmação nativa:</strong> <code>&lt;dialog&gt;</code> preparado para
-              confirmar a remoção de um item com <code>&lt;form method="dialog"&gt;</code>.
+              Modal em <code>&lt;dialog&gt;</code> preparado para confirmar a remoção de um item
+              com <code>&lt;form method="dialog"&gt;</code>.
             </li>
           </ul>
         </div>

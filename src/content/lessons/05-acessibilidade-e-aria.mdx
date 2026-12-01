@@ -60,8 +60,8 @@ O atributo booleano `inert` torna uma região inteira e todos os seus descendent
 
 Dois outros recursos nativos completam o fluxo de teclado e feedback sem ruído:
 
-- **Skip-link**: link posicionado no início do `<body>` (`<a href="#conteudo-principal">`) que fica visível ao receber foco e permite pular menus extensos com um único `Enter`.
-- **Regiões vivas (`aria-live` e `<output>`)**: anunciam mudanças dinâmicas sem mover o foco. O elemento `<output>` já possui papel implícito `status` (equivalente a `aria-live="polite"`), anunciando o texto na próxima pausa da leitura sem interromper o usuário como `aria-live="assertive"` faria.
+- Link `skip-link` no início do `<body>` (`<a href="#conteudo-principal">`): fica visível ao receber foco e permite pular menus extensos com um único `Enter`.
+- Regiões vivas (`aria-live` e `<output>`): anunciam mudanças dinâmicas sem mover o foco. O elemento `<output>` já possui papel implícito `status` (equivalente a `aria-live="polite"`), anunciando o texto na próxima pausa da leitura sem interromper o usuário como `aria-live="assertive"` faria.
 
 <HtmlDemo
   title="Skip-link interno, bloqueio com inert e anúncio em <output>"
