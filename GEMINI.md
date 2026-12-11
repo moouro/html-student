@@ -50,6 +50,11 @@ Definida a direção visual, registradas as decisões neste arquivo e estruturad
 - Adicionado card de próximo passo no final de `10-scripts-e-ponte-html-js.mdx` apontando para `https://js.mouro.dev`.
 - Validado em `1440×900`, `1024×768` e `375×812` com 0 erros de console e 0 falhas de rede.
 
+### Alternador de tema (claro/escuro), consistência e auditoria de movimento (concluído)
+- Adicionado bloco `:root[data-theme="light"]` em `src/styles/tokens.css` (`#f7f7f8` / `#ffffff` / `#eef0f3` com `--accent: #f07845` preservado), mantendo o tema escuro como padrão inicial (nunca automático).
+- Adicionado botão `#theme-toggle-btn` em `Header.astro` e script inline anti-flicker em `DocsLayout.astro` persistindo `'light' | 'dark'` em `localStorage` (`html-student:theme`) e sincronizando `meta[name="color-scheme"]` e `meta[name="theme-color"]`.
+- Escopado `& pre.astro-code` em `prose.css` para preservar blocos Shiki escuros no tema claro sem afetar `.demo-pre` e `.compare-pre`, protegido `.support-link:hover` em `@media (hover: hover) and (pointer: fine)`, ajustado header em `<= 420px`, saída mais rápida em `::details-content` (`160ms / 140ms`) e `.resume-card:active` em `prefers-reduced-motion: reduce`.
+
 ### Repositório e publicação
 - **GitHub**: https://github.com/moouro/html-student (`main`)
 - **Domínio de produção**: https://html.mouro.dev

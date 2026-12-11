@@ -37,6 +37,24 @@
     justify-content: space-between;
   }
 
+  .theme-toggle-btn {
+    padding: 0.4375rem;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .theme-icon-moon {
+    display: none;
+  }
+
+  :root[data-theme="light"] .theme-icon-sun {
+    display: none;
+  }
+
+  :root[data-theme="light"] .theme-icon-moon {
+    display: block;
+  }
+
   @media (min-width: 900px) {
     .mobile-menu-btn {
       display: none;
@@ -171,7 +189,7 @@
 
     &[data-completed="true"] {
       color: var(--status-good);
-      border-color: rgba(95, 211, 141, 0.4);
+      border-color: var(--status-good-border);
       background-color: var(--status-good-bg);
 
       & .complete-btn-icon {
@@ -379,8 +397,10 @@
     font-size: 0.75rem;
     white-space: nowrap;
     flex-shrink: 0;
+  }
 
-    &:hover {
+  @media (hover: hover) and (pointer: fine) {
+    .support-link:hover {
       text-decoration: underline;
     }
   }
@@ -515,7 +535,7 @@
 
     &[data-state="copied"] {
       color: var(--status-good);
-      border-color: rgba(95, 211, 141, 0.4);
+      border-color: var(--status-good-border);
       background-color: var(--status-good-bg);
     }
   }
@@ -711,13 +731,14 @@
         block-size: 0;
         opacity: 0;
         overflow: clip;
-        transition: block-size 200ms var(--ease-out), opacity 180ms var(--ease-out),
-          content-visibility 200ms allow-discrete;
+        transition: block-size 160ms var(--ease-out), opacity 140ms var(--ease-out),
+          content-visibility 160ms allow-discrete;
       }
 
       &[open]::details-content {
         block-size: auto;
         opacity: 1;
+        transition-duration: 200ms, 180ms, 200ms;
       }
 
       & > p,
@@ -789,7 +810,7 @@
       }
 
       &::backdrop {
-        background-color: rgba(0, 0, 0, 0.65);
+        background-color: var(--backdrop-bg);
         opacity: 0;
         transition: opacity 140ms var(--ease-out), display 140ms allow-discrete, overlay 140ms
           allow-discrete;
@@ -1108,7 +1129,7 @@
     box-shadow: var(--shadow-float);
 
     &::backdrop {
-      background-color: rgba(0, 0, 0, 0.65);
+      background-color: var(--backdrop-bg);
     }
   }
 
@@ -1233,7 +1254,7 @@
     }
 
     &::backdrop {
-      background-color: rgba(0, 0, 0, 0.65);
+      background-color: var(--backdrop-bg);
       opacity: 0;
       transition: opacity 150ms var(--ease-out), display 150ms allow-discrete, overlay 150ms
         allow-discrete;
@@ -1286,7 +1307,7 @@
     }
 
     &::backdrop {
-      background-color: rgba(0, 0, 0, 0.65);
+      background-color: var(--backdrop-bg);
       opacity: 0;
       transition: opacity 140ms var(--ease-out), display 140ms allow-discrete, overlay 140ms
         allow-discrete;
@@ -1384,7 +1405,7 @@
 
     &[data-state="copied"] {
       color: var(--status-good);
-      border-color: rgba(95, 211, 141, 0.4);
+      border-color: var(--status-good-border);
       background-color: var(--status-good-bg);
     }
   }
@@ -1433,7 +1454,7 @@
   .break-toggle-btn {
     border: 0;
     background: transparent;
-    color: var(--text-secondary);
+    color: #9ba1ae;
     padding: 0.25rem 0.625rem;
     border-radius: 999px;
     cursor: pointer;
@@ -1464,13 +1485,14 @@
       block-size: 0;
       opacity: 0;
       overflow: clip;
-      transition: block-size 200ms var(--ease-out), opacity 180ms var(--ease-out),
-        content-visibility 200ms allow-discrete;
+      transition: block-size 160ms var(--ease-out), opacity 140ms var(--ease-out),
+        content-visibility 160ms allow-discrete;
     }
 
     &[open]::details-content {
       block-size: auto;
       opacity: 1;
+      transition-duration: 200ms, 180ms, 200ms;
     }
   }
 

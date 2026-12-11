@@ -111,13 +111,13 @@
       overflow-wrap: anywhere;
     }
 
-    & pre {
+    & pre.astro-code {
       font-family: var(--font-mono);
       font-size: 0.875rem;
       line-height: 1.6;
       padding: 1rem 1.125rem;
       border-radius: var(--radius-md);
-      background-color: var(--bg-surface) !important;
+      background-color: var(--bg-code-shiki) !important;
       border: 1px solid var(--border-subtle);
       overflow-x: auto;
       max-width: 100%;

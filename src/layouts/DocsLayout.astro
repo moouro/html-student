@@ -41,6 +41,23 @@ const validSlugs = lessons.map((lesson) => lesson.id);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = window.localStorage.getItem('html-student:theme');
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.dataset.theme = theme;
+          const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (schemeMeta) schemeMeta.setAttribute('content', theme);
+          const colorMeta = document.querySelector('meta[name="theme-color"]');
+          if (colorMeta) colorMeta.setAttribute('content', theme === 'light' ? '#f7f7f8' : '#0b0c0e');
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -277,6 +294,39 @@ const validSlugs = lessons.map((lesson) => lesson.id);
       }
 
       initMobileNav();
+
+      function initThemeToggle() {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!(btn instanceof HTMLButtonElement)) return;
+
+        const applyTheme = (theme: 'dark' | 'light') => {
+          document.documentElement.dataset.theme = theme;
+          const isLight = theme === 'light';
+          btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+          btn.setAttribute('aria-label', isLight ? 'Mudar para tema escuro' : 'Mudar para tema claro');
+
+          const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (schemeMeta) schemeMeta.setAttribute('content', theme);
+
+          const colorMeta = document.querySelector('meta[name="theme-color"]');
+          if (colorMeta) colorMeta.setAttribute('content', isLight ? '#f7f7f8' : '#0b0c0e');
+        };
+
+        const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(current);
+
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+          try {
+            window.localStorage.setItem('html-student:theme', next);
+          } catch {
+            // Ignora indisponibilidade de localStorage
+          }
+          applyTheme(next);
+        });
+      }
+
+      initThemeToggle();
     </script>
 
     <script>
